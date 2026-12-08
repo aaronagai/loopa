@@ -15,3 +15,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## LOOPA project notes
+
+- Copy lives in `src/content/`; components stay presentational. Never invent clients, case studies, testimonials or metrics.
+- Design not chosen yet: don't add colours, fonts or visual styling until the owner supplies a direction.
+- Icons: `reicon-react` only. Motion: `motion/react` with tokens from `src/lib/springs.ts`.

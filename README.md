@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LOOPA
 
-## Getting Started
+Company website for **LOOPA** (Loopa Systems), a technology company from Sarawak, Malaysia.
 
-First, run the development server:
+> Move Beyond the Current.
+
+**Status:** project setup. Pages render an unstyled content wireframe; the visual design (palette, typography, layout) has not been chosen yet.
+
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router, Turbopack) + React 19
+- TypeScript
+- Tailwind CSS 4
+- [Motion](https://motion.dev) for animation, [Reicon](https://reicon.dev) for icons (installed, not yet used)
+
+## Requirements
+
+- Node.js 20.9 or later
+- npm
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local   # optional
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server with hot reload |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript check, no output |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/                 Routes, root layout, metadata, robots.txt, sitemap.xml
+    globals.css        Tailwind entry + design tokens (neutral placeholders)
+  components/
+    layout/            Site header and footer
+    sections/          Home page sections (hero, about, industries, ...)
+    ui/                Reusable primitives (Container, Section, SectionHeader)
+  content/             All website copy and company facts
+  lib/                 Helpers: cn() class merging, motion tokens
+  types/               Shared content types
+public/                Static files (logo, images, OG image)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Editing content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All copy lives in `src/content/`. Components only render what they are given, so text changes never touch component code.
 
-## Deploy on Vercel
+- `site.ts`: name, tagline, description, contact details, site URL
+- `navigation.ts`: header links (anchors match section ids)
+- `home.ts`: copy for each home page section
+- `industries.ts`, `capabilities.ts`: list content
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Only add confirmed facts. No placeholder clients, case studies, testimonials or metrics.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Adding a section
+
+1. Add its copy to `src/content/home.ts`.
+2. Create `src/components/sections/<name>.tsx` using `Section` and `SectionHeader`.
+3. Export it from `src/components/sections/index.ts` and place it in `src/app/page.tsx`.
+4. Add a nav entry in `src/content/navigation.ts` if it needs one.
+
+## Open items
+
+- Visual direction (from Mobbin references)
+- Logo, favicon and Open Graph image (`src/app/favicon.ico` is the Next.js default)
+- Confirmed contact details (`site.contact` in `src/content/site.ts`)
+- Domain: set `NEXT_PUBLIC_SITE_URL` when hosting is decided
