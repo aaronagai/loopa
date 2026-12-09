@@ -23,3 +23,11 @@ Open: logo, photography, product screenshots, contact channel.
 
 ## Hero (9 Dec 2026)
 Runway-style: full-bleed image (grey placeholder until a Sarawak landscape photo exists), 25% black scrim, centred white headline (52px phone / 96px laptop), one line, one white pill "Contact us". No logo row (no real clients yet). Reference: https://mobbin.com/sites/sections/73800d96-759e-43c4-b52c-67628bcefc83
+
+## Design system (consolidated 9 Dec 2026)
+Dark, monochrome, premium. No rounded corners anywhere.
+- Colour tokens (globals.css): background #0a0a0b, surface #121214, surface-2 #1a1a1d, line #232326, line-strong #34343a, foreground #f4f4f5, body #a1a1aa, muted #71717a. No accent colour: colour only comes from photography and the wave artwork.
+- Type (Inter Tight, utilities in globals.css): type-display 52/88, type-h2 34/52, type-h3 22/28, type-h4 18/20, type-lead 17/18, type-body 15/16, type-small 13/14, type-label (mono 12 uppercase). Every section heading is type-h2.
+- Width: Container (max 1440, px-5 / md:px-8) on every section. Rhythm: sectionY = py-24 md:py-32, sections divided by a border-t hairline.
+- Buttons: ButtonLink only. primary (white), secondary (outlined), dark (black, only over light imagery). Square, h-11 / sm h-9.
+- Cards: border-line on surface, hover border-line-strong. Tags use type-label chips.

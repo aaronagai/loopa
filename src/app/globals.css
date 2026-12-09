@@ -6,26 +6,24 @@
  * the Tailwind names exposed in @theme below.
  */
 :root {
-  --background: #ffffff;
-  --foreground: #17171c;
-  --body: #3f3f46;
-  --muted: #71717a;
-  --line: #e4e4e7;
-  --surface: #eeebe6; /* warm card surface */
-  --placeholder: #e4e4e7; /* grey stand-in for images */
-  --placeholder-strong: #d4d4d8;
-  --band: #0f2d24; /* deep green feature band */
-  --band-foreground: #f4f4f5;
-  --ink: #17171c; /* footer + dark tiles */
-  --cta: #eef0fa; /* lavender CTA panel */
-  --accent: #ff7759;
+  /*
+   * LOOPA design system: dark, monochrome, premium.
+   * Colour comes only from photography and the wave artwork.
+   */
+  color-scheme: dark;
+  --background: #0a0a0b; /* page */
+  --surface: #121214; /* raised panels, cards */
+  --surface-2: #1a1a1d; /* tiles, inputs, chips */
+  --line: #232326; /* hairlines */
+  --line-strong: #34343a; /* hover / emphasised borders */
+  --foreground: #f4f4f5; /* primary text */
+  --body: #a1a1aa; /* secondary text */
+  --muted: #71717a; /* tertiary text, captions */
+  --placeholder: #18181b;
+  --placeholder-strong: #222226;
+  --placeholder-mid: #2c2c31;
 
-  /* Header (matched to cohere.com) */
-  --hover: #f2f2f2;
-  --blue: #4c6ee6;
-  --lilac: #d18ee2;
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-
   /* Motion: UI transitions stay at or under 240ms. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --duration-fast: 120ms;
@@ -35,21 +33,16 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-foreground: var(--foreground);
   --color-body: var(--body);
   --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-surface: var(--surface);
   --color-placeholder: var(--placeholder);
   --color-placeholder-strong: var(--placeholder-strong);
-  --color-band: var(--band);
-  --color-band-foreground: var(--band-foreground);
-  --color-ink: var(--ink);
-  --color-cta: var(--cta);
-  --color-accent: var(--accent);
-  --color-hover: var(--hover);
-  --color-blue: var(--blue);
-  --color-placeholder-mid: #a1a1aa;
+  --color-placeholder-mid: var(--placeholder-mid);
 
   --ease-standard: var(--ease-standard);
   --animate-fade-in-down-drawer: fadeInDownDrawer 0.5s ease-in-out forwards;
@@ -65,28 +58,42 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Header type sizes (cohere.com scale). */
+/*
+ * Type scale. Every heading and paragraph on the site uses one of these.
+ * display > h2 > h3 > h4 > lead > body > small, plus the mono label.
+ */
+@utility type-display {
+  font-size: 3.25rem; line-height: 0.98; letter-spacing: -0.04em;
+  @media (width >= 48rem) { font-size: 5.5rem; }
+}
+@utility type-h2 {
+  font-size: 2.125rem; line-height: 1.06; letter-spacing: -0.032em;
+  @media (width >= 48rem) { font-size: 3.25rem; }
+}
+@utility type-h3 {
+  font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.02em;
+  @media (width >= 48rem) { font-size: 1.75rem; }
+}
+@utility type-h4 {
+  font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.012em;
+  @media (width >= 48rem) { font-size: 1.25rem; }
+}
+@utility type-lead {
+  font-size: 1.0625rem; line-height: 1.5;
+  @media (width >= 48rem) { font-size: 1.125rem; }
+}
+@utility type-body { font-size: 0.9375rem; line-height: 1.55; @media (width >= 48rem) { font-size: 1rem; } }
+@utility type-small { font-size: 0.8125rem; line-height: 1.45; @media (width >= 48rem) { font-size: 0.875rem; } }
+@utility type-label {
+  font-family: var(--font-mono); font-size: 0.75rem; line-height: 1;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+/* Header nav sizes. */
 @utility type-12 { font-size: 0.75rem; line-height: 140%; }
 @utility type-14 { font-size: 0.875rem; line-height: 140%; }
 @utility type-24 { font-size: 1.5rem; line-height: 130%; }
 
-/* Header CTA: blurred coral-to-lilac glow slides in behind on hover. */
-.btn-glow { position: relative; isolation: isolate; transition: background-color 0.3s, color 0.3s; }
-.btn-glow::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 32px;
-  background: linear-gradient(270deg, var(--lilac), var(--accent));
-  filter: blur(8px);
-  opacity: 0;
-  transform: translate(-6px, 6px);
-  transition: transform 0.5s var(--ease-standard), filter 0.5s var(--ease-standard), opacity 0.5s var(--ease-standard);
-}
-@media (hover: hover) {
-  .btn-glow:hover::before { opacity: 1; transform: translate(-8px, 8px); }
-}
+::selection { background: rgb(255 255 255 / 0.9); color: #0a0a0b; }
 
 html {
   scroll-behavior: smooth;

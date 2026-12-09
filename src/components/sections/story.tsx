@@ -1,29 +1,23 @@
 import { home } from "@/content";
-import { Container } from "@/components/ui";
+import { Section } from "@/components/ui";
 
-/** Split story block (after Ramp's "Our Story"): heading left, statement + two columns right. */
+/** Split story block (after Ramp): heading left, statement + two columns right. */
 export function Story() {
   const { story } = home;
   const [lead, ...rest] = story.paragraphs;
   return (
-    <section id="story" className="scroll-mt-16 bg-white pt-20 pb-6 md:pt-32 md:pb-10">
-      <Container className="grid gap-8 md:grid-cols-2 md:gap-10">
-        <h2 className="text-[36px] leading-none tracking-[-0.03em] md:text-[52px]">
-          {story.heading}
-        </h2>
-        <div>
-          <p className="text-[24px] leading-[1.25] tracking-[-0.015em] text-balance md:text-[32px]">
-            {lead}
-          </p>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 sm:gap-10 md:mt-16">
-            {rest.map((p) => (
-              <p key={p} className="text-[15px] leading-[1.55] text-body md:text-[16px]">
-                {p}
-              </p>
-            ))}
-          </div>
+    <Section id="story" className="border-t border-line" containerClassName="grid gap-8 md:grid-cols-12 md:gap-8">
+      <h2 className="type-h2 md:col-span-5">{story.heading}</h2>
+      <div className="md:col-span-7">
+        <p className="type-h3 text-balance">{lead}</p>
+        <div className="mt-12 grid gap-8 border-t border-line pt-8 sm:grid-cols-2 sm:gap-10 md:mt-16">
+          {rest.map((p) => (
+            <p key={p} className="type-body text-body">
+              {p}
+            </p>
+          ))}
         </div>
-      </Container>
-    </section>
+      </div>
+    </Section>
   );
 }

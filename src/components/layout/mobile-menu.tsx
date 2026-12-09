@@ -24,7 +24,7 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((v) => !v)}
-        className="-mr-2 flex size-11 items-center justify-center rounded-full transition-transform duration-(--duration-fast) ease-out active:scale-[0.94]"
+        className="-mr-2 flex size-11 items-center justify-center text-foreground transition-transform duration-(--duration-fast) ease-out active:scale-[0.94]"
       >
         {open ? <X size={22} /> : <Menu size={22} />}
       </button>
@@ -44,7 +44,7 @@ export function MobileMenu() {
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="flex h-12 items-center text-2xl tracking-tight"
+                  className="flex h-12 items-center border-b border-line type-h4 text-foreground"
                 >
                   {item.label}
                 </a>

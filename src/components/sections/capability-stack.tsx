@@ -63,20 +63,20 @@ const icons: Record<StackIcon, typeof Code> = {
 function Tile({ label, icon, linked }: { label: string; icon: StackIcon; linked?: boolean }) {
   const Icon = icons[icon];
   return (
-    <li className="group/tile relative flex min-h-[96px] flex-col items-center justify-center gap-2.5 border border-dashed border-[#dcdad6] bg-[#f6f5f3] px-2 py-4 text-center transition-colors duration-150 ease-out hover:border-[#bdbab4] hover:bg-[#f1f0ed]">
+    <li className="group/tile relative flex min-h-[96px] flex-col items-center justify-center gap-2.5 border border-dashed border-line-strong bg-surface-2 px-2 py-4 text-center transition-colors duration-150 ease-out hover:border-foreground/40 hover:bg-[#202024]">
       {linked && (
         <ArrowUpRight
           size={11}
           aria-hidden
-          className="absolute top-2 right-2 text-[#8a8780] transition-colors duration-150 ease-out group-hover/tile:text-foreground"
+          className="absolute top-2 right-2 text-muted transition-colors duration-150 ease-out group-hover/tile:text-foreground"
         />
       )}
       <Icon
         size={22}
         aria-hidden
-        className="text-[#6f6c66] transition-colors duration-150 ease-out group-hover/tile:text-foreground"
+        className="text-body transition-colors duration-150 ease-out group-hover/tile:text-foreground"
       />
-      <span className="max-w-[10rem] text-[13px] leading-[1.35] text-[#7a7770] transition-colors duration-150 ease-out group-hover/tile:text-foreground">
+      <span className="type-small max-w-[10rem] text-body transition-colors duration-150 ease-out group-hover/tile:text-foreground">
         {label}
       </span>
     </li>
@@ -95,7 +95,7 @@ function Tiles({ box, cols }: { box: StackBox; cols: string }) {
 
 function Title({ children }: { children: ReactNode }) {
   return (
-    <h3 className="px-2.5 pt-4 pb-4 text-[19px] leading-tight tracking-[-0.02em] md:px-2.5 md:pt-5 md:pb-5 md:text-[22px]">
+    <h3 className="type-h4 px-2.5 py-4 md:py-5">
       {children}
     </h3>
   );
@@ -104,7 +104,7 @@ function Title({ children }: { children: ReactNode }) {
 /** Nested layer: sits inside its parent with a small inset on three sides. */
 function Layer({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn("mt-2.5 border border-dashed border-[#e3e1dd] bg-[#fbfbfa] px-1.5 pb-1.5 md:mt-4 md:px-2.5 md:pb-2.5", className)}>
+    <div className={cn("mt-2.5 border border-dashed border-line bg-white/[0.015] px-1.5 pb-1.5 md:mt-4 md:px-2.5 md:pb-2.5", className)}>
       {children}
     </div>
   );
@@ -119,7 +119,7 @@ export function CapabilityStack() {
   const [proprietary, sources] = capabilityStack.base;
 
   return (
-    <div className="border border-[#e6e4e0] bg-white px-1.5 pb-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.03)] md:px-2.5 md:pb-2.5">
+    <div className="border border-line bg-surface px-1.5 pb-1.5 md:px-2.5 md:pb-2.5">
       <Title>{interfaces.title}</Title>
       <Tiles box={interfaces} cols="grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 max-sm:[&>li:last-child:nth-child(odd)]:col-span-2" />
 

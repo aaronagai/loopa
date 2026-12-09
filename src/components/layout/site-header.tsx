@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { capabilities, industries, mainNav, primaryCta, site } from "@/content";
 import type { NavEntry } from "@/content/navigation";
 import { Logo } from "@/components/brand/logo";
-import { Button, Placeholder } from "@/components/ui";
+import { ButtonLink, Placeholder } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import { MobileMenu } from "./mobile-menu";
 
@@ -14,7 +14,7 @@ type DrawerId = NonNullable<NavEntry["drawer"]>;
 /**
  * Fixed 60px header, behaviour matched to cohere.com:
  * - nav labels roll up on hover (300ms ease-out)
- * - the item whose drawer is open gets a #f2f2f2 pill (200ms)
+ * - the item whose drawer is open gets a faint highlight (200ms)
  * - the drawer opens by grid-rows 0fr -> 1fr over 650ms ease-in-out
  * - drawer items fade down (0.5s), the page behind blurs (30px) and dims (20%)
  */
@@ -42,13 +42,13 @@ export function SiteHeader() {
       <div
         aria-hidden
         className={cn(
-          "pointer-events-none fixed inset-x-0 top-0 z-[99] min-h-screen bg-black/20 backdrop-blur-[30px] transition-opacity duration-300 ease-in-out lg:min-h-[90vh]",
+          "pointer-events-none fixed inset-x-0 top-0 z-[99] min-h-screen bg-black/40 backdrop-blur-[30px] transition-opacity duration-300 ease-in-out lg:min-h-[90vh]",
           open ? "opacity-100" : "opacity-0",
         )}
         style={{ mask: "linear-gradient(black, black, transparent)" }}
       />
       <header className="fixed inset-x-0 top-0 z-[100]" onMouseLeave={scheduleClose}>
-        <div className="relative z-10 bg-white">
+        <div className="relative z-10 border-b border-line bg-background/85 backdrop-blur-xl">
           <div className="mx-auto flex h-[60px] max-w-[1440px] items-center px-5 md:px-8">
             <Link
               href="/"
@@ -56,7 +56,7 @@ export function SiteHeader() {
               className="mr-10 flex shrink-0 items-center"
               onMouseEnter={() => show(null)}
             >
-              <Logo className="h-[18px] w-auto text-black" />
+              <Logo className="h-[18px] w-auto text-foreground" />
             </Link>
 
             <nav aria-label="Main" className="hidden lg:block">
@@ -73,8 +73,8 @@ export function SiteHeader() {
                       onFocus={() => show(item.drawer ?? null)}
                       aria-expanded={item.drawer ? open === item.drawer : undefined}
                       className={cn(
-                        "inline-flex items-center rounded-full px-3 py-1.5 text-black transition-colors duration-200 ease-standard outline-none focus-visible:outline-2 focus-visible:outline-blue",
-                        item.drawer && open === item.drawer && "bg-hover",
+                        "inline-flex items-center px-3 py-1.5 text-body transition-colors duration-200 ease-standard outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground",
+                        item.drawer && open === item.drawer && "bg-white/[0.06] text-foreground",
                       )}
                     >
                       <RollLabel>{item.label}</RollLabel>
@@ -85,9 +85,9 @@ export function SiteHeader() {
             </nav>
 
             <div className="ml-auto flex items-center gap-x-5" onMouseEnter={() => show(null)}>
-              <Button href={primaryCta.href} size="sm" className="hidden lg:inline-flex">
+              <ButtonLink href={primaryCta.href} size="sm" className="hidden lg:inline-flex">
                 {primaryCta.label}
-              </Button>
+              </ButtonLink>
               <MobileMenu />
             </div>
           </div>
@@ -101,7 +101,7 @@ export function SiteHeader() {
           onMouseEnter={() => open && show(open)}
         >
           <div className="overflow-hidden">
-            <div className="bg-white" aria-hidden={!open} inert={!open}>
+            <div className="border-b border-line bg-background" aria-hidden={!open} inert={!open}>
               {/* key re-mounts the drawer so its items replay their entrance */}
               <Drawer key={open ?? "closed"} id={open} onNavigate={() => setOpen(null)} />
             </div>
@@ -143,7 +143,7 @@ function Drawer({ id, onNavigate }: { id: DrawerId | null; onNavigate: () => voi
               {industries.map((industry) => (
                 <li key={industry.id} className={itemAnim}>
                   <a href="#industries" onClick={onNavigate} className="group/link block">
-                    <p className="type-24 transition-opacity group-hover/link:opacity-50">{industry.name}</p>
+                    <p className="type-24 text-foreground transition-colors group-hover/link:text-body">{industry.name}</p>
                     <p className="mt-1 type-12 text-muted">{industry.short}</p>
                   </a>
                 </li>
@@ -164,17 +164,17 @@ function Drawer({ id, onNavigate }: { id: DrawerId | null; onNavigate: () => voi
         )}
       </div>
 
-      <div className="flex w-[312px] shrink-0 flex-col gap-4 bg-hover pt-6 pb-9 pl-6">
+      <div className="flex w-[312px] shrink-0 flex-col gap-4 border-l border-line bg-surface pt-6 pb-9 pl-6">
         <p className="type-12 font-medium text-muted">Featured</p>
         <a href="#story" onClick={onNavigate} className={cn("group/feat flex flex-col gap-4 pr-6", itemAnim)}>
-          <div className="overflow-hidden rounded">
+          <div className="overflow-hidden">
             <Placeholder
               intent="Featured: Batang Lupar / Benak photo"
               tone="mid"
               className="aspect-[16/9] transition-transform duration-300 ease-in-out group-hover/feat:scale-110"
             />
           </div>
-          <span className="type-14 leading-[120%] text-ink">
+          <span className="type-14 leading-[120%] text-foreground">
             The story behind LOOPA: Batang Lupar and the Benak
             <span className="ml-1.5 inline-block transition-transform group-hover/feat:translate-x-1">→</span>
           </span>
@@ -198,7 +198,7 @@ function SmallLinks({ items, onNavigate }: { items: { id: string; name: string }
     <ul className="flex flex-col gap-y-4">
       {items.map((item) => (
         <li key={item.id} className={itemAnim}>
-          <a href="#capabilities" onClick={onNavigate} className="type-14 text-black transition-opacity hover:opacity-50">
+          <a href="#capabilities" onClick={onNavigate} className="type-14 text-body transition-colors hover:text-foreground">
             {item.name}
           </a>
         </li>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "reicon-react";
 import { blog, type BlogPost } from "@/content";
-import { Container } from "@/components/ui";
+import { ButtonLink, Container, sectionY } from "@/components/ui";
 import { Logo, LogoMark } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
 import { StoryWave } from "./story-wave";
@@ -36,8 +36,8 @@ function Tag({ children, dark }: { children: string; dark?: boolean }) {
   return (
     <span
       className={cn(
-        "rounded-[3px] px-1.5 py-1 font-mono text-[12px] leading-none tracking-[0.02em] uppercase",
-        dark ? "bg-black text-white" : "bg-white text-black",
+        "type-label px-2 py-1.5",
+        dark ? "bg-foreground text-background" : "bg-white/[0.08] text-foreground",
       )}
     >
       {children}
@@ -49,43 +49,21 @@ function Tag({ children, dark }: { children: string; dark?: boolean }) {
 export function Blog() {
   const { featured, posts } = blog;
   return (
-    <section id="blog" className="relative scroll-mt-16 overflow-hidden bg-white py-20 md:py-28">
-      <svg
-        aria-hidden
-        viewBox="0 0 260 640"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute top-0 left-0 hidden h-[640px] w-[240px] lg:block"
-      >
-        {Array.from({ length: 7 }, (_, i) => (
-          <path
-            key={i}
-            d={`M${70 + i * 34} 0 Q${30 + i * 18} ${260 + i * 30} 0 ${380 + i * 45}`}
-            fill="none"
-            stroke="#f0a6d8"
-            strokeOpacity={0.55}
-            strokeWidth={1.2}
-            strokeDasharray="7 7"
-            vectorEffect="non-scaling-stroke"
-          />
-        ))}
-      </svg>
+    <section id="blog" className={`relative scroll-mt-16 overflow-hidden border-t border-line ${sectionY}`}>
 
       <Container className="relative">
         <div className="flex items-center justify-between gap-6">
-          <h2 className="text-[40px] leading-none tracking-[-0.03em] md:text-[64px]">{blog.heading}</h2>
-          <Link
-            href={blog.cta.href}
-            className="group/cta inline-flex h-11 items-center gap-2.5 rounded-[3px] bg-[#6fe3bd] px-5 text-[15px] text-black transition-colors duration-150 hover:bg-[#5ad6ad] md:h-12 md:px-16 md:text-[17px]"
-          >
+          <h2 className="type-h2">{blog.heading}</h2>
+          <ButtonLink href={blog.cta.href} variant="secondary" className="group/cta">
             {blog.cta.label}
-            <ArrowRight size={18} className="transition-transform duration-150 group-hover/cta:translate-x-0.5" />
-          </Link>
+            <ArrowRight size={16} className="transition-transform duration-150 group-hover/cta:translate-x-0.5" />
+          </ButtonLink>
         </div>
 
-        <div className="mt-10 grid gap-3 md:mt-14 lg:grid-cols-[58fr_42fr]">
+        <div className="mt-12 grid gap-3 md:mt-16 lg:grid-cols-[58fr_42fr]">
           <Link
             href={featured.href}
-            className="group flex flex-col overflow-hidden rounded-md bg-[#f5f2ec] outline-offset-4"
+            className="group flex flex-col overflow-hidden border border-line bg-surface outline-offset-4 transition-colors duration-150 hover:border-line-strong"
           >
             <div className="aspect-[16/9]">
               <Art art={featured.art} featured />
@@ -95,11 +73,11 @@ export function Blog() {
                 <Tag dark>Featured</Tag>
                 <Tag>{featured.tag}</Tag>
               </div>
-              <h3 className="mt-6 text-[22px] leading-snug tracking-[-0.01em] md:text-[26px]">
+              <h3 className="type-h3 mt-6">
                 {featured.title}
               </h3>
-              <div className="my-6 border-t-2 border-dashed border-[#d9d5cd]" />
-              <p className="text-[15px] text-body md:text-[17px]">{featured.excerpt}</p>
+              <div className="my-6 border-t border-dashed border-line-strong" />
+              <p className="type-body text-body">{featured.excerpt}</p>
             </div>
           </Link>
 
@@ -108,16 +86,16 @@ export function Blog() {
               <li key={i} className="flex-1">
                 <Link
                   href={post.href}
-                  className="group grid h-full min-h-[200px] grid-cols-[1fr_0.95fr] overflow-hidden rounded-md bg-[#f5f2ec] outline-offset-4"
+                  className="group grid h-full min-h-[200px] grid-cols-[1fr_0.95fr] overflow-hidden border border-line bg-surface outline-offset-4 transition-colors duration-150 hover:border-line-strong"
                 >
                   <div className="flex flex-col p-5 md:p-6">
                     <div>
                       <Tag>{post.tag}</Tag>
                     </div>
-                    <h3 className="mt-5 text-[18px] leading-snug tracking-[-0.01em] md:text-[21px]">
+                    <h3 className="type-h4 mt-5">
                       {post.title}
                     </h3>
-                    <p className="mt-auto pt-6 text-[14px] text-muted md:text-[16px]">
+                    <p className="type-small mt-auto pt-6 text-muted">
                       {post.date} · {post.readTime}
                     </p>
                   </div>

@@ -1,15 +1,10 @@
 import { capabilities, industries, mainNav, primaryCta, site } from "@/content";
+import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/ui";
 
 const columns = [
-  {
-    title: "Industries",
-    links: industries.map((i) => ({ label: i.name, href: "#industries" })),
-  },
-  {
-    title: "Capabilities",
-    links: capabilities.slice(0, 5).map((c) => ({ label: c.name, href: "#capabilities" })),
-  },
+  { title: "Industries", links: industries.map((i) => ({ label: i.name, href: "#industries" })) },
+  { title: "Capabilities", links: capabilities.slice(0, 5).map((c) => ({ label: c.name, href: "#capabilities" })) },
   {
     title: "Company",
     links: [...mainNav.filter((n) => n.href !== "#industries" && n.href !== "#capabilities"), primaryCta],
@@ -18,23 +13,25 @@ const columns = [
 
 export function SiteFooter() {
   return (
-    <footer className="bg-ink text-white">
-      <Container className="grid gap-12 pt-16 pb-10 md:grid-cols-[1.2fr_2fr] md:gap-8">
-        <div className="flex flex-col gap-1">
-          <p className="text-accent">{site.tagline}</p>
-          <p className="text-white">{site.signoff}</p>
+    <footer className="border-t border-line bg-background">
+      <Container className="grid gap-14 pt-20 pb-16 md:grid-cols-12 md:gap-8">
+        <div className="flex flex-col gap-5 md:col-span-4">
+          <Logo className="h-[18px] w-auto self-start text-foreground" />
+          <p className="type-body max-w-xs text-body">
+            {site.tagline} {site.signoff}
+          </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-8">
           {columns.map((col) => (
-            <div key={col.title} className="flex flex-col gap-4">
-              <p className="text-white">{col.title}</p>
-              <ul className="flex flex-col gap-2.5 text-sm">
+            <div key={col.title} className="flex flex-col gap-5">
+              <p className="type-label text-muted">{col.title}</p>
+              <ul className="flex flex-col gap-3">
                 {col.links.map((link) => (
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="text-white/60 transition-colors duration-(--duration-fast) hover:text-white"
+                      className="type-small text-body transition-colors duration-(--duration-fast) hover:text-foreground"
                     >
                       {link.label}
                     </a>
@@ -46,7 +43,7 @@ export function SiteFooter() {
         </div>
       </Container>
 
-      <Container className="flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-white/50 sm:flex-row sm:justify-between">
+      <Container className="flex flex-col gap-2 border-t border-line py-6 type-small text-muted sm:flex-row sm:justify-between">
         <p>
           © {site.copyrightYear} {site.legalName}
         </p>

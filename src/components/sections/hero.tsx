@@ -28,16 +28,18 @@ export function Hero() {
         }}
       />
 
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-background" />
+
       <div className="flex flex-col items-center px-5 text-center text-white">
-        <h1 className="max-w-[14ch] text-balance text-[52px] leading-[0.98] tracking-[-0.035em] md:text-[96px]">
+        <h1 className="type-display max-w-[14ch] text-balance">
           {hero.heading}
         </h1>
         {hero.body.map((p) => (
-          <p key={p} className="mt-6 max-w-lg text-pretty text-base text-white/90 [text-shadow:0_1px_14px_rgb(0_0_0/0.6)] md:text-lg">
+          <p key={p} className="type-lead mt-6 max-w-lg text-pretty text-white/90 [text-shadow:0_1px_14px_rgb(0_0_0/0.6)]">
             {p}
           </p>
         ))}
-        <ButtonLink href={primaryCta.href} variant="inverse" className="mt-8">
+        <ButtonLink href={primaryCta.href} className="mt-9">
           {primaryCta.label}
         </ButtonLink>
       </div>
