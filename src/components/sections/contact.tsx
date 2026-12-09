@@ -1,38 +1,32 @@
-import { home, primaryCta, site } from "@/content";
-import { Container, NotchedLink, Placeholder } from "@/components/ui";
+import Image from "next/image";
+import { home } from "@/content";
+import { Logo } from "@/components/brand/logo";
+import { ContactForm } from "./contact-form";
 
-/** Lavender CTA panel with a shape bleeding off the right edge. */
+/** Split contact block after Altitude's "Book a demo": dark form left, photo right. */
 export function Contact() {
-  const { contact } = home;
-  // TODO: point at a real channel once confirmed (site.contact.email).
-  const href = site.contact.email ? `mailto:${site.contact.email}` : primaryCta.href;
-
+  const { image } = home.contact;
   return (
-    <section id="contact" className="scroll-mt-16 overflow-hidden bg-cta">
-      <Container className="relative grid min-h-[420px] items-center md:grid-cols-2">
-        <div className="relative z-10 flex flex-col gap-5 py-20">
-          <h2 className="text-3xl tracking-[-0.025em] md:text-[44px]">{contact.heading}</h2>
-          {contact.body?.map((p) => (
-            <p key={p} className="max-w-md text-body">
-              {p}
-            </p>
-          ))}
-          <NotchedLink href={href} className="mt-6 self-start">
-            {primaryCta.label}
-          </NotchedLink>
+    <section id="contact" className="scroll-mt-16 bg-[#141414] p-3 md:p-4">
+      <div className="grid gap-3 md:min-h-[calc(100svh-92px)] md:grid-cols-2 md:gap-4">
+        <div className="flex flex-col items-center justify-between gap-12 px-5 pt-16 pb-8 md:pt-24">
+          <div className="flex w-full flex-1 items-center justify-center">
+            <ContactForm />
+          </div>
+          <Logo className="h-[13px] w-auto text-white/90" />
         </div>
-        <div aria-hidden className="relative hidden h-full md:block">
-          <Placeholder
-            intent="Brand shape / 3D render"
-            tone="strong"
-            className="absolute top-12 -right-24 h-[380px] w-[300px] rotate-[14deg] rounded-[48px]"
-          />
-          <Placeholder
-            intent="Brand shape / 3D render"
-            className="absolute -bottom-24 right-56 h-[220px] w-[220px] -rotate-[18deg] rounded-[40px]"
-          />
+        <div className="relative min-h-[420px] overflow-hidden rounded-xl md:min-h-0">
+          <Image src={image.src} alt={image.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-[55%_center] saturate-[0.72] contrast-[0.94] brightness-[0.97]" />
+          <a
+            href={image.credit.href}
+            target="_blank"
+            rel="noreferrer"
+            className="absolute right-3 bottom-2.5 text-[11px] text-white/60 transition-colors hover:text-white"
+          >
+            {image.credit.label}
+          </a>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

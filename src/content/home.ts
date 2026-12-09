@@ -54,10 +54,18 @@ export const story = {
   ],
 };
 
-export const contact: SectionCopy = {
-  heading: "Ready to move beyond the current?",
-  // TODO: confirm contact copy and channels with LOOPA.
-  body: [
-    "We work with businesses, enterprise clients, government-linked companies, infrastructure operators and technology partners.",
-  ],
+export const contact = {
+  heading: "Get in touch",
+  subheading: "See how LOOPA fits your operations.",
+  submitLabel: "Send message",
+  consent: "We only use your details to reply to your enquiry.",
+  // Stand-in until LOOPA supplies its own Batang Lupar photo.
+  image: {
+    src: "/batang-lupar.jpg",
+    alt: "Sunset over the Batang Lupar river, seen from the riverbank",
+    credit: {
+      label: "Photo: Scipio66africanus, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Sunset_at_Batang_Lupar.jpg",
+    },
+  },
 };
