@@ -1,26 +1,27 @@
 import { home } from "@/content";
 import { Container } from "@/components/ui";
-import { StoryWave } from "./story-wave";
 
-/** Navy band with centred copy and a rising wave (after Windsurf's mission band). */
+/** Split story block (after Ramp's "Our Story"): heading left, statement + two columns right. */
 export function Story() {
   const { story } = home;
+  const [lead, ...rest] = story.paragraphs;
   return (
-    <section
-      id="story"
-      className="relative isolate flex min-h-[760px] scroll-mt-16 items-start overflow-hidden bg-[#011a3d] pt-24 pb-[320px] text-white md:min-h-[820px] md:items-center md:py-28"
-    >
-      <StoryWave className="pointer-events-none absolute right-0 bottom-0 -z-10 h-[360px] w-full md:h-full md:w-[52%]" />
-      <Container className="flex flex-col items-center text-center">
-        <h2 className="text-[40px] leading-none tracking-[-0.03em] md:text-[64px]">
+    <section id="story" className="scroll-mt-16 bg-white pt-20 pb-6 md:pt-32 md:pb-10">
+      <Container className="grid gap-8 md:grid-cols-2 md:gap-10">
+        <h2 className="text-[36px] leading-none tracking-[-0.03em] md:text-[52px]">
           {story.heading}
         </h2>
-        <div className="mt-10 flex max-w-[34rem] flex-col gap-6 text-[16px] leading-[1.55] text-white/90 md:mt-14 md:text-[18px]">
-          {story.paragraphs.map((p) => (
-            <p key={p} className="text-balance">
-              {p}
-            </p>
-          ))}
+        <div>
+          <p className="text-[24px] leading-[1.25] tracking-[-0.015em] text-balance md:text-[32px]">
+            {lead}
+          </p>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 sm:gap-10 md:mt-16">
+            {rest.map((p) => (
+              <p key={p} className="text-[15px] leading-[1.55] text-body md:text-[16px]">
+                {p}
+              </p>
+            ))}
+          </div>
         </div>
       </Container>
     </section>
