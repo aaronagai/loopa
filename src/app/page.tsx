@@ -1,5 +1,4 @@
 import {
-  About,
   Approach,
   Capabilities,
   Contact,
@@ -8,18 +7,14 @@ import {
   Story,
 } from "@/components/sections";
 
-/**
- * Home page. Currently an unstyled content wireframe: section order and
- * copy are wired up; visual design comes in the next phase.
- */
+/** Home page. Layout follows the Cohere reference (see design-brief.md). */
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <About />
+      <Approach />
       <Industries />
       <Capabilities />
-      <Approach />
       <Story />
       <Contact />
     </>

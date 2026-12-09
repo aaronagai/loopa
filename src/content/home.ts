@@ -2,58 +2,59 @@ import type { SectionCopy } from "@/types/content";
 import { site } from "./site";
 
 /**
- * Section copy for the home page, in page order. Wording is taken
- * from the project brief; refine it here, not inside components.
+ * Section copy for the home page, in page order. Wording comes from the
+ * project brief; refine it here, not inside components.
  */
 
-export const hero: SectionCopy = {
+export const hero = {
   heading: site.tagline,
-  body: [site.description],
-};
-
-export const about: SectionCopy = {
-  eyebrow: "Who we are",
-  heading: "Technology for traditional and asset-intensive industries",
   body: [
-    site.description,
-    "We help businesses modernize their operations through technology, better data infrastructure and intelligent software systems.",
+    "Digital infrastructure, software platforms and intelligent technology for traditional and asset-intensive industries.",
   ],
-};
-
-export const industriesIntro: SectionCopy = {
-  eyebrow: "Industries",
-  heading: "Where we focus",
-};
-
-export const capabilitiesIntro: SectionCopy = {
-  eyebrow: "Capabilities",
-  heading: "What we do",
-};
+  secondaryCta: { label: "Explore capabilities", href: "#capabilities" },
+} satisfies SectionCopy & { secondaryCta: { label: string; href: string } };
 
 export const approach: SectionCopy = {
   eyebrow: "Approach",
   heading: "Systems that become part of how businesses operate",
   body: [
-    "We are not positioning ourselves as just another web development agency. Our ambition is to build technology systems that become part of how businesses operate.",
+    "We help businesses modernize their operations through technology, better data infrastructure and intelligent software systems. We are not just another web development agency.",
     "Over time, we intend to develop our own software products and intellectual property.",
   ],
 };
 
-export const story: SectionCopy = {
-  eyebrow: "Our story",
-  heading: site.tagline,
-  body: [
-    "The name LOOPA draws inspiration from Batang Lupar, one of Sarawak's iconic rivers.",
-    "The river is particularly associated with the Benak, a natural tidal-bore phenomenon where an incoming wave travels upstream against the river's normal current.",
-    "This represents our philosophy: challenging conventional approaches, bringing new ideas into traditional industries, and helping businesses move forward through technology.",
+export const industriesIntro: SectionCopy = {
+  heading: "Technology for traditional and asset-intensive industries",
+};
+
+export const capabilitiesIntro: SectionCopy = {
+  eyebrow: "Capabilities",
+  heading: "What we build",
+};
+
+export const story = {
+  heading: "Our story",
+  aside: site.signoff,
+  cards: [
+    {
+      label: "01 · Batang Lupar",
+      text: "The name LOOPA draws inspiration from Batang Lupar, one of Sarawak's iconic rivers.",
+    },
+    {
+      label: "02 · The Benak",
+      text: "The river is known for the Benak, a tidal bore where an incoming wave travels upstream against the river's normal current.",
+    },
+    {
+      label: "03 · Our philosophy",
+      text: "Challenging conventional approaches, bringing new ideas into traditional industries, and helping businesses move forward through technology.",
+    },
   ],
 };
 
 export const contact: SectionCopy = {
-  eyebrow: "Contact",
-  heading: "Talk to us",
+  heading: "Ready to move beyond the current?",
   // TODO: confirm contact copy and channels with LOOPA.
   body: [
-    "For businesses, enterprise clients, government-linked companies, infrastructure operators and technology partners.",
+    "We work with businesses, enterprise clients, government-linked companies, infrastructure operators and technology partners.",
   ],
 };

@@ -16,7 +16,10 @@ export function Section({
   ...props
 }: SectionProps) {
   return (
-    <section className={cn("scroll-mt-20 py-16", className)} {...props}>
+    <section
+      className={cn("scroll-mt-20 py-20 md:py-28", className)}
+      {...props}
+    >
       <Container className={containerClassName}>{children}</Container>
     </section>
   );

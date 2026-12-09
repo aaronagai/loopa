@@ -1,33 +1,91 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. Deliberately neutral placeholders: palette, type and
- * spacing scale are chosen in the design phase (from Mobbin references).
- * Define tokens here and expose them to Tailwind via @theme.
+ * Design tokens. Direction: Cohere-style layout (Mobbin reference),
+ * applied to LOOPA. Swap values here to rebrand; components only use
+ * the Tailwind names exposed in @theme below.
  */
 :root {
   --background: #ffffff;
-  --foreground: #000000;
+  --foreground: #17171c;
+  --body: #3f3f46;
+  --muted: #71717a;
+  --line: #e4e4e7;
+  --surface: #eeebe6; /* warm card surface */
+  --placeholder: #e4e4e7; /* grey stand-in for images */
+  --placeholder-strong: #d4d4d8;
+  --band: #0f2d24; /* deep green feature band */
+  --band-foreground: #f4f4f5;
+  --ink: #17171c; /* footer + dark tiles */
+  --cta: #eef0fa; /* lavender CTA panel */
+  --accent: #ff7759;
+
+  /* Motion: UI transitions stay at or under 240ms. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 240ms;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-placeholder: var(--placeholder);
+  --color-placeholder-strong: var(--placeholder-strong);
+  --color-band: var(--band);
+  --color-band-foreground: var(--band-foreground);
+  --color-ink: var(--ink);
+  --color-cta: var(--cta);
+  --color-accent: var(--accent);
+
+  --font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out: var(--ease-out);
 }
 
 html {
   scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Hide scrollbars on horizontal scrollers; they keep native scroll. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
