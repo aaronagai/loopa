@@ -17,6 +17,12 @@ export const site = {
   seoTitle: "LOOPA | Software and Systems Company in Sarawak",
   /** Public URL. Set NEXT_PUBLIC_SITE_URL once the domain is chosen. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /**
+   * Let search engines index the site. Keep false while it lives on a
+   * borrowed path (aaronagai.com/loopa) so Google doesn't credit the wrong
+   * domain; set NEXT_PUBLIC_INDEXABLE=true once LOOPA has its own domain.
+   */
+  indexable: process.env.NEXT_PUBLIC_INDEXABLE === "true",
   contact: {
     // TODO: add confirmed contact details (email, phone, address, socials).
     email: null as string | null,

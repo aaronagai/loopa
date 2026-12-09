@@ -9,8 +9,8 @@ import { JsonLd } from "@/lib/json-ld";
 export const metadata: Metadata = {
   title: "Blog: Software, data and digital transformation in Sarawak",
   description: blog.intro,
-  alternates: { canonical: "/blog" },
-  openGraph: { url: "/blog", title: `Blog | ${site.name}`, description: blog.intro },
+  alternates: { canonical: `${site.url}/blog/` },
+  openGraph: { url: `${site.url}/blog/`, title: `Blog | ${site.name}`, description: blog.intro },
 };
 
 export default function BlogIndex() {

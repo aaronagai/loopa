@@ -20,16 +20,16 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     title,
     description: post.description,
     keywords: [post.keyword, "Sarawak", "Kuching", "LOOPA"],
-    alternates: { canonical: postHref(post) },
+    alternates: { canonical: `${site.url}${postHref(post)}/` },
     openGraph: {
       type: "article",
-      url: postHref(post),
+      url: `${site.url}${postHref(post)}/`,
       title,
       description: post.description,
       publishedTime: post.date,
-      images: [{ url: post.cover.src, alt: post.cover.alt }],
+      images: [{ url: `${site.url}${post.cover.src}`, alt: post.cover.alt }],
     },
-    twitter: { card: "summary_large_image", title, description: post.description, images: [post.cover.src] },
+    twitter: { card: "summary_large_image", title, description: post.description, images: [`${site.url}${post.cover.src}`] },
   };
 }
 

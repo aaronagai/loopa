@@ -24,7 +24,9 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  alternates: { canonical: "/" },
+  alternates: { canonical: `${site.url}/` },
+  // Off until the site moves to its own domain (see site.indexable).
+  robots: site.indexable ? undefined : { index: false, follow: true },
   keywords: [
     "software development company Sarawak",
     "systems provider Sarawak",
@@ -39,7 +41,7 @@ export const metadata: Metadata = {
     title: site.seoTitle,
     description: site.description,
     locale: "en_MY",
-    images: [{ url: "/hero.jpg", alt: site.seoTitle }],
+    images: [{ url: `${site.url}/hero.jpg`, alt: site.seoTitle }],
   },
 };
 
