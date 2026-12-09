@@ -5,7 +5,7 @@ import { Eyebrow, Placeholder, Section } from "@/components/ui";
 export function Story() {
   const { story } = home;
   return (
-    <Section id="story" className="pt-0 md:pt-0">
+    <Section id="story">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <h2 className="text-3xl tracking-[-0.025em] md:text-[44px]">{story.heading}</h2>
         <p className="text-sm text-body">{story.aside}</p>

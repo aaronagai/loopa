@@ -1,136 +1,149 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
+import type { ReactNode } from "react";
 import {
+  ArrowUpRight,
   Bolt,
+  Buildings,
   ChartLine,
+  Checklist,
+  Clipboard,
   Code,
   Component,
-  CpuSetting,
-  Database,
+  Doc,
   Globe,
+  GlobePointer,
+  Grid,
   Hierarchy,
+  Key,
   Layers,
-  Link,
-  Map as MapIcon,
+  Lock,
   MagicStar,
+  Map as MapIcon,
+  Mobile,
   Monitor,
+  Plane,
+  Refresh,
   Target,
+  Users,
+  Wifi,
+  Window,
 } from "reicon-react";
-import { capabilities, capabilityStack, type StackIcon } from "@/content";
-import { springs } from "@/lib/springs";
+import { capabilityStack, type StackBox, type StackIcon } from "@/content";
+import { cn } from "@/lib/utils";
 
 const icons: Record<StackIcon, typeof Code> = {
-  monitor: Monitor,
+  web: GlobePointer,
+  mobile: Mobile,
+  dashboard: Monitor,
   decision: Target,
   code: Code,
-  platform: Layers,
+  tools: Window,
+  portal: Users,
   ai: MagicStar,
   workflow: Hierarchy,
   automation: Bolt,
   globe: Globe,
   map: MapIcon,
-  collect: Database,
-  integrate: Link,
-  chart: ChartLine,
+  process: Checklist,
+  modernize: Refresh,
+  adoption: ChartLine,
   component: Component,
-  cpu: CpuSetting,
+  modules: Layers,
+  access: Lock,
+  audit: Doc,
+  governance: Buildings,
+  sensor: Wifi,
+  survey: Clipboard,
+  drone: Plane,
+  sheet: Grid,
+  enterprise: Key,
+  gis: MapIcon,
 };
 
-const nameOf = (id: string) => capabilities.find((c) => c.id === id)?.name ?? id;
+/** One tile: dashed outline, centred line icon, two-line grey label. */
+function Tile({ label, icon, linked }: { label: string; icon: StackIcon; linked?: boolean }) {
+  const Icon = icons[icon];
+  return (
+    <li className="group/tile relative flex min-h-[96px] flex-col items-center justify-center gap-2.5 border border-dashed border-[#dcdad6] bg-[#f6f5f3] px-2 py-4 text-center transition-colors duration-150 ease-out hover:border-[#bdbab4] hover:bg-[#f1f0ed]">
+      {linked && (
+        <ArrowUpRight
+          size={11}
+          aria-hidden
+          className="absolute top-2 right-2 text-[#8a8780] transition-colors duration-150 ease-out group-hover/tile:text-foreground"
+        />
+      )}
+      <Icon
+        size={22}
+        aria-hidden
+        className="text-[#6f6c66] transition-colors duration-150 ease-out group-hover/tile:text-foreground"
+      />
+      <span className="max-w-[10rem] text-[13px] leading-[1.35] text-[#7a7770] transition-colors duration-150 ease-out group-hover/tile:text-foreground">
+        {label}
+      </span>
+    </li>
+  );
+}
+
+function Tiles({ box, cols }: { box: StackBox; cols: string }) {
+  return (
+    <ul className={cn("grid gap-2.5 md:gap-4", cols)}>
+      {box.tiles.map((t) => (
+        <Tile key={t.label} {...t} linked={box.linked} />
+      ))}
+    </ul>
+  );
+}
+
+function Title({ children }: { children: ReactNode }) {
+  return (
+    <h3 className="px-2.5 pt-4 pb-4 text-[19px] leading-tight tracking-[-0.02em] md:px-2.5 md:pt-5 md:pb-5 md:text-[22px]">
+      {children}
+    </h3>
+  );
+}
+
+/** Nested layer: sits inside its parent with a small inset on three sides. */
+function Layer({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={cn("mt-2.5 border border-dashed border-[#e3e1dd] bg-[#fbfbfa] px-1.5 pb-1.5 md:mt-4 md:px-2.5 md:pb-2.5", className)}>
+      {children}
+    </div>
+  );
+}
 
 /**
- * Rox-style architecture stack: layers top to bottom, each holding the
- * capabilities that live there, with a rail for the cross-cutting one.
- * On first view the layers build up from the foundation.
+ * Copy of Rox's architecture diagram: a white card whose layers nest one
+ * inside the other, ending in a split row.
  */
 export function CapabilityStack() {
-  const reduce = useReducedMotion();
-  const { layers, rail } = capabilityStack;
-  const total = layers.length;
+  const [interfaces, intelligence, transformation] = capabilityStack.layers;
+  const [proprietary, sources] = capabilityStack.base;
 
   return (
-    <div className="relative rounded-xl border border-line bg-[#fafafa] p-3 md:p-4">
-      {/* Fine dot grid behind the diagram. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-xl bg-[radial-gradient(rgb(0_0_0/0.07)_1px,transparent_1px)] bg-size-[16px_16px] mask-[linear-gradient(to_bottom,black,transparent)]"
-      />
+    <div className="border border-[#e6e4e0] bg-white px-1.5 pb-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.03)] md:px-2.5 md:pb-2.5">
+      <Title>{interfaces.title}</Title>
+      <Tiles box={interfaces} cols="grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 max-sm:[&>li:last-child:nth-child(odd)]:col-span-2" />
 
-      <div className="relative grid gap-3 lg:grid-cols-[1fr_88px]">
-        <ol className="flex flex-col gap-3">
-          {layers.map((layer, i) => {
-            const number = String(total - i).padStart(2, "0");
-            return (
-              <motion.li
-                key={layer.label}
-                initial={reduce ? false : { opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-                transition={{ ...springs.slow, delay: reduce ? 0 : (total - 1 - i) * 0.07 }}
-                className="grid gap-3 md:grid-cols-[132px_1fr]"
-              >
-                <div className="flex items-baseline gap-2 px-1 pt-1 font-mono text-[11px] tracking-wider text-muted uppercase md:flex-col md:gap-1 md:pt-3">
-                  <span className="text-foreground/40">{number}</span>
-                  <span>{layer.label}</span>
-                </div>
+      <Layer>
+        <Title>{intelligence.title}</Title>
+        <Tiles box={intelligence} cols="grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 max-sm:[&>li:last-child:nth-child(odd)]:col-span-2" />
 
-                <div className="flex flex-col gap-3 md:flex-row">
-                  {layer.groups.map((group) => (
-                    <section
-                      key={group.capabilityId}
-                      className="flex min-w-0 flex-1 flex-col rounded-lg border border-line bg-white p-3"
-                      style={{ flexGrow: group.tiles.length }}
-                    >
-                      <h3 className="px-1 pb-3 text-[14px] leading-snug tracking-tight">
-                        {nameOf(group.capabilityId)}
-                      </h3>
-                      <ul
-                        className="grid flex-1 gap-2"
-                        style={{ gridTemplateColumns: `repeat(${group.tiles.length}, minmax(0, 1fr))` }}
-                      >
-                        {group.tiles.map((tile) => {
-                          const Icon = icons[tile.icon];
-                          return (
-                            <li
-                              key={tile.label}
-                              className="group/tile flex min-h-[88px] flex-col items-center justify-center gap-2 rounded-md border border-line/80 bg-[#fcfcfc] px-2 py-3 text-center transition-colors duration-150 ease-out hover:border-foreground/25 hover:bg-white"
-                            >
-                              <Icon
-                                size={18}
-                                className="text-muted transition-colors duration-150 ease-out group-hover/tile:text-foreground"
-                              />
-                              <span className="text-[12px] leading-tight text-muted transition-colors duration-150 ease-out group-hover/tile:text-foreground">
-                                {tile.label}
-                              </span>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </section>
-                  ))}
-                </div>
-              </motion.li>
-            );
-          })}
-        </ol>
+        <Layer>
+          <Title>{transformation.title}</Title>
+          <Tiles box={transformation} cols="grid-cols-3" />
 
-        {/* Cross-cutting capability: a rail beside every layer. */}
-        <motion.aside
-          initial={reduce ? false : { opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-          transition={{ ...springs.slow, delay: reduce ? 0 : total * 0.07 }}
-          className="flex items-center justify-between gap-3 rounded-lg border border-dashed border-foreground/20 bg-white px-4 py-3 lg:flex-col lg:justify-center lg:px-0 lg:py-6"
-        >
-          <span className="text-[14px] tracking-tight lg:[writing-mode:vertical-rl] lg:rotate-180">
-            {nameOf(rail.capabilityId)}
-          </span>
-          <span className="font-mono text-[11px] tracking-wider text-muted uppercase lg:[writing-mode:vertical-rl] lg:rotate-180">
-            {rail.note}
-          </span>
-        </motion.aside>
-      </div>
+          <div className="grid gap-2.5 md:gap-4 lg:grid-cols-[5fr_6fr]">
+            {[proprietary, sources].map((box) => (
+              <Layer key={box.title}>
+                <Title>{box.title}</Title>
+                <Tiles
+                  box={box}
+                  cols={box.tiles.length > 5 ? "grid-cols-3 sm:grid-cols-6" : "grid-cols-3 sm:grid-cols-5"}
+                />
+              </Layer>
+            ))}
+          </div>
+        </Layer>
+      </Layer>
     </div>
   );
 }

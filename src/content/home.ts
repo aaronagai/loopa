@@ -38,11 +38,10 @@ export const industriesIntro: SectionCopy = {
 };
 
 export const capabilitiesIntro = {
-  eyebrow: "Capabilities",
-  heading: "What we build",
-  subheading: "One connected system, from field data to decisions.",
+  heading: "Built as one connected stack.",
+  subheading: "Ready to deploy across every operation.",
   body: [
-    "Each capability is a layer. Together they turn raw operational data into software that teams use every day.",
+    "From sensors and surveys to the dashboards teams use every day, every layer is designed to work with the one beside it.",
   ],
 } satisfies SectionCopy & { subheading: string };
 

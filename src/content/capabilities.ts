@@ -17,93 +17,76 @@ export const capabilities: Capability[] = [
 ];
 
 /**
- * The capabilities drawn as one system (Rox-style stack), top layer first.
- * Tile labels are split from the capability names above; `icon` keys map
- * to Reicon icons in components/sections/capability-stack.tsx.
+ * The capabilities drawn as one system, copied from Rox's architecture
+ * diagram: each layer sits inside the one above it, and the last row
+ * splits in two. `icon` keys map to Reicon icons in
+ * components/sections/capability-stack.tsx.
  */
 export type StackIcon =
-  | "monitor" | "decision" | "code" | "platform"
+  | "web" | "mobile" | "dashboard" | "decision" | "code" | "tools" | "portal"
   | "ai" | "workflow" | "automation" | "globe" | "map"
-  | "collect" | "integrate" | "chart"
-  | "component" | "cpu";
+  | "process" | "modernize" | "adoption"
+  | "component" | "modules" | "access" | "audit" | "governance"
+  | "sensor" | "survey" | "drone" | "sheet" | "enterprise" | "gis";
 
-export type StackGroup = {
-  capabilityId: Capability["id"];
-  tiles: { label: string; icon: StackIcon }[];
-};
+export type StackTile = { label: string; icon: StackIcon };
+export type StackBox = { title: string; tiles: StackTile[]; linked?: boolean };
 
-export const capabilityStack: {
-  layers: { label: string; groups: StackGroup[] }[];
-  rail: { capabilityId: Capability["id"]; note: string };
-} = {
+export const capabilityStack: { layers: StackBox[]; base: StackBox[] } = {
   layers: [
     {
-      label: "Interfaces",
-      groups: [
-        {
-          capabilityId: "dashboards",
-          tiles: [
-            { label: "Operational dashboards", icon: "monitor" },
-            { label: "Decision support", icon: "decision" },
-          ],
-        },
-        {
-          capabilityId: "software",
-          tiles: [
-            { label: "Custom software", icon: "code" },
-            { label: "Platform development", icon: "platform" },
-          ],
-        },
+      title: "Interfaces / Software",
+      tiles: [
+        { label: "Web Platforms", icon: "web" },
+        { label: "Mobile Apps", icon: "mobile" },
+        { label: "Operational Dashboards", icon: "dashboard" },
+        { label: "Decision Support", icon: "decision" },
+        { label: "Custom Software", icon: "code" },
+        { label: "Internal Tools", icon: "tools" },
+        { label: "Client Portals", icon: "portal" },
       ],
     },
     {
-      label: "Intelligence",
-      groups: [
-        {
-          capabilityId: "ai",
-          tiles: [
-            { label: "AI integrations", icon: "ai" },
-            { label: "Workflows", icon: "workflow" },
-            { label: "Automation", icon: "automation" },
-          ],
-        },
-        {
-          capabilityId: "geospatial",
-          tiles: [
-            { label: "Geospatial technology", icon: "globe" },
-            { label: "Spatial analytics", icon: "map" },
-          ],
-        },
+      title: "Intelligence & Automation",
+      linked: true,
+      tiles: [
+        { label: "AI Integrations", icon: "ai" },
+        { label: "Workflows", icon: "workflow" },
+        { label: "Automation", icon: "automation" },
+        { label: "Geospatial Technology", icon: "globe" },
+        { label: "Spatial Analytics", icon: "map" },
       ],
     },
     {
-      label: "Data",
-      groups: [
-        {
-          capabilityId: "data",
-          tiles: [
-            { label: "Data collection", icon: "collect" },
-            { label: "Integration", icon: "integrate" },
-            { label: "Visualization", icon: "chart" },
-          ],
-        },
-      ],
-    },
-    {
-      label: "Foundation",
-      groups: [
-        {
-          capabilityId: "products",
-          tiles: [
-            { label: "Reusable components", icon: "component" },
-            { label: "Proprietary technology", icon: "cpu" },
-          ],
-        },
+      title: "Digital Transformation Layer",
+      tiles: [
+        { label: "Process Digitization", icon: "process" },
+        { label: "System Modernization", icon: "modernize" },
+        { label: "Team Adoption", icon: "adoption" },
       ],
     },
   ],
-  rail: {
-    capabilityId: "transformation",
-    note: "Across every layer",
-  },
+  base: [
+    {
+      title: "Proprietary Technology",
+      tiles: [
+        { label: "Reusable Components", icon: "component" },
+        { label: "Shared Modules", icon: "modules" },
+        { label: "Access Control", icon: "access" },
+        { label: "Audit Trails", icon: "audit" },
+        { label: "Governance", icon: "governance" },
+      ],
+    },
+    {
+      title: "Data Sources",
+      tiles: [
+        { label: "Sensors / IoT", icon: "sensor" },
+        { label: "Field Surveys", icon: "survey" },
+        { label: "Drone Imagery", icon: "drone" },
+        { label: "Spreadsheets", icon: "sheet" },
+        { label: "Enterprise Systems", icon: "enterprise" },
+        { label: "GIS / Maps", icon: "gis" },
+      ],
+    },
+  ],
 };
