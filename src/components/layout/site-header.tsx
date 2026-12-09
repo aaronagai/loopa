@@ -142,10 +142,10 @@ function Drawer({ id, onNavigate }: { id: DrawerId | null; onNavigate: () => voi
             <ul className="flex flex-col gap-y-5">
               {industries.map((industry) => (
                 <li key={industry.id} className={itemAnim}>
-                  <a href="#industries" onClick={onNavigate} className="group/link block">
+                  <Link href="/#industries" onClick={onNavigate} className="group/link block">
                     <p className="type-24 text-foreground transition-colors group-hover/link:text-body">{industry.name}</p>
                     <p className="mt-1 type-12 text-muted">{industry.short}</p>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -166,7 +166,7 @@ function Drawer({ id, onNavigate }: { id: DrawerId | null; onNavigate: () => voi
 
       <div className="flex w-[312px] shrink-0 flex-col gap-4 border-l border-line bg-surface pt-6 pb-9 pl-6">
         <p className="type-12 font-medium text-muted">Featured</p>
-        <a href="#story" onClick={onNavigate} className={cn("group/feat flex flex-col gap-4 pr-6", itemAnim)}>
+        <Link href="/#story" onClick={onNavigate} className={cn("group/feat flex flex-col gap-4 pr-6", itemAnim)}>
           <div className="overflow-hidden">
             <Placeholder
               intent="Featured: Batang Lupar / Benak photo"
@@ -178,7 +178,7 @@ function Drawer({ id, onNavigate }: { id: DrawerId | null; onNavigate: () => voi
             The story behind LOOPA: Batang Lupar and the Benak
             <span className="ml-1.5 inline-block transition-transform group-hover/feat:translate-x-1">→</span>
           </span>
-        </a>
+        </Link>
       </div>
     </div>
   );
@@ -198,9 +198,9 @@ function SmallLinks({ items, onNavigate }: { items: { id: string; name: string }
     <ul className="flex flex-col gap-y-4">
       {items.map((item) => (
         <li key={item.id} className={itemAnim}>
-          <a href="#capabilities" onClick={onNavigate} className="type-14 text-body transition-colors hover:text-foreground">
+          <Link href="/#capabilities" onClick={onNavigate} className="type-14 text-body transition-colors hover:text-foreground">
             {item.name}
-          </a>
+          </Link>
         </li>
       ))}
     </ul>

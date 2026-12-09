@@ -1,13 +1,14 @@
+import Link from "next/link";
 import { capabilities, industries, mainNav, primaryCta, site } from "@/content";
 import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/ui";
 
 const columns = [
-  { title: "Industries", links: industries.map((i) => ({ label: i.name, href: "#industries" })) },
-  { title: "Capabilities", links: capabilities.slice(0, 5).map((c) => ({ label: c.name, href: "#capabilities" })) },
+  { title: "Industries", links: industries.map((i) => ({ label: i.name, href: "/#industries" })) },
+  { title: "Capabilities", links: capabilities.slice(0, 5).map((c) => ({ label: c.name, href: "/#capabilities" })) },
   {
     title: "Company",
-    links: [...mainNav.filter((n) => n.href !== "#industries" && n.href !== "#capabilities"), primaryCta],
+    links: [...mainNav.filter((n) => n.href !== "/#industries" && n.href !== "/#capabilities"), primaryCta],
   },
 ];
 
@@ -29,12 +30,12 @@ export function SiteFooter() {
               <ul className="flex flex-col gap-3">
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    <a
+                    <Link
                       href={link.href}
                       className="type-small text-body transition-colors duration-(--duration-fast) hover:text-foreground"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

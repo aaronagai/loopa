@@ -19,5 +19,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## LOOPA project notes
 
 - Copy lives in `src/content/`; components stay presentational. Never invent clients, case studies, testimonials or metrics.
-- Design not chosen yet: don't add colours, fonts or visual styling until the owner supplies a direction.
+- Design system is set (dark, monochrome, no rounded corners): see "Design system" in design-brief.md.
+- Blog posts live in `src/content/blog.ts`: one target search phrase each, public facts with sources, a distinct credited cover photo per post.
 - Icons: `reicon-react` only. Motion: `motion/react` with tokens from `src/lib/springs.ts`.

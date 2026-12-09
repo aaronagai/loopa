@@ -9,7 +9,7 @@ import { site } from "./site";
 export const hero = {
   heading: site.tagline,
   body: [
-    "Digital infrastructure, software platforms and intelligent technology for traditional and asset-intensive industries.",
+    "Sarawak-built digital infrastructure, software platforms and intelligent systems for traditional and asset-intensive industries.",
   ],
   /** Temporary stock photo; swap for LOOPA's own shot later. */
   image: {

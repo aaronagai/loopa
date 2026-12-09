@@ -3,6 +3,7 @@ import { Geist_Mono, Inter_Tight } from "next/font/google";
 import { site } from "@/content";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { JsonLd } from "@/lib/json-ld";
 import "./globals.css";
 
 const display = Inter_Tight({
@@ -18,17 +19,27 @@ const mono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | ${site.tagline}`,
+    default: site.seoTitle,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
+  alternates: { canonical: "/" },
+  keywords: [
+    "software development company Sarawak",
+    "systems provider Sarawak",
+    "digital transformation Sarawak",
+    "Kuching software company",
+    "plantation management system",
+    "GIS mapping Sarawak",
+  ],
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} | ${site.tagline}`,
+    title: site.seoTitle,
     description: site.description,
     locale: "en_MY",
+    images: [{ url: "/hero.jpg", alt: site.seoTitle }],
   },
 };
 
@@ -39,6 +50,31 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: site.legalName,
+            alternateName: site.name,
+            url: site.url,
+            logo: `${site.url}/icon.svg`,
+            slogan: site.tagline,
+            description: site.description,
+            areaServed: [
+              { "@type": "State", name: "Sarawak" },
+              { "@type": "Country", name: "Malaysia" },
+            ],
+            address: { "@type": "PostalAddress", addressRegion: "Sarawak", addressCountry: "MY" },
+            knowsAbout: [
+              "Custom software development",
+              "Digital transformation",
+              "Operational dashboards",
+              "Geospatial and GIS platforms",
+              "Plantation management systems",
+              "Asset monitoring",
+            ],
+          }}
+        />
         <SiteHeader />
         <main className="flex-1 pt-[60px]">{children}</main>
         <SiteFooter />

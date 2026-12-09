@@ -12,7 +12,9 @@ export const site = {
   copyrightYear: 2026,
   industry: "Technology, software and digital infrastructure",
   description:
-    "LOOPA is a technology company building digital infrastructure, software platforms and intelligent technology solutions for traditional and asset-intensive industries.",
+    "LOOPA is a Sarawak technology company building software, data platforms and operational systems for plantations, energy, utilities, construction and geospatial work across Sarawak and Malaysia.",
+  /** Default <title>: leads with what people search for. */
+  seoTitle: "LOOPA | Software and Systems Company in Sarawak",
   /** Public URL. Set NEXT_PUBLIC_SITE_URL once the domain is chosen. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   contact: {

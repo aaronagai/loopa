@@ -4,5 +4,5 @@ export { industries } from "./industries";
 export { capabilities, capabilityStack } from "./capabilities";
 export type { StackIcon, StackTile, StackBox } from "./capabilities";
 export * as home from "./home";
-export { blog } from "./blog";
-export type { BlogPost } from "./blog";
+export { blog, getPost, postHref, readTime, formatDate } from "./blog";
+export type { BlogPost, Block } from "./blog";
