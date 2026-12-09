@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 /**
  * Fan of curved bands rising from the bottom edge, after Windsurf's mission
  * band. Read here as the Benak: a wave pushing upstream.
@@ -29,6 +31,10 @@ function region(i: number) {
 }
 
 export function StoryWave({ className }: { className?: string }) {
+  const id = useId().replace(/:/g, "");
+  const fill = `wave-fill-${id}`;
+  const fade = `wave-fade-${id}`;
+  const mask = `wave-mask-${id}`;
   return (
     <svg
       viewBox="0 0 1000 1000"
@@ -37,23 +43,23 @@ export function StoryWave({ className }: { className?: string }) {
       className={className}
     >
       <defs>
-        <linearGradient id="wave-fill" x1="0" y1="1" x2="1" y2="0.15">
+        <linearGradient id={fill} x1="0" y1="1" x2="1" y2="0.15">
           <stop offset="0" stopColor="#ffc9a8" />
           <stop offset="0.22" stopColor="#ffe28a" />
           <stop offset="0.38" stopColor="#f2a3d9" />
           <stop offset="0.6" stopColor="#3f7bff" />
           <stop offset="1" stopColor="#0b4fd9" />
         </linearGradient>
-        <linearGradient id="wave-fade" x1="0" y1="1" x2="0" y2="0">
+        <linearGradient id={fade} x1="0" y1="1" x2="0" y2="0">
           <stop offset="0.35" stopColor="#fff" stopOpacity="1" />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
-        <mask id="wave-mask">
-          <rect width="1000" height="1000" fill="url(#wave-fade)" />
+        <mask id={mask}>
+          <rect width="1000" height="1000" fill={`url(#${fade})`} />
         </mask>
       </defs>
-      <g mask="url(#wave-mask)">
-        <path d={region(0)} fill="url(#wave-fill)" />
+      <g mask={`url(#${mask})`}>
+        <path d={region(0)} fill={`url(#${fill})`} />
         {STARTS.slice(1).map((_, k) => (
           <path key={k} d={region(k + 1)} fill="#011a3d" fillOpacity={0.1} />
         ))}
