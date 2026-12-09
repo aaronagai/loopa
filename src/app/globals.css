@@ -1,88 +1,92 @@
 @import "tailwindcss";
 
 /*
- * Design tokens, taken from cohere.com's computed styles (Dec 2026).
- * Components only use the Tailwind names exposed in @theme below.
+ * Design tokens. Direction: Cohere-style layout (Mobbin reference),
+ * applied to LOOPA. Swap values here to rebrand; components only use
+ * the Tailwind names exposed in @theme below.
  */
 :root {
   --background: #ffffff;
-  --foreground: #212121; /* volcanic-900 */
-  --ink: #17171c; /* neutral-15: buttons, footer */
-  --muted: #73738a; /* neutral-45: labels, sub-lines */
-  --hover: #f2f2f2; /* neutral-90: nav pill, featured column */
+  --foreground: #17171c;
+  --body: #3f3f46;
+  --muted: #71717a;
   --line: #e4e4e7;
-  --sand: #f0eee9; /* warm section + card surface */
-  --forest: #062c22; /* first stacked card */
-  --pine: #152717; /* approach band */
-  --moss: #355146; /* closing CTA */
-  --placeholder: #e4e4e7; /* grey stand-ins for images */
-  --placeholder-mid: #a1a1aa; /* stand-ins behind white text */
-  --placeholder-dark: #3f3f46; /* stand-ins inside dark cards */
-  --coral: #ff7759;
-  --violet: #7670c5;
+  --surface: #eeebe6; /* warm card surface */
+  --placeholder: #e4e4e7; /* grey stand-in for images */
+  --placeholder-strong: #d4d4d8;
+  --band: #0f2d24; /* deep green feature band */
+  --band-foreground: #f4f4f5;
+  --ink: #17171c; /* footer + dark tiles */
+  --cta: #eef0fa; /* lavender CTA panel */
+  --accent: #ff7759;
+
+  /* Header (matched to cohere.com) */
+  --hover: #f2f2f2;
   --blue: #4c6ee6;
   --lilac: #d18ee2;
-
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Motion: UI transitions stay at or under 240ms. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 240ms;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-ink: var(--ink);
+  --color-body: var(--body);
   --color-muted: var(--muted);
-  --color-hover: var(--hover);
   --color-line: var(--line);
-  --color-sand: var(--sand);
-  --color-forest: var(--forest);
-  --color-pine: var(--pine);
-  --color-moss: var(--moss);
+  --color-surface: var(--surface);
   --color-placeholder: var(--placeholder);
-  --color-placeholder-mid: var(--placeholder-mid);
-  --color-placeholder-dark: var(--placeholder-dark);
-  --color-coral: var(--coral);
-  --color-violet: var(--violet);
+  --color-placeholder-strong: var(--placeholder-strong);
+  --color-band: var(--band);
+  --color-band-foreground: var(--band-foreground);
+  --color-ink: var(--ink);
+  --color-cta: var(--cta);
+  --color-accent: var(--accent);
+  --color-hover: var(--hover);
   --color-blue: var(--blue);
-  --color-lilac: var(--lilac);
-
-  /* Cohere: CohereText -> Space Grotesk, Unica77 -> Inter, CohereMono -> mono. */
-  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-placeholder-mid: #a1a1aa;
 
   --ease-standard: var(--ease-standard);
-
-  --animate-fade-in-up: fadeInUp 0.5s ease-in-out forwards;
   --animate-fade-in-down-drawer: fadeInDownDrawer 0.5s ease-in-out forwards;
-  --animate-marquee: marquee var(--marquee-duration, 60s) linear infinite;
+
+  --font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out: var(--ease-out);
 }
 
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(25%); }
-  to { opacity: 1; transform: translateY(0); }
-}
 @keyframes fadeInDownDrawer {
   from { opacity: 0; transform: translateY(-25%); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
 
-/* Cohere's type scale ("web3"). */
+/* Header type sizes (cohere.com scale). */
 @utility type-12 { font-size: 0.75rem; line-height: 140%; }
 @utility type-14 { font-size: 0.875rem; line-height: 140%; }
-@utility type-16 { font-size: 1rem; line-height: 140%; }
-@utility type-18 { font-size: 1.125rem; line-height: 140%; }
-@utility type-20 { font-size: 1.25rem; line-height: 130%; }
 @utility type-24 { font-size: 1.5rem; line-height: 130%; }
-@utility type-28 { font-size: 1.75rem; line-height: 120%; letter-spacing: -0.01em; }
-@utility type-32 { font-size: 2rem; line-height: 100%; letter-spacing: -0.02em; }
-@utility type-48 { font-size: 3rem; line-height: 120%; letter-spacing: -0.01em; }
-@utility type-60 { font-size: 3.75rem; line-height: 100%; letter-spacing: -0.02em; }
-@utility type-96 { font-size: 6rem; line-height: 100%; letter-spacing: -0.02em; }
-@utility type-eyebrow { font-size: 0.875rem; line-height: 140%; letter-spacing: 0.02em; text-transform: uppercase; }
+
+/* Header CTA: blurred coral-to-lilac glow slides in behind on hover. */
+.btn-glow { position: relative; isolation: isolate; transition: background-color 0.3s, color 0.3s; }
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 32px;
+  background: linear-gradient(270deg, var(--lilac), var(--accent));
+  filter: blur(8px);
+  opacity: 0;
+  transform: translate(-6px, 6px);
+  transition: transform 0.5s var(--ease-standard), filter 0.5s var(--ease-standard), opacity 0.5s var(--ease-standard);
+}
+@media (hover: hover) {
+  .btn-glow:hover::before { opacity: 1; transform: translate(-8px, 8px); }
+}
 
 html {
   scroll-behavior: smooth;
@@ -93,52 +97,35 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Hidden until scrolled into view (see <Reveal>). */
-[data-reveal] { opacity: 0; }
-[data-reveal="in"] { animation: var(--animate-fade-in-up); }
-
-/* Primary buttons: blurred coral-to-lilac glow slides in behind on hover. */
-.btn-glow { position: relative; isolation: isolate; transition: background-color 0.3s, color 0.3s; }
-.btn-glow::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 32px;
-  background: linear-gradient(270deg, var(--lilac), var(--coral));
-  filter: blur(8px);
-  opacity: 0;
-  transform: translate(-6px, 6px);
-  transition: transform 0.5s var(--ease-standard), filter 0.5s var(--ease-standard), opacity 0.5s var(--ease-standard);
-}
-@media (hover: hover) {
-  .btn-glow:hover::before { opacity: 1; transform: translate(-8px, 8px); }
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
-/* Check-circle bullets, as in Cohere's industry lists. */
-.check-list > li { position: relative; padding-left: 1.5rem; }
-.check-list > li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.25em;
-  width: 1rem;
-  height: 1rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23212121' stroke-width='1.2'%3E%3Ccircle cx='8' cy='8' r='7.2'/%3E%3Cpath d='M5 8.2l2 2 4-4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+p {
+  text-wrap: pretty;
 }
 
-.no-scrollbar { scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
+/* Hide scrollbars on horizontal scrollers; they keep native scroll. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  [data-reveal] { opacity: 1; animation: none !important; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

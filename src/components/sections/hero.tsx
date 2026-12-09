@@ -1,32 +1,38 @@
-import { home } from "@/content";
-import { Container, Placeholder } from "@/components/ui";
+import { home, primaryCta } from "@/content";
+import { ButtonLink, Container, Placeholder } from "@/components/ui";
 
-/** Centred 96px headline, 18px intro, then a full-width product image. */
 export function Hero() {
   const { hero } = home;
   return (
-    <>
-      <section id="top" className="px-4 pt-28 pb-12 text-center md:pt-40 md:pb-20">
-        <h1 className="mx-auto mb-4 max-w-[1128px] font-display type-60 lg:type-96 opacity-0 motion-safe:animate-fade-in-up motion-reduce:opacity-100">
-          {hero.lines[0]} <br />
-          {hero.lines[1]}
+    <section id="top" className="pt-16 pb-6 md:pt-24">
+      <Container className="flex flex-col items-center text-center">
+        <h1 className="max-w-4xl text-[44px] leading-[1.05] tracking-[-0.03em] md:text-[72px]">
+          {hero.heading}
         </h1>
-        <p
-          className="mx-auto type-16 opacity-0 motion-safe:animate-fade-in-up motion-reduce:opacity-100 lg:w-[655px] lg:type-18"
-          style={{ animationDelay: "0.1s" }}
-        >
-          {hero.body}
-        </p>
-      </section>
+        {hero.body.map((p) => (
+          <p key={p} className="mt-5 max-w-xl text-base text-body md:text-lg">
+            {p}
+          </p>
+        ))}
+        <div className="mt-8 flex items-center gap-6">
+          <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
+          <ButtonLink href={hero.secondaryCta.href} variant="text">
+            {hero.secondaryCta.label}
+          </ButtonLink>
+        </div>
+      </Container>
 
-      <section className="pb-12 md:pb-20">
-        <Container>
-          <Placeholder
-            intent="Hero: LOOPA product UI over a Sarawak landscape (2720x1120)"
-            className="aspect-[4/3] w-full rounded-[10px] md:aspect-[2720/1120] md:rounded-[20px]"
-          />
-        </Container>
-      </section>
-    </>
+      <Container className="mt-14 grid gap-4 md:mt-20 md:grid-cols-[2fr_1fr]">
+        <Placeholder
+          intent="Product shot: LOOPA dashboard over a landscape"
+          className="aspect-[4/3] rounded-2xl md:aspect-auto md:h-[560px]"
+        />
+        <Placeholder
+          intent="Photo: people at work in the field"
+          tone="strong"
+          className="hidden rounded-2xl md:block md:h-[560px]"
+        />
+      </Container>
+    </section>
   );
 }

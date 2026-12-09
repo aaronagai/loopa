@@ -49,7 +49,7 @@ export function SiteHeader() {
       />
       <header className="fixed inset-x-0 top-0 z-[100]" onMouseLeave={scheduleClose}>
         <div className="relative z-10 bg-white">
-          <div className="mx-4 flex h-[60px] items-center lg:mx-10">
+          <div className="mx-auto flex h-[60px] max-w-[1440px] items-center px-5 md:px-8">
             <Link
               href="/"
               aria-label={`${site.name} home`}
@@ -135,8 +135,8 @@ function Drawer({ id, onNavigate }: { id: DrawerId | null; onNavigate: () => voi
   if (!id) return <div className="h-[420px]" />;
 
   return (
-    <div className="ml-10 flex min-h-[420px]">
-      <div className="flex flex-1">
+    <div className="flex min-h-[420px]">
+      <div className="flex flex-1 pl-[max(2rem,calc((100vw-1440px)/2+2rem))]">
         {id === "industries" && (
           <Column label="Industries" width="w-[400px]">
             <ul className="flex flex-col gap-y-5">

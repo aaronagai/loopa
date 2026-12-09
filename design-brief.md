@@ -1,30 +1,22 @@
 # LOOPA design brief
 
-**Direction (approved 9 Dec 2026):** a one-to-one copy of cohere.com's live homepage (layout, type scale, colours, spacing and interactions), carrying LOOPA content. Images are plain grey `<Placeholder intent="...">` blocks until real assets exist. Values were read from cohere.com's computed styles and CSS.
+**Direction (approved 9 Dec 2026):** Cohere's homepage layout and style, applied to LOOPA content. Images are plain grey placeholders (`<Placeholder intent="...">`) until real assets exist.
 
-## Header (matched behaviour)
-- Fixed white bar, 60px. Logo, then nav items (14px, `px-3 py-1.5` pills), CTA pill on the right.
-- Hover: the label rolls up (two stacked copies, 300ms ease-out).
-- Items with a drawer: grey `#f2f2f2` pill while open (200ms); drawer opens via grid-rows 0fr→1fr over 650ms ease-in-out; drawer items fade down (`fadeInDownDrawer`, 0.5s); grey 312px "Featured" column on the right.
-- The page behind blurs (30px) and dims (black/20) over 300ms, masked to fade out downward.
-- Primary buttons: a blurred coral→lilac glow slides in behind on hover (0.5s).
+Reference: [Cohere hero](https://mobbin.com/sites/sections/d54bc70e-c2b1-4d2b-93ce-6ecb42bb0ef4) · [industries](https://mobbin.com/sites/sections/67216acf-375e-430d-b218-a463f7a2613d) · [footer](https://mobbin.com/sites/sections/4dc7bb69-15d2-48cf-ba77-a353d23dfc44)
 
-## Sections (Cohere → LOOPA)
-| Cohere | LOOPA |
-|---|---|
-| Hero "Your AI. Your rules." 96px + full-width product image | "Move Beyond the Current." + grey hero image |
-| Client-logo marquee (69s) | Text marquee of the sectors served (no clients yet) |
-| Full-bleed split "AI for Empowerment" | "Born in Sarawak. Built for the real world." |
-| Sand "Purpose-built AI solutions", sticky stacked cards | "What we build": 3 capability cards |
-| "Powering progress across industries" accordion | Energy / Utilities / Geospatial accordion |
-| "Why leading teams trust Cohere" cards | "The story behind the name" cards |
-| Latest news | Omitted (no news yet) |
-| Pine security band + certification badges | Approach band + capability marks (grey circles) |
-| "Ready to put AI to work?" image CTA | "Ready to move beyond the current?" |
-| Dark footer | Dark footer, LOOPA columns |
+| # | Section | Cohere pattern |
+|---|---|---|
+| 1 | Header | Matched to live cohere.com (kept from the 1:1 pass): fixed 60px bar, LOOPA logo, nav labels roll up on hover, Industries/Capabilities open a 650ms drawer with a grey Featured column, page behind blurs and dims, glow CTA; menu panel on phone |
+| 2 | Hero | Centred large light grotesk headline, pill + underlined link, 2/3 + 1/3 image row |
+| 3 | Approach | Deep green band, headline + side copy, product frame |
+| 4 | Industries | Photo card rail, arrows top-right, progress bar |
+| 5 | Capabilities | Bento grid (1+2 / 2+1 / 1+1+1), grey, dark and outlined tiles |
+| 6 | Story | Warm cards with mono labels (Cohere "latest news") |
+| 7 | Contact | Lavender panel, angled CTA, shapes bleeding off the edge |
+| 8 | Footer | Near-black, statement left, link columns, legal row |
 
-## Type
-Cohere's fonts are licensed custom faces; we use the fallbacks Cohere itself declares: Space Grotesk (for CohereText headlines), Inter (for Unica77 body), Geist Mono (for CohereMono eyebrows).
+Tokens live in `src/app/globals.css`. Type: Inter Tight (display/body), Geist Mono (labels) as stand-ins for Cohere's custom faces.
 
-## Open
-Real photography and product shots, capability icons, contact channel, client logos (when they exist).
+Open: logo, photography, product screenshots, contact channel.
+
+**9 Dec 2026:** a one-to-one copy of the live cohere.com was tried and reverted at the owner's request; only its header was kept (commit 8e7e4f5 has the full version).

@@ -44,7 +44,7 @@ export function MobileMenu() {
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="flex h-12 items-center font-display type-28"
+                  className="flex h-12 items-center text-2xl tracking-tight"
                 >
                   {item.label}
                 </a>

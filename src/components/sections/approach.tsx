@@ -1,35 +1,41 @@
 import { home, primaryCta } from "@/content";
-import { ArrowLink, Container, Reveal } from "@/components/ui";
+import { ButtonLink, Container, Eyebrow, Placeholder } from "@/components/ui";
 
-/** Deep pine band (Cohere's security band), with a row of capability marks. */
+/** Deep-green feature band with a product frame (Cohere's "North" band). */
 export function Approach() {
   const { approach } = home;
   return (
-    <section id="approach" className="scroll-mt-[60px] bg-pine text-white">
-      <Container className="pt-16 text-center md:pt-24">
-        <Reveal>
-          <h2 className="mx-auto mb-4 max-w-[1128px] type-28 lg:type-48">{approach.heading}</h2>
-        </Reveal>
-        <Reveal delay={100}>
-          <p className="mx-auto mb-6 type-16 lg:mb-10 lg:w-[655px] lg:type-18">{approach.body}</p>
-        </Reveal>
-        <Reveal delay={150} className="flex justify-center">
-          <ArrowLink href={primaryCta.href} className="text-white lg:type-18">
-            Talk to us
-          </ArrowLink>
-        </Reveal>
+    <section
+      id="approach"
+      className="mt-20 scroll-mt-16 bg-band text-band-foreground md:mt-28"
+    >
+      <Container className="grid gap-10 pt-20 md:grid-cols-12 md:pt-28">
+        <div className="md:col-span-7 md:col-start-2">
+          <Eyebrow className="text-band-foreground/60">{approach.eyebrow}</Eyebrow>
+          <h2 className="mt-5 text-4xl leading-[1.08] tracking-[-0.025em] md:text-[56px]">
+            {approach.heading}
+          </h2>
+        </div>
+        <div className="flex flex-col gap-4 text-band-foreground/75 md:col-span-3 md:col-start-9 md:self-end">
+          {approach.body?.map((p) => <p key={p}>{p}</p>)}
+          <ButtonLink
+            href={primaryCta.href}
+            variant="inverse"
+            size="sm"
+            className="mt-2 self-start"
+          >
+            {primaryCta.label}
+          </ButtonLink>
+        </div>
       </Container>
 
-      <Container className="pt-10 pb-12 md:pb-20">
-        <ul className="mx-auto flex w-fit max-w-[392px] flex-wrap justify-center gap-x-4 gap-y-6 md:max-w-[408px] md:gap-x-6 md:gap-y-8 lg:max-w-none lg:gap-[55px]">
-          {approach.pillars.map((pillar) => (
-            <li key={pillar} className="flex w-[120px] shrink-0 flex-col items-center gap-3">
-              {/* TODO: replace with a capability icon or badge. */}
-              <div aria-hidden className="size-[88px] rounded-full bg-white/15" />
-              <p className="text-center type-14">{pillar}</p>
-            </li>
-          ))}
-        </ul>
+      <Container className="mt-16 md:mt-20">
+        <div className="mx-auto max-w-5xl rounded-t-xl border border-b-0 border-white/15 bg-white/5 p-2 pb-0">
+          <Placeholder
+            intent="Product shot: operations dashboard"
+            className="aspect-[16/9] rounded-t-lg opacity-25"
+          />
+        </div>
       </Container>
     </section>
   );

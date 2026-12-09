@@ -1,29 +1,31 @@
 import { home } from "@/content";
-import { Container, Eyebrow, Placeholder, Reveal } from "@/components/ui";
+import { Eyebrow, Placeholder, Section } from "@/components/ui";
 
-/** Sand cards (Cohere's customer stories), telling the name story. */
+/** Warm card row (Cohere's "latest news" cards), telling the name story. */
 export function Story() {
   const { story } = home;
   return (
-    <section id="story" className="scroll-mt-[60px] pt-16 pb-12 md:pt-36 md:pb-20">
-      <Container>
-        <Reveal>
-          <h2 className="mb-10 max-w-[600px] type-28 lg:mb-12 lg:type-48">{story.heading}</h2>
-        </Reveal>
-        <ul className="grid gap-4 md:grid-cols-3 lg:gap-6">
-          {story.cards.map((card, i) => (
-            <li key={card.eyebrow} className="flex">
-              <Reveal delay={i * 100} className="flex w-full flex-col rounded-lg bg-sand p-4 text-ink lg:rounded-xl">
-                <div className="mb-5 aspect-video w-full overflow-hidden rounded-[6px] md:rounded-[8px]">
-                  <Placeholder intent={`Story image: ${card.eyebrow}`} tone="mid" className="h-full w-full" />
-                </div>
-                <Eyebrow className="mb-5 font-mono">{card.eyebrow}</Eyebrow>
-                <h3 className="mb-10 type-20 lg:type-24">{card.heading}</h3>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </section>
+    <Section id="story" className="pt-0 md:pt-0">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <h2 className="text-3xl tracking-[-0.025em] md:text-[44px]">{story.heading}</h2>
+        <p className="text-sm text-body">{story.aside}</p>
+      </div>
+
+      <ul className="mt-10 grid gap-4 md:grid-cols-3">
+        {story.cards.map((card) => (
+          <li key={card.label} className="flex flex-col gap-5 rounded-xl bg-surface p-2 pb-8">
+            <Placeholder
+              intent={`Image: ${card.label}`}
+              tone="strong"
+              className="aspect-[16/7] rounded-lg"
+            />
+            <div className="flex flex-col gap-3 px-3">
+              <Eyebrow>{card.label}</Eyebrow>
+              <p className="text-lg leading-snug tracking-tight">{card.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }

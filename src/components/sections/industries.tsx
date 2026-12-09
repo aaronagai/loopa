@@ -1,18 +1,11 @@
 import { home, industries } from "@/content";
-import { Container, Reveal } from "@/components/ui";
-import { IndustryAccordion } from "./industry-accordion";
+import { Carousel } from "./industries-carousel";
 
 export function Industries() {
   return (
-    <section id="industries" className="scroll-mt-[60px]">
-      <Container className="pt-16 pb-12 text-center md:pt-36 md:pb-20">
-        <Reveal>
-          <h2 className="type-28 lg:type-48">{home.industriesIntro.heading}</h2>
-        </Reveal>
-      </Container>
-      <Container>
-        <IndustryAccordion items={industries} />
-      </Container>
+    <section id="industries" className="scroll-mt-16 py-20 md:py-28">
+      <Carousel heading={home.industriesIntro.heading} items={industries} />
     </section>
   );
 }
+
