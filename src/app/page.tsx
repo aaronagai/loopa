@@ -1,22 +1,26 @@
 import {
   Approach,
-  Capabilities,
-  Contact,
+  Closing,
   Hero,
   Industries,
+  Solutions,
+  Split,
   Story,
+  Ticker,
 } from "@/components/sections";
 
-/** Home page. Layout follows the Cohere reference (see design-brief.md). */
+/** Home page. Section order and style follow cohere.com (see design-brief.md). */
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <Approach />
+      <Ticker />
+      <Split />
+      <Solutions />
       <Industries />
-      <Capabilities />
       <Story />
-      <Contact />
+      <Approach />
+      <Closing />
     </>
   );
 }

@@ -1,6 +1,6 @@
 /**
- * Shared shapes for website content. Keep copy in `src/content`,
- * keep components presentational: they receive these types as props.
+ * Shared shapes for website content. Copy lives in `src/content`;
+ * components stay presentational and receive these as props.
  */
 
 export type NavItem = {
@@ -12,6 +12,8 @@ export type NavItem = {
 export type Industry = {
   id: string;
   name: string;
+  /** One line for the nav drawer. */
+  short: string;
   summary: string;
   focusAreas: string[];
 };
@@ -19,11 +21,9 @@ export type Industry = {
 export type Capability = {
   id: string;
   name: string;
-  description?: string;
 };
 
 export type SectionCopy = {
-  /** Small label above the heading. Optional. */
   eyebrow?: string;
   heading: string;
   body?: string[];

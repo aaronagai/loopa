@@ -1,6 +1,8 @@
 export { Hero } from "./hero";
-export { Approach } from "./approach";
+export { Ticker } from "./ticker";
+export { Split } from "./split";
+export { Solutions } from "./solutions";
 export { Industries } from "./industries";
-export { Capabilities } from "./capabilities";
 export { Story } from "./story";
-export { Contact } from "./contact";
+export { Approach } from "./approach";
+export { Closing } from "./closing";

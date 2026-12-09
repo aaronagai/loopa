@@ -1,13 +1,14 @@
-import Link from "next/link";
-import { Section } from "@/components/ui";
+import { Button, Container } from "@/components/ui";
 
 export default function NotFound() {
   return (
-    <Section id="not-found">
-      <h1>Page not found</h1>
-      <Link href="/" className="mt-4 inline-block">
-        Back to home
-      </Link>
-    </Section>
+    <section className="pt-40 pb-24 text-center">
+      <Container>
+        <h1 className="font-display type-60">Page not found</h1>
+        <Button href="/" className="mx-auto mt-8">
+          Back to home
+        </Button>
+      </Container>
+    </section>
   );
 }

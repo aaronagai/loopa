@@ -17,14 +17,14 @@ export function MobileMenu() {
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((v) => !v)}
-        className="flex size-11 items-center justify-center rounded-full transition-transform duration-(--duration-fast) ease-out active:scale-[0.94]"
+        className="-mr-2 flex size-11 items-center justify-center rounded-full transition-transform duration-(--duration-fast) ease-out active:scale-[0.94]"
       >
         {open ? <X size={22} /> : <Menu size={22} />}
       </button>
@@ -33,7 +33,7 @@ export function MobileMenu() {
         id="mobile-menu"
         inert={!open}
         className={cn(
-          "absolute inset-x-0 top-full grid border-b border-line bg-background transition-[grid-template-rows,opacity] duration-(--duration-slow) ease-out",
+          "absolute inset-x-0 top-[60px] grid border-b border-line bg-background transition-[grid-template-rows,opacity] duration-(--duration-slow) ease-out",
           open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         )}
       >
@@ -44,7 +44,7 @@ export function MobileMenu() {
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="flex h-12 items-center text-2xl tracking-tight"
+                  className="flex h-12 items-center font-display type-28"
                 >
                   {item.label}
                 </a>

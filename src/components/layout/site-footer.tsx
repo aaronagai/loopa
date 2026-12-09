@@ -1,56 +1,51 @@
 import { capabilities, industries, mainNav, primaryCta, site } from "@/content";
+import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/ui";
 
 const columns = [
-  {
-    title: "Industries",
-    links: industries.map((i) => ({ label: i.name, href: "#industries" })),
-  },
-  {
-    title: "Capabilities",
-    links: capabilities.slice(0, 5).map((c) => ({ label: c.name, href: "#capabilities" })),
-  },
+  { title: "Industries", links: industries.map((i) => ({ label: i.name, href: "#industries" })) },
+  { title: "Capabilities", links: capabilities.map((c) => ({ label: c.name, href: "#capabilities" })) },
   {
     title: "Company",
-    links: [...mainNav.filter((n) => n.href !== "#industries" && n.href !== "#capabilities"), primaryCta],
+    links: [...mainNav.filter((n) => !n.drawer), primaryCta].map(({ label, href }) => ({ label, href })),
   },
 ];
 
+/** Near-black footer: logo left, link columns right, legal row below. */
 export function SiteFooter() {
   return (
-    <footer className="bg-ink text-white">
-      <Container className="grid gap-12 pt-16 pb-10 md:grid-cols-[1.2fr_2fr] md:gap-8">
-        <div className="flex flex-col gap-1">
-          <p className="text-accent">{site.tagline}</p>
-          <p className="text-white">{site.signoff}</p>
+    <footer className="flex min-h-[400px] flex-col bg-ink pt-12 pb-12 text-white md:pt-20">
+      <Container>
+        <div className="mb-20 flex flex-col md:mb-24 md:flex-row md:justify-between lg:gap-20">
+          <div className="mb-12 shrink-0 md:mb-0">
+            <a href="#top" aria-label={`${site.name}, back to top`} className="inline-flex">
+              <Logo className="h-6 w-auto text-white" />
+            </a>
+          </div>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:gap-x-[70px]">
+            {columns.map((col) => (
+              <div key={col.title} className="min-w-[160px] max-w-[220px]">
+                <p className="mb-4 type-12 font-medium text-white/60">{col.title}</p>
+                <ul className="flex flex-col gap-y-3">
+                  {col.links.map((link) => (
+                    <li key={link.label}>
+                      <a href={link.href} className="type-14 text-white transition-opacity hover:opacity-60">
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
-          {columns.map((col) => (
-            <div key={col.title} className="flex flex-col gap-4">
-              <p className="text-white">{col.title}</p>
-              <ul className="flex flex-col gap-2.5 text-sm">
-                {col.links.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="text-white/60 transition-colors duration-(--duration-fast) hover:text-white"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="flex flex-col gap-2 type-12 text-white/60 sm:flex-row sm:items-end sm:justify-between">
+          <p>
+            {site.legalName} ©{site.copyrightYear} · {site.origin}
+          </p>
+          <p>{site.signoff}</p>
         </div>
-      </Container>
-
-      <Container className="flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-white/50 sm:flex-row sm:justify-between">
-        <p>
-          © {site.copyrightYear} {site.legalName}
-        </p>
-        <p>{site.origin}</p>
       </Container>
     </footer>
   );
