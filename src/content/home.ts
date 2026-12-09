@@ -11,8 +11,7 @@ export const hero = {
   body: [
     "Digital infrastructure, software platforms and intelligent technology for traditional and asset-intensive industries.",
   ],
-  secondaryCta: { label: "Explore capabilities", href: "#capabilities" },
-} satisfies SectionCopy & { secondaryCta: { label: string; href: string } };
+} satisfies SectionCopy;
 
 export const approach: SectionCopy = {
   eyebrow: "Approach",

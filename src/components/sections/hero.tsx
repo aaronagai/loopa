@@ -1,38 +1,35 @@
 import { home, primaryCta } from "@/content";
-import { ButtonLink, Container, Placeholder } from "@/components/ui";
+import { ButtonLink, Placeholder } from "@/components/ui";
 
+/** Runway-style hero: one full-bleed image, centred headline, one button. */
 export function Hero() {
   const { hero } = home;
   return (
-    <section id="top" className="pt-16 pb-6 md:pt-24">
-      <Container className="flex flex-col items-center text-center">
-        <h1 className="max-w-4xl text-[44px] leading-[1.05] tracking-[-0.03em] md:text-[72px]">
+    <section
+      id="top"
+      className="relative isolate flex h-[calc(100svh-60px)] max-h-[960px] min-h-[560px] items-center justify-center overflow-hidden"
+    >
+      <Placeholder
+        intent="Photo: full-bleed Sarawak landscape, e.g. aerial of Batang Lupar"
+        tone="mid"
+        className="absolute inset-0 -z-10"
+      />
+      {/* Darkens the image so white type stays readable on any photo. */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-black/25" />
+
+      <div className="flex flex-col items-center px-5 text-center text-white">
+        <h1 className="max-w-[14ch] text-balance text-[52px] leading-[0.98] tracking-[-0.035em] md:text-[96px]">
           {hero.heading}
         </h1>
         {hero.body.map((p) => (
-          <p key={p} className="mt-5 max-w-xl text-base text-body md:text-lg">
+          <p key={p} className="mt-6 max-w-lg text-pretty text-base text-white/85 md:text-lg">
             {p}
           </p>
         ))}
-        <div className="mt-8 flex items-center gap-6">
-          <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
-          <ButtonLink href={hero.secondaryCta.href} variant="text">
-            {hero.secondaryCta.label}
-          </ButtonLink>
-        </div>
-      </Container>
-
-      <Container className="mt-14 grid gap-4 md:mt-20 md:grid-cols-[2fr_1fr]">
-        <Placeholder
-          intent="Product shot: LOOPA dashboard over a landscape"
-          className="aspect-[4/3] rounded-2xl md:aspect-auto md:h-[560px]"
-        />
-        <Placeholder
-          intent="Photo: people at work in the field"
-          tone="strong"
-          className="hidden rounded-2xl md:block md:h-[560px]"
-        />
-      </Container>
+        <ButtonLink href={primaryCta.href} variant="inverse" className="mt-8">
+          {primaryCta.label}
+        </ButtonLink>
+      </div>
     </section>
   );
 }

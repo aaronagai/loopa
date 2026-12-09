@@ -20,3 +20,6 @@ Tokens live in `src/app/globals.css`. Type: Inter Tight (display/body), Geist Mo
 Open: logo, photography, product screenshots, contact channel.
 
 **9 Dec 2026:** a one-to-one copy of the live cohere.com was tried and reverted at the owner's request; only its header was kept (commit 8e7e4f5 has the full version).
+
+## Hero (9 Dec 2026)
+Runway-style: full-bleed image (grey placeholder until a Sarawak landscape photo exists), 25% black scrim, centred white headline (52px phone / 96px laptop), one line, one white pill "Contact us". No logo row (no real clients yet). Reference: https://mobbin.com/sites/sections/73800d96-759e-43c4-b52c-67628bcefc83
