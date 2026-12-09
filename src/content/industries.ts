@@ -40,4 +40,30 @@ export const industries: Industry[] = [
       "Land intelligence",
     ],
   },
+  {
+    id: "agriculture",
+    name: "Agriculture & Plantations",
+    short: "Estate operations and yield data",
+    summary:
+      "Estate management systems, field data collection, yield and harvest tracking, and operational dashboards for plantations and agribusiness.",
+    focusAreas: [
+      "Estate management systems",
+      "Field data collection",
+      "Yield and harvest tracking",
+      "Operational dashboards",
+    ],
+  },
+  {
+    id: "construction",
+    name: "Construction & Infrastructure",
+    short: "Project tracking and asset records",
+    summary:
+      "Project tracking platforms, site reporting tools, asset records and progress monitoring for builders and infrastructure developers.",
+    focusAreas: [
+      "Project tracking platforms",
+      "Site reporting tools",
+      "Asset records",
+      "Progress monitoring",
+    ],
+  },
 ];

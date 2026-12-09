@@ -19,7 +19,7 @@ const layout: { span: string; tone: "image" | "dark" | "light" }[] = [
 export function Capabilities() {
   const { capabilitiesIntro } = home;
   return (
-    <Section id="capabilities" className="pt-0 md:pt-0">
+    <Section id="capabilities">
       <Eyebrow>{capabilitiesIntro.eyebrow}</Eyebrow>
       <h2 className="mt-4 text-3xl tracking-[-0.025em] md:text-[44px]">
         {capabilitiesIntro.heading}
