@@ -47,20 +47,10 @@ export const capabilitiesIntro = {
 
 export const story = {
   heading: "Our story",
-  aside: site.signoff,
-  cards: [
-    {
-      label: "01 · Batang Lupar",
-      text: "The name LOOPA draws inspiration from Batang Lupar, one of Sarawak's iconic rivers.",
-    },
-    {
-      label: "02 · The Benak",
-      text: "The river is known for the Benak, a tidal bore where an incoming wave travels upstream against the river's normal current.",
-    },
-    {
-      label: "03 · Our philosophy",
-      text: "Challenging conventional approaches, bringing new ideas into traditional industries, and helping businesses move forward through technology.",
-    },
+  paragraphs: [
+    "The name LOOPA draws inspiration from Batang Lupar, one of Sarawak's iconic rivers.",
+    "The river is known for the Benak, a tidal bore where an incoming wave travels upstream against the river's normal current.",
+    "That is our philosophy: challenging conventional approaches, bringing new ideas into traditional industries, and helping businesses move forward through technology.",
   ],
 };
 
