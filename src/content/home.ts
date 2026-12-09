@@ -37,10 +37,14 @@ export const industriesIntro: SectionCopy = {
   heading: "Technology for traditional and asset-intensive industries",
 };
 
-export const capabilitiesIntro: SectionCopy = {
+export const capabilitiesIntro = {
   eyebrow: "Capabilities",
   heading: "What we build",
-};
+  subheading: "One connected system, from field data to decisions.",
+  body: [
+    "Each capability is a layer. Together they turn raw operational data into software that teams use every day.",
+  ],
+} satisfies SectionCopy & { subheading: string };
 
 export const story = {
   heading: "Our story",

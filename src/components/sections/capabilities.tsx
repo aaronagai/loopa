@@ -1,64 +1,27 @@
-import { capabilities, home } from "@/content";
-import { Eyebrow, Placeholder, Section } from "@/components/ui";
-import { cn } from "@/lib/utils";
+import { home } from "@/content";
+import { Eyebrow, Section } from "@/components/ui";
+import { CapabilityStack } from "./capability-stack";
 
-/**
- * Bento grid (Cohere's case-study grid). Spans per tile, in order:
- * row 1: 1 + 2, row 2: 2 + 1, row 3: 1 + 1 + 1  (7 tiles total).
- */
-const layout: { span: string; tone: "image" | "dark" | "light" }[] = [
-  { span: "md:col-span-1", tone: "image" },
-  { span: "md:col-span-2", tone: "dark" },
-  { span: "md:col-span-2", tone: "light" },
-  { span: "md:col-span-1", tone: "image" },
-  { span: "md:col-span-1", tone: "dark" },
-  { span: "md:col-span-1", tone: "image" },
-  { span: "md:col-span-1", tone: "light" },
-];
-
+/** Capabilities drawn as one architecture stack (Rox reference). */
 export function Capabilities() {
-  const { capabilitiesIntro } = home;
+  const { capabilitiesIntro: intro } = home;
   return (
     <Section id="capabilities">
-      <Eyebrow>{capabilitiesIntro.eyebrow}</Eyebrow>
-      <h2 className="mt-4 text-3xl tracking-[-0.025em] md:text-[44px]">
-        {capabilitiesIntro.heading}
-      </h2>
-
-      <ul className="mt-10 grid gap-4 md:grid-cols-3">
-        {capabilities.map((capability, i) => {
-          const { span, tone } = layout[i % layout.length];
-          return (
-            <li
-              key={capability.id}
-              className={cn(
-                "relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-xl p-6 md:min-h-[300px]",
-                span,
-                tone === "dark" && "bg-ink text-white",
-                tone === "light" && "border border-line bg-background",
-              )}
-            >
-              {tone === "image" && (
-                <Placeholder
-                  intent={`Visual: ${capability.name}`}
-                  className="absolute inset-0"
-                />
-              )}
-              <span
-                className={cn(
-                  "relative font-mono text-xs",
-                  tone === "dark" ? "text-white/50" : "text-muted",
-                )}
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="relative max-w-sm text-xl leading-snug tracking-tight md:text-2xl">
-                {capability.name}
-              </h3>
-            </li>
-          );
-        })}
-      </ul>
+      <div className="grid gap-6 md:grid-cols-12 md:items-end">
+        <div className="md:col-span-7">
+          <Eyebrow>{intro.eyebrow}</Eyebrow>
+          <h2 className="mt-4 text-balance text-3xl leading-[1.1] tracking-[-0.025em] md:text-[44px]">
+            {intro.heading}
+            <span className="block text-muted">{intro.subheading}</span>
+          </h2>
+        </div>
+        <p className="max-w-sm text-pretty text-[15px] text-body md:col-span-4 md:col-start-9">
+          {intro.body[0]}
+        </p>
+      </div>
+      <div className="mt-10 md:mt-14">
+        <CapabilityStack />
+      </div>
     </Section>
   );
 }
