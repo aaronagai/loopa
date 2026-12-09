@@ -11,7 +11,18 @@ export const hero = {
   body: [
     "Digital infrastructure, software platforms and intelligent technology for traditional and asset-intensive industries.",
   ],
-} satisfies SectionCopy;
+  /** Temporary stock photo; swap for LOOPA's own shot later. */
+  image: {
+    src: "/hero.jpg",
+    alt: "Industrial harbour lit up at blue hour, reflected in still water",
+    credit: {
+      label: "Photo: W.carter, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Blue_hour_fog_over_Preemraff_oil_refinery_by_Brofjorden.jpg",
+    },
+  },
+} satisfies SectionCopy & {
+  image: { src: string; alt: string; credit: { label: string; href: string } };
+};
 
 export const approach: SectionCopy = {
   eyebrow: "Approach",
