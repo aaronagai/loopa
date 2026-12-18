@@ -11,9 +11,9 @@ export const site = {
   copyrightYear: 2026,
   industry: "Technology, software and digital infrastructure",
   description:
-    "LOOPA is a Sarawak technology company building software, data platforms and operational systems for agriculture and plantations, energy and utilities, maritime and logistics, and land and geospatial work across Sarawak and Malaysia.",
+    "LOOPA builds software, data platforms and operational systems for agriculture, energy, maritime and land. See the systems we've built.",
   /** Default <title>: leads with what people search for. */
-  seoTitle: "LOOPA | Software and Systems Company in Sarawak",
+  seoTitle: "LOOPA TECHNOLOGIES | Software and Systems for Industries",
   /** Public URL (https://loopa.my in production, set via NEXT_PUBLIC_SITE_URL). */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   /**
