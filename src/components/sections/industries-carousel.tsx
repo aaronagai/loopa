@@ -83,7 +83,7 @@ export function Carousel({ heading, items }: CarouselProps) {
                 href={item.preview.href}
                 target="_blank"
                 rel="noopener"
-                aria-label={`${item.name}: open ${item.preview.product}`}
+                aria-label={`${item.name}: open the live demo`}
                 className="group flex aspect-[4/4.4] flex-col overflow-hidden border border-line bg-surface transition-colors duration-(--duration-fast) ease-out hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
               >
                 <div className="relative min-h-0 flex-1 overflow-hidden">
@@ -103,7 +103,7 @@ export function Carousel({ heading, items }: CarouselProps) {
                 </div>
                 <div className="border-t border-line p-6">
                   <p className="type-label flex items-center gap-1.5 text-foreground">
-                    {item.preview.product}
+                    Live demo
                     <ArrowUpRight
                       size={14}
                       aria-hidden

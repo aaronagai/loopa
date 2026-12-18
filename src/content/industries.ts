@@ -10,7 +10,7 @@ const live = (id: string) => portfolio.find((p) => p.id === id)!.href;
 export const industries: Industry[] = [
   {
     id: "agriculture",
-    preview: { product: "Ladang", src: "/work/ladang.jpg", alt: "Ladang dashboard: drone imagery of padi fields at Kayan Bend, Lundu, with eight plots outlined", href: live("ladang") },
+    preview: { src: "/work/ladang.jpg", alt: "Field management dashboard: drone imagery of padi fields at Kayan Bend, Lundu, with eight plots outlined", href: live("ladang") },
     name: "Agriculture & Plantations",
     short: "Field data, crop health and yield",
     summary:
@@ -19,7 +19,7 @@ export const industries: Industry[] = [
   },
   {
     id: "energy",
-    preview: { product: "Apung", src: "/work/apung.jpg", alt: "Apung dashboard: 3D model of a floating solar block on Batang Ai reservoir with three panels flagged", href: live("apung") },
+    preview: { src: "/work/apung.jpg", alt: "Floating solar monitoring dashboard: 3D model of a floating solar block on Batang Ai reservoir with three panels flagged", href: live("apung") },
     name: "Energy & Utilities",
     short: "Monitoring for critical infrastructure",
     summary:
@@ -28,7 +28,7 @@ export const industries: Industry[] = [
   },
   {
     id: "maritime",
-    preview: { product: "Harbourline", src: "/work/harbourline.jpg", alt: "Harbourline dashboard: 3D model of Bintulu port with a container feeder entering the basin", href: live("harbourline") },
+    preview: { src: "/work/harbourline.jpg", alt: "Port operations dashboard: 3D model of Bintulu port with a container feeder entering the basin", href: live("harbourline") },
     name: "Maritime & Logistics",
     short: "Vessels, AIS and berth queues",
     summary:
@@ -37,7 +37,7 @@ export const industries: Industry[] = [
   },
   {
     id: "geospatial",
-    preview: { product: "LasisAI", src: "/work/geran.jpg", alt: "LasisAI dashboard: contoured 3D terrain near Serian with a land lot highlighted in orange", href: live("lasisai") },
+    preview: { src: "/work/geran.jpg", alt: "Land title dashboard: contoured 3D terrain near Serian with a land lot highlighted in orange", href: live("lasisai") },
     name: "Land & Geospatial",
     short: "Land records, titles and spatial analytics",
     summary:
