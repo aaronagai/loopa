@@ -52,3 +52,5 @@ Every illustrated section now uses the technical-drawing kit (`src/components/dr
 ## Hero: Atlas (18 Dec 2026)
 
 Picked from Mobbin ([Atlas](https://mobbin.com/sites/sections/178d1c34-3175-4c87-9151-fb4f7514c9e0)) over Lightship, Linear, Better Stack, Dovetail and Vizcom. Full-bleed sky photo (Mount Santubong breaking cloud, Cerevisae, CC BY-SA 4.0), fine column lines (8 on laptop, 4 on phone) with two full-width rules framing the headline, headline in caps split into two staggered lines (`type-hero`), body set in two steps, small buttons beneath. Phone: same pieces, flush left. Replaces the Batang Lupar drawing.
+
+Motion (after Atlas): headline letters fade up one by one on first load; on scroll the hero holds for one screen while the photo drops from the cloud to the peak, the headline lifts away and "Born in Sarawak. Built for the real world." settles over the mountain (scrubbed, reverses on the way up). Approach and Story headings light up word by word as they pass the middle of the screen. Reduced motion: all off.

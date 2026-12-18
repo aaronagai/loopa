@@ -1,5 +1,5 @@
 import { home } from "@/content";
-import { Section } from "@/components/ui";
+import { ScrollWords, Section } from "@/components/ui";
 
 /** Split story block (after Ramp): heading left, statement + two columns right. */
 export function Story() {
@@ -9,7 +9,9 @@ export function Story() {
     <Section id="story" className="border-t border-line" containerClassName="grid gap-8 md:grid-cols-12 md:gap-8">
       <h2 className="type-h2 md:col-span-5">{story.heading}</h2>
       <div className="md:col-span-7">
-        <p className="type-h3 text-balance">{lead}</p>
+        <p className="type-h3 text-balance">
+          <ScrollWords text={lead} />
+        </p>
         <div className="mt-12 grid gap-8 border-t border-line pt-8 sm:grid-cols-2 sm:gap-10 md:mt-16">
           {rest.map((p) => (
             <p key={p} className="type-body text-body">

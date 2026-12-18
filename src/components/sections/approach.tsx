@@ -1,5 +1,5 @@
 import { home, primaryCta } from "@/content";
-import { ButtonLink, Container, Eyebrow, sectionY } from "@/components/ui";
+import { ButtonLink, Container, Eyebrow, ScrollWords, sectionY } from "@/components/ui";
 import { FieldToDecision } from "@/components/drawings";
 
 /** Positioning statement with the field-to-decision system diagram below. */
@@ -10,7 +10,9 @@ export function Approach() {
       <Container className="grid gap-10 md:grid-cols-12">
         <div className="md:col-span-7">
           <Eyebrow>{approach.eyebrow}</Eyebrow>
-          <h2 className="type-h2 mt-5 text-balance">{approach.heading}</h2>
+          <h2 className="type-h2 mt-5 text-balance">
+            <ScrollWords text={approach.heading} />
+          </h2>
         </div>
         <div className="flex flex-col gap-4 md:col-span-4 md:col-start-9 md:self-end">
           {approach.body?.map((p) => (
