@@ -1,12 +1,7 @@
 import { home } from "@/content";
 import { Section } from "@/components/ui";
-import { BenakSection } from "@/components/drawings";
 
-/**
- * Split story block (after Ramp): heading left, statement + two columns
- * right, then the Benak drawn as a long section: the image the name
- * comes from.
- */
+/** Split story block (after Ramp): heading left, statement + two columns right. */
 export function Story() {
   const { story } = home;
   const [lead, ...rest] = story.paragraphs;
@@ -23,9 +18,6 @@ export function Story() {
           ))}
         </div>
       </div>
-      <figure className="mt-8 border border-line bg-background md:col-span-12 md:mt-12">
-        <BenakSection />
-      </figure>
     </Section>
   );
 }
