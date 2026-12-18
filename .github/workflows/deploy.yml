@@ -31,7 +31,7 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://loopa.my
           NEXT_PUBLIC_INDEXABLE: "true"
-      # Live demos, served at /demo/<sector>/. Each lives in its own repo; the
+      # Live demos, served at /<sector>/ (old /demo/<sector>/ links forward there). Each lives in its own repo; the
       # build tooling (src/, tools/, build.py) stays out of the site.
       - uses: actions/checkout@v4
         with: { repository: aaronagai/ladang, path: _demos/agriculture }
@@ -43,12 +43,21 @@ jobs:
         with: { repository: aaronagai/geran, path: _demos/land }
       - name: Copy demos into the site
         run: |
-          mkdir -p out/demo
           for d in _demos/*; do
+            s=$(basename "$d")
+            if [ -e "out/$s" ]; then echo "out/$s already exists"; exit 1; fi
             rsync -a --exclude='.git*' --exclude='/src' --exclude='/tools' --exclude='/build.py' \
-              --exclude='*.md' --exclude='.DS_Store' "$d/" "out/demo/$(basename "$d")/"
+              --exclude='*.md' --exclude='.DS_Store' "$d/" "out/$s/"
+            # Earlier address: forward /demo/<sector>/ to /<sector>/, keeping #lot links.
+            mkdir -p "out/demo/$s"
+            printf '%s\n' '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title>' \
+              '<meta name="robots" content="noindex">' \
+              "<link rel=\"canonical\" href=\"https://loopa.my/$s/\">" \
+              "<meta http-equiv=\"refresh\" content=\"0; url=/$s/\">" \
+              "<script>location.replace('/$s/'+location.search+location.hash)</script>" \
+              "</head><body><a href=\"/$s/\">loopa.my/$s</a></body></html>" > "out/demo/$s/index.html"
+            du -sh "out/$s"
           done
-          du -sh out/demo/*
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

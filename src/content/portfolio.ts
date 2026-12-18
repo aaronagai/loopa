@@ -9,10 +9,10 @@
  */
 
 /**
- * Live demos are served from this site at /demo/<sector>/: the deploy workflow
+ * Live demos are served from this site at /<sector>/: the deploy workflow
  * copies each product repo in (see .github/workflows/deploy.yml).
  */
-const demo = (sector: string) => `/demo/${sector}/`;
+const demo = (sector: string) => `/${sector}/`;
 
 export type Product = {
   id: "ladang" | "apung" | "harbourline" | "lasisai";
