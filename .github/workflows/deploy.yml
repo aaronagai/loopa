@@ -43,6 +43,7 @@ jobs:
         with: { repository: aaronagai/geran, path: _demos/land }
       - name: Copy demos into the site
         run: |
+          mkdir -p out/demo
           for d in _demos/*; do
             rsync -a --exclude='.git*' --exclude='/src' --exclude='/tools' --exclude='/build.py' \
               --exclude='*.md' --exclude='.DS_Store' "$d/" "out/demo/$(basename "$d")/"
