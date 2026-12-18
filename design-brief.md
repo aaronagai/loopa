@@ -27,7 +27,12 @@ Runway-style: full-bleed image (grey placeholder until a Sarawak landscape photo
 ## Design system (consolidated 9 Dec 2026)
 Dark, monochrome, premium. No rounded corners anywhere.
 - Colour tokens (globals.css): background #0a0a0b, surface #121214, surface-2 #1a1a1d, line #232326, line-strong #34343a, foreground #f4f4f5, body #a1a1aa, muted #71717a. No accent colour: colour only comes from photography and the wave artwork.
-- Type (Inter Tight, utilities in globals.css): type-display 52/88, type-h2 34/52, type-h3 22/28, type-h4 18/20, type-lead 17/18, type-body 15/16, type-small 13/14, type-label (mono 12 uppercase). Every section heading is type-h2.
+- Type (deck face: DIN Alternate on Apple devices, Bahnschrift on Windows, Inter Tight fallback; utilities in globals.css; labels are DIN caps, not mono): type-display 52/88, type-h2 34/52, type-h3 22/28, type-h4 18/20, type-lead 17/18, type-body 15/16, type-small 13/14, type-label (mono 12 uppercase). Every section heading is type-h2.
 - Width: Container (max 1440, px-5 / md:px-8) on every section. Rhythm: sectionY = py-24 md:py-32, sections divided by a border-t hairline.
 - Buttons: ButtonLink only. primary (white), secondary (outlined), dark (black, only over light imagery). Square, h-11 / sm h-9.
 - Cards: border-line on surface, hover border-line-strong. Tags use type-label chips.
+
+## Portfolio + technical drawings (18 Dec 2026)
+- Sectors follow the investor deck: Agriculture & Plantations, Energy & Utilities, Maritime & Logistics, Land & Geospatial.
+- Portfolio: one row per product (Ladang, Apung, Harbourline, LasisAI), drawing (8 cols) beside deck copy + specs (4 cols), alternating sides on laptop, stacked below 1024px. Each row links to the live product and states its data source.
+- Drawings are hand-built SVG sheets (src/components/drawings): frame with grid refs, title block, DIN lettering, monochrome line weights. Harbourline and LasisAI geometry is baked from the product repos by scripts/drawings/build.py. Lines draw in once on first view; static under reduced motion.

@@ -5,14 +5,14 @@
  */
 export const site = {
   name: "LOOPA",
-  legalName: "Loopa Systems", // working legal name
+  legalName: "Loopa Systems Sdn. Bhd.",
   tagline: "Move Beyond the Current.",
   signoff: "Born in Sarawak. Built for the real world.",
   origin: "Sarawak, Malaysia",
   copyrightYear: 2026,
   industry: "Technology, software and digital infrastructure",
   description:
-    "LOOPA is a Sarawak technology company building software, data platforms and operational systems for plantations, energy, utilities, construction and geospatial work across Sarawak and Malaysia.",
+    "LOOPA is a Sarawak technology company building software, data platforms and operational systems for agriculture and plantations, energy and utilities, maritime and logistics, and land and geospatial work across Sarawak and Malaysia.",
   /** Default <title>: leads with what people search for. */
   seoTitle: "LOOPA | Software and Systems Company in Sarawak",
   /** Public URL (https://loopa.my in production, set via NEXT_PUBLIC_SITE_URL). */

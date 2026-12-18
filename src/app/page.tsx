@@ -5,6 +5,7 @@ import {
   Contact,
   Hero,
   Industries,
+  Portfolio,
   Story,
 } from "@/components/sections";
 
@@ -15,6 +16,7 @@ export default function HomePage() {
       <Hero />
       <Approach />
       <Industries />
+      <Portfolio />
       <Capabilities />
       <Story />
       <Blog />

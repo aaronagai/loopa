@@ -1,69 +1,37 @@
 import type { Industry } from "@/types/content";
 
+/** The four sectors from the investor deck (Dec 2026), in deck order. */
 export const industries: Industry[] = [
-  {
-    id: "energy",
-    name: "Energy",
-    short: "Operational intelligence and data systems",
-    summary:
-      "Digital platforms, operational intelligence, data systems and technology solutions for energy companies and infrastructure operators.",
-    focusAreas: [
-      "Digital platforms",
-      "Operational intelligence",
-      "Data systems",
-    ],
-  },
-  {
-    id: "utilities",
-    name: "Utilities",
-    short: "Smart infrastructure and connected systems",
-    summary:
-      "Smart infrastructure interfaces, water monitoring dashboards, asset management and connected utility systems.",
-    focusAreas: [
-      "Smart infrastructure interfaces",
-      "Water monitoring dashboards",
-      "Asset management",
-      "Connected utility systems",
-    ],
-  },
-  {
-    id: "geospatial",
-    name: "Geospatial & Natural Resources",
-    short: "Mapping, drone surveying and land intelligence",
-    summary:
-      "Geospatial platforms, drone-surveying interfaces, mapping systems, spatial data visualization and land intelligence.",
-    focusAreas: [
-      "Geospatial platforms",
-      "Drone-surveying interfaces",
-      "Mapping systems",
-      "Spatial data visualization",
-      "Land intelligence",
-    ],
-  },
   {
     id: "agriculture",
     name: "Agriculture & Plantations",
-    short: "Estate operations and yield data",
+    short: "Field data, crop health and yield",
     summary:
-      "Estate management systems, field data collection, yield and harvest tracking, and operational dashboards for plantations and agribusiness.",
-    focusAreas: [
-      "Estate management systems",
-      "Field data collection",
-      "Yield and harvest tracking",
-      "Operational dashboards",
-    ],
+      "Geospatial technology, real-time monitoring and analytics that turn field data into actionable intelligence for farms and plantations.",
+    focusAreas: ["Crop health monitoring", "Field data collection", "Yield and harvest tracking", "Operational dashboards"],
   },
   {
-    id: "construction",
-    name: "Construction & Infrastructure",
-    short: "Project tracking and asset records",
+    id: "energy",
+    name: "Energy & Utilities",
+    short: "Monitoring for critical infrastructure",
     summary:
-      "Project tracking platforms, site reporting tools, asset records and progress monitoring for builders and infrastructure developers.",
-    focusAreas: [
-      "Project tracking platforms",
-      "Site reporting tools",
-      "Asset records",
-      "Progress monitoring",
-    ],
+      "Connecting energy assets and utility networks through real-time monitoring, predictive insights and smarter operational systems.",
+    focusAreas: ["Asset monitoring", "Predictive maintenance", "Power and network dashboards", "Operational intelligence"],
+  },
+  {
+    id: "maritime",
+    name: "Maritime & Logistics",
+    short: "Vessels, AIS and berth queues",
+    summary:
+      "Monitor vessel movements, detect AIS anomalies and manage berth queues through a unified maritime intelligence platform.",
+    focusAreas: ["Vessel tracking", "AIS anomaly detection", "Berth and queue management", "Port operations"],
+  },
+  {
+    id: "geospatial",
+    name: "Land & Geospatial",
+    short: "Land records, titles and spatial analytics",
+    summary:
+      "A unified geospatial platform for land records, title management and spatial analytics.",
+    focusAreas: ["Land records", "Title management", "Terrain and mapping", "Spatial analytics"],
   },
 ];

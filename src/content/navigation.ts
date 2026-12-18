@@ -8,6 +8,7 @@ export type NavEntry = NavItem & {
 /** Root-relative anchors so they work from /blog pages too. */
 export const mainNav: NavEntry[] = [
   { label: "Industries", href: "/#industries", drawer: "industries" },
+  { label: "Portfolio", href: "/#portfolio" },
   { label: "Capabilities", href: "/#capabilities", drawer: "capabilities" },
   { label: "Approach", href: "/#approach" },
   { label: "Story", href: "/#story" },

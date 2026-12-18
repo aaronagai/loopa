@@ -76,7 +76,7 @@ export function Carousel({ heading, items }: CarouselProps) {
           {items.map((item) => (
             <li
               key={item.id}
-              className="w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[27%]"
+              className="w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[calc((100%-48px)/4)]"
             >
               <article className="group relative aspect-[4/4.4] overflow-hidden border border-line bg-surface">
                 <Placeholder

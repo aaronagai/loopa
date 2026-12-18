@@ -47,7 +47,9 @@
   --ease-standard: var(--ease-standard);
   --animate-fade-in-down-drawer: fadeInDownDrawer 0.5s ease-in-out forwards;
 
-  --font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  /* The deck's face: DIN Alternate (Apple devices), Bahnschrift (Windows DIN),
+     then Inter Tight. Nothing to license: both DINs are already on the device. */
+  --font-sans: "DIN Alternate", Bahnschrift, var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --ease-out: var(--ease-out);
@@ -63,19 +65,19 @@
  * display > h2 > h3 > h4 > lead > body > small, plus the mono label.
  */
 @utility type-display {
-  font-size: 3.25rem; line-height: 0.98; letter-spacing: -0.04em;
+  font-size: 3.25rem; line-height: 1; letter-spacing: -0.015em;
   @media (width >= 48rem) { font-size: 5.5rem; }
 }
 @utility type-h2 {
-  font-size: 2.125rem; line-height: 1.06; letter-spacing: -0.032em;
+  font-size: 2.125rem; line-height: 1.08; letter-spacing: -0.01em;
   @media (width >= 48rem) { font-size: 3.25rem; }
 }
 @utility type-h3 {
-  font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.02em;
+  font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.005em;
   @media (width >= 48rem) { font-size: 1.75rem; }
 }
 @utility type-h4 {
-  font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.012em;
+  font-size: 1.125rem; line-height: 1.3;
   @media (width >= 48rem) { font-size: 1.25rem; }
 }
 @utility type-lead {
@@ -85,8 +87,9 @@
 @utility type-body { font-size: 0.9375rem; line-height: 1.55; @media (width >= 48rem) { font-size: 1rem; } }
 @utility type-small { font-size: 0.8125rem; line-height: 1.45; @media (width >= 48rem) { font-size: 0.875rem; } }
 @utility type-label {
-  font-family: var(--font-mono); font-size: 0.75rem; line-height: 1;
-  letter-spacing: 0.08em; text-transform: uppercase;
+  /* Deck-style caps label (DIN), not mono. */
+  font-family: var(--font-sans); font-size: 0.8125rem; line-height: 1;
+  letter-spacing: 0.04em; text-transform: uppercase;
 }
 /* Header nav sizes. */
 @utility type-12 { font-size: 0.75rem; line-height: 140%; }
@@ -136,3 +139,60 @@ p {
     animation-duration: 0.01ms !important;
   }
 }
+
+/*
+ * Technical drawings (src/components/drawings). Weights and type sizes are
+ * in SVG user units (sheet is 1000 wide), so phones get heavier lines and
+ * larger key labels; minor labels and grid references drop out.
+ */
+.dw {
+  --w-hair: 0.9;
+  --w-thin: 1.3;
+  --w-bold: 2.2;
+  --fs-minor: 10.5px;
+  --fs-key: 11.5px;
+  --fs-title: 17px;
+  --ghost: #3f3f46;
+}
+@media (width < 48rem) {
+  .dw {
+    --w-hair: 1.7;
+    --w-thin: 2.4;
+    --w-bold: 3.8;
+    --fs-key: 21px;
+    --fs-title: 26px;
+  }
+  .dw .dw-minor,
+  .dw .dw-text-minor {
+    display: none;
+  }
+}
+.dw-hair { stroke-width: calc(var(--w-hair) * var(--k, 1)); }
+.dw-thin { stroke-width: calc(var(--w-thin) * var(--k, 1)); }
+.dw-bold { stroke-width: calc(var(--w-bold) * var(--k, 1)); }
+.dw-dash { stroke-dasharray: calc(4 * var(--k, 1)) calc(5 * var(--k, 1)); }
+.dw-strong { stroke: var(--foreground); }
+.dw-mid { stroke: var(--body); }
+.dw-faint { stroke: var(--muted); }
+.dw-ghost { stroke: var(--ghost); }
+.dw-dot,
+.dw-solid { fill: var(--foreground); }
+.dw-text {
+  font-family: "DIN Alternate", Bahnschrift, var(--font-display), sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  stroke: none;
+}
+.dw-text-minor { font-size: var(--fs-minor); }
+.dw-text-key { font-size: var(--fs-key); }
+.dw-text-title {
+  font-size: var(--fs-title);
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.dw-fill-strong { fill: var(--foreground); }
+.dw-fill-mid { fill: var(--body); }
+.dw-fill-faint { fill: var(--muted); }
+.dw-fill-ghost { fill: var(--ghost); }
+.dw-occ { fill: var(--background); stroke: none; }
+.dw-tint { fill: rgb(244 244 245 / 0.28); stroke: none; }
