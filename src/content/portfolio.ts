@@ -1,6 +1,8 @@
 /**
  * Portfolio: one product per sector, as in the investor deck (Dec 2026).
- * Headlines and summaries are the deck's; figures come from each product.
+ * Headlines are the deck's; summaries describe what each system does, and
+ * figures come from the product itself (the Industries cards carry the
+ * sector-level copy, so the two sections don't repeat each other).
  * The products are LOOPA's own builds, not client work: each `note` says
  * where its data comes from, as the product itself does. Product names are
  * working titles, so they stay off the page: `name` is internal only.
@@ -39,7 +41,7 @@ export const portfolio: Product[] = [
     sector: "Agriculture & Plantations",
     headline: "Turning field data into actionable intelligence.",
     summary:
-      "Combining geospatial technology, real-time monitoring and analytics to optimise agricultural operations.",
+      "A field operations dashboard for a 248 ha padi scheme in Lundu: crop health, stress zones and yield, from drone imagery and a network of field sensors.",
     specs: [
       ["Site", "Padi, Lundu"],
       ["Area", "248 ha · 14 fields"],
@@ -56,7 +58,7 @@ export const portfolio: Product[] = [
     sector: "Energy & Utilities",
     headline: "Intelligent monitoring for critical infrastructure.",
     summary:
-      "Connecting energy assets and utility networks through real-time monitoring, predictive insights and smarter operational systems.",
+      "A monitoring console for a 50 MWac floating solar array on the Batang Ai reservoir: output, module temperature and moorings, with the panels that need attention marked.",
     specs: [
       ["Site", "Batang Ai reservoir, Lubok Antu"],
       ["Asset", "50 MWac floating solar"],
@@ -73,7 +75,7 @@ export const portfolio: Product[] = [
     sector: "Maritime & Logistics",
     headline: "Real-time intelligence for smarter port operations.",
     summary:
-      "Monitor vessel movements, detect AIS anomalies and manage berth queues through a unified maritime intelligence platform.",
+      "A traffic watch for Bintulu Port: vessels on the approach lanes, AIS gaps and anchor drag flagged, and the berth queue, over the port's real terrain.",
     specs: [
       ["Port", "Bintulu, Tanjung Kidurong"],
       ["Lanes", "LNG, container, Samalaju, Kemena"],
@@ -89,7 +91,8 @@ export const portfolio: Product[] = [
     short: "Land",
     sector: "Land & Geospatial",
     headline: "Bringing land information into one intelligent platform.",
-    summary: "A unified geospatial platform for land records, title management and spatial analytics.",
+    summary:
+      "A land records workspace for Sarawak: find any lot and see its boundary, title, tenure and neighbours on 2D or 3D terrain.",
     specs: [
       ["Coverage", "Any lot in Sarawak"],
       ["Boundaries", "eLASIS public map service"],

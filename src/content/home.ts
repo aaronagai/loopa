@@ -11,17 +11,16 @@ export const hero = {
   body: [
     "Sarawak-built digital infrastructure, software platforms and intelligent systems for traditional and asset-intensive industries.",
   ],
-  /** Temporary stock photo; swap for LOOPA's own shot later. */
-  image: {
-    src: "/hero.jpg",
-    alt: "Industrial harbour lit up at blue hour, reflected in still water",
-    credit: {
-      label: "Photo: W.carter, CC BY-SA 4.0",
-      href: "https://commons.wikimedia.org/wiki/File:Blue_hour_fog_over_Preemraff_oil_refinery_by_Brofjorden.jpg",
-    },
+  secondary: { label: "See our systems", href: "/#portfolio" },
+  /** Corner notes on the hero drawing (Batang Lupar, traced from SRTM). */
+  plate: {
+    place: "Batang Lupar · Sri Aman Division",
+    coords: "1°14′ N · 111°28′ E",
+    source: "Traced from SRTM elevation",
   },
 } satisfies SectionCopy & {
-  image: { src: string; alt: string; credit: { label: string; href: string } };
+  secondary: { label: string; href: string };
+  plate: { place: string; coords: string; source: string };
 };
 
 export const approach: SectionCopy = {

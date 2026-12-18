@@ -23,12 +23,12 @@ export function Portfolio() {
           return (
             <article
               key={product.id}
-              className="grid gap-8 border-t border-line py-10 md:py-14 lg:grid-cols-12 lg:items-center lg:gap-12"
+              className="grid gap-8 border-t border-line py-10 md:py-12 lg:grid-cols-12 lg:items-center lg:gap-12"
             >
-              <figure className={cn("border border-line bg-background lg:col-span-8", i % 2 === 1 && "lg:order-2")}>
+              <figure className={cn("border border-line bg-background lg:col-span-7", i % 2 === 1 && "lg:order-2")}>
                 <Drawing label={product.short} />
               </figure>
-              <div className="lg:col-span-4">
+              <div className="lg:col-span-5">
                 <p className="type-label text-muted">
                   {String(i + 1).padStart(2, "0")} · {product.sector}
                 </p>

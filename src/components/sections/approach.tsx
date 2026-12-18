@@ -1,7 +1,8 @@
 import { home, primaryCta } from "@/content";
-import { ButtonLink, Container, Eyebrow, Placeholder, sectionY } from "@/components/ui";
+import { ButtonLink, Container, Eyebrow, sectionY } from "@/components/ui";
+import { FieldToDecision } from "@/components/drawings";
 
-/** Positioning statement with a framed product shot below. */
+/** Positioning statement with the field-to-decision system diagram below. */
 export function Approach() {
   const { approach } = home;
   return (
@@ -24,9 +25,9 @@ export function Approach() {
       </Container>
 
       <Container className="mt-16 md:mt-20">
-        <div className="border border-line bg-surface p-2">
-          <Placeholder intent="Product shot: operations dashboard" tone="strong" className="aspect-[16/7]" />
-        </div>
+        <figure className="border border-line bg-background">
+          <FieldToDecision />
+        </figure>
       </Container>
     </section>
   );

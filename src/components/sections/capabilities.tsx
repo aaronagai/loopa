@@ -2,7 +2,7 @@ import { home } from "@/content";
 import { Section, SectionHeader } from "@/components/ui";
 import { CapabilityStack } from "./capability-stack";
 
-/** Capabilities as one architecture diagram (after Rox). */
+/** Capabilities as one connected stack: exploded drawing + layer list. */
 export function Capabilities() {
   const { capabilitiesIntro: intro } = home;
   return (

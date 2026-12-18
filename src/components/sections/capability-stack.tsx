@@ -1,149 +1,58 @@
-import type { ReactNode } from "react";
-import {
-  ArrowUpRight,
-  Bolt,
-  Buildings,
-  ChartLine,
-  Checklist,
-  Clipboard,
-  Code,
-  Component,
-  Doc,
-  Globe,
-  GlobePointer,
-  Grid,
-  Hierarchy,
-  Key,
-  Layers,
-  Lock,
-  MagicStar,
-  Map as MapIcon,
-  Mobile,
-  Monitor,
-  Plane,
-  Refresh,
-  Target,
-  Users,
-  Wifi,
-  Window,
-} from "reicon-react";
-import { capabilityStack, type StackBox, type StackIcon } from "@/content";
+"use client";
+
+import { useState } from "react";
+import { capabilityStack } from "@/content";
+import { StackAxo } from "@/components/drawings";
 import { cn } from "@/lib/utils";
 
-const icons: Record<StackIcon, typeof Code> = {
-  web: GlobePointer,
-  mobile: Mobile,
-  dashboard: Monitor,
-  decision: Target,
-  code: Code,
-  tools: Window,
-  portal: Users,
-  ai: MagicStar,
-  workflow: Hierarchy,
-  automation: Bolt,
-  globe: Globe,
-  map: MapIcon,
-  process: Checklist,
-  modernize: Refresh,
-  adoption: ChartLine,
-  component: Component,
-  modules: Layers,
-  access: Lock,
-  audit: Doc,
-  governance: Buildings,
-  sensor: Wifi,
-  survey: Clipboard,
-  drone: Plane,
-  sheet: Grid,
-  enterprise: Key,
-  gis: MapIcon,
-};
-
-/** One tile: dashed outline, centred line icon, two-line grey label. */
-function Tile({ label, icon, linked }: { label: string; icon: StackIcon; linked?: boolean }) {
-  const Icon = icons[icon];
-  return (
-    <li className="group/tile relative flex min-h-[96px] flex-col items-center justify-center gap-2.5 border border-dashed border-line-strong bg-surface-2 px-2 py-4 text-center transition-colors duration-150 ease-out hover:border-foreground/40 hover:bg-[#202024]">
-      {linked && (
-        <ArrowUpRight
-          size={11}
-          aria-hidden
-          className="absolute top-2 right-2 text-muted transition-colors duration-150 ease-out group-hover/tile:text-foreground"
-        />
-      )}
-      <Icon
-        size={22}
-        aria-hidden
-        className="text-body transition-colors duration-150 ease-out group-hover/tile:text-foreground"
-      />
-      <span className="type-small max-w-[10rem] text-body transition-colors duration-150 ease-out group-hover/tile:text-foreground">
-        {label}
-      </span>
-    </li>
-  );
-}
-
-function Tiles({ box, cols }: { box: StackBox; cols: string }) {
-  return (
-    <ul className={cn("grid gap-2.5 md:gap-4", cols)}>
-      {box.tiles.map((t) => (
-        <Tile key={t.label} {...t} linked={box.linked} />
-      ))}
-    </ul>
-  );
-}
-
-function Title({ children }: { children: ReactNode }) {
-  return (
-    <h3 className="type-h4 px-2.5 py-4 md:py-5">
-      {children}
-    </h3>
-  );
-}
-
-/** Nested layer: sits inside its parent with a small inset on three sides. */
-function Layer({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={cn("mt-2.5 border border-dashed border-line bg-white/[0.015] px-1.5 pb-1.5 md:mt-4 md:px-2.5 md:pb-2.5", className)}>
-      {children}
-    </div>
-  );
-}
-
 /**
- * Copy of Rox's architecture diagram: a white card whose layers nest one
- * inside the other, ending in a split row.
+ * The capability stack as one drawing: exploded axonometric on the left,
+ * the layers and what's in each on the right. Pointing at (or focusing) a
+ * layer lights its plate in the drawing; tapping does the same on phones.
  */
 export function CapabilityStack() {
-  const [interfaces, intelligence, transformation] = capabilityStack.layers;
-  const [proprietary, sources] = capabilityStack.base;
-
+  const layers = [...capabilityStack.layers, ...capabilityStack.base];
+  const [active, setActive] = useState<number | null>(null);
   return (
-    <div className="border border-line bg-surface px-1.5 pb-1.5 md:px-2.5 md:pb-2.5">
-      <Title>{interfaces.title}</Title>
-      <Tiles box={interfaces} cols="grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 max-sm:[&>li:last-child:nth-child(odd)]:col-span-2" />
-
-      <Layer>
-        <Title>{intelligence.title}</Title>
-        <Tiles box={intelligence} cols="grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 max-sm:[&>li:last-child:nth-child(odd)]:col-span-2" />
-
-        <Layer>
-          <Title>{transformation.title}</Title>
-          <Tiles box={transformation} cols="grid-cols-3" />
-
-          <div className="grid gap-2.5 md:gap-4 lg:grid-cols-[5fr_6fr]">
-            {[proprietary, sources].map((box) => (
-              <Layer key={box.title}>
-                <Title>{box.title}</Title>
-                <Tiles
-                  box={box}
-                  cols={box.tiles.length > 5 ? "grid-cols-3 sm:grid-cols-6" : "grid-cols-3 sm:grid-cols-5"}
-                />
-              </Layer>
-            ))}
-          </div>
-        </Layer>
-      </Layer>
+    <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <figure className="border border-line bg-background lg:col-span-7">
+        <StackAxo layers={layers.map((l) => ({ title: l.title, count: l.tiles.length }))} active={active} />
+      </figure>
+      <ol className="border-t border-line lg:col-span-5" onMouseLeave={() => setActive(null)}>
+        {layers.map((layer, i) => (
+          <li key={layer.title} className="border-b border-line">
+            <button
+              type="button"
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
+              onBlur={() => setActive(null)}
+              onClick={() => setActive((a) => (a === i ? null : i))}
+              aria-pressed={active === i}
+              className="group grid w-full grid-cols-[2.25rem_1fr] gap-x-2 py-4 text-left outline-none focus-visible:bg-surface"
+            >
+              <span
+                className={cn(
+                  "type-label pt-0.5 transition-colors duration-150 ease-out",
+                  active === i ? "text-foreground" : "text-muted",
+                )}
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span>
+                <span className="type-h4 block">{layer.title}</span>
+                <span
+                  className={cn(
+                    "type-small mt-1.5 block text-pretty transition-colors duration-150 ease-out",
+                    active === i ? "text-foreground" : "text-body",
+                  )}
+                >
+                  {layer.tiles.map((t) => t.label).join(" · ")}
+                </span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

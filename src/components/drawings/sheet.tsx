@@ -27,6 +27,13 @@ export const SHEET = {
 const ease = [0.22, 1, 0.36, 1] as const;
 const Still = createContext(false);
 
+type Dims = { w: number; h: number; x0: number; y0: number; x1: number; y1: number; tb: number };
+const dims = (w: number, h: number): Dims => ({ w, h, x0: 36, y0: 36, x1: w - 36, y1: h - 36, tb: h - 96 });
+const Size = createContext<Dims>(dims(SHEET.w, SHEET.h));
+
+/** Sheet geometry for a given size, for drawings that aren't 1000 x 700. */
+export const sheetDims = dims;
+
 type SheetProps = {
   /** Sheet number, e.g. "LP-01". */
   number: string;
@@ -35,6 +42,10 @@ type SheetProps = {
   scale: string;
   source: string;
   label: string;
+  /** Sheet size in drawing units; defaults to 1000 x 700. */
+  size?: [number, number];
+  /** Grid references along the frame, columns x rows. */
+  grid?: [number, number];
   className?: string;
   children: ReactNode;
 };
@@ -46,25 +57,29 @@ export function Sheet({
   scale,
   source,
   label,
+  size = [SHEET.w, SHEET.h],
+  grid = [8, 5],
   className,
   children,
 }: SheetProps) {
   const reduce = useReducedMotion() ?? false;
+  const d = dims(size[0], size[1]);
   return (
     <Still.Provider value={reduce}>
+     <Size.Provider value={d}>
       <motion.svg
-        viewBox={`0 0 ${SHEET.w} ${SHEET.h}`}
+        viewBox={`0 0 ${d.w} ${d.h}`}
         role="img"
         aria-label={label}
         className={cn("dw block h-auto w-full text-foreground", className)}
         initial={reduce ? false : "hidden"}
         whileInView="shown"
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={{ once: true, amount: 0.15 }}
         fill="none"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <Frame />
+        <Frame cols={grid[0]} rows={grid[1]} />
         {children}
         <TitleBlock
           number={number}
@@ -73,6 +88,45 @@ export function Sheet({
           scale={scale}
           source={source}
         />
+      </motion.svg>
+     </Size.Provider>
+    </Still.Provider>
+  );
+}
+
+/**
+ * A bare drawing with no frame or title block (the hero). Draws in on
+ * mount; reduced motion shows it static.
+ */
+export function Plate({
+  viewBox,
+  label,
+  className,
+  preserveAspectRatio,
+  children,
+}: {
+  viewBox: string;
+  label: string;
+  className?: string;
+  preserveAspectRatio?: string;
+  children: ReactNode;
+}) {
+  const reduce = useReducedMotion() ?? false;
+  return (
+    <Still.Provider value={reduce}>
+      <motion.svg
+        viewBox={viewBox}
+        preserveAspectRatio={preserveAspectRatio}
+        role="img"
+        aria-label={label}
+        className={cn("dw text-foreground", className)}
+        initial={reduce ? false : "hidden"}
+        animate="shown"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {children}
       </motion.svg>
     </Still.Provider>
   );
@@ -339,20 +393,18 @@ export const poly = (pts: [number, number][], close = true) =>
 
 /* ------------------------------------------------------------ frame + title block */
 
-function Frame() {
-  const { x0, y0, x1, y1 } = SHEET;
-  const cols = 8;
-  const rows = 5;
+function Frame({ cols, rows }: { cols: number; rows: number }) {
+  const { x0, y0, x1, y1, w, h } = useContext(Size);
   const cw = (x1 - x0) / cols;
   const rh = (y1 - y0) / rows;
   const ticks: string[] = [];
   for (let i = 1; i < cols; i++) {
     const x = x0 + i * cw;
-    ticks.push(`M${x} 20L${x} ${y0}M${x} ${y1}L${x} 680`);
+    ticks.push(`M${x} 20L${x} ${y0}M${x} ${y1}L${x} ${h - 20}`);
   }
   for (let j = 1; j < rows; j++) {
     const y = y0 + j * rh;
-    ticks.push(`M20 ${y}L${x0} ${y}M${x1} ${y}L980 ${y}`);
+    ticks.push(`M20 ${y}L${x0} ${y}M${x1} ${y}L${w - 20} ${y}`);
   }
   return (
     <g>
@@ -376,7 +428,7 @@ function Frame() {
             <Label x={x0 + (i + 0.5) * cw} y={31} anchor="middle" tone="ghost">
               {i + 1}
             </Label>
-            <Label x={x0 + (i + 0.5) * cw} y={676} anchor="middle" tone="ghost">
+            <Label x={x0 + (i + 0.5) * cw} y={h - 24} anchor="middle" tone="ghost">
               {i + 1}
             </Label>
           </g>
@@ -389,15 +441,15 @@ function Frame() {
               anchor="middle"
               tone="ghost"
             >
-              {"ABCDE"[j]}
+              {"ABCDEFGH"[j]}
             </Label>
             <Label
-              x={972}
+              x={w - 28}
               y={y0 + (j + 0.5) * rh + 4}
               anchor="middle"
               tone="ghost"
             >
-              {"ABCDE"[j]}
+              {"ABCDEFGH"[j]}
             </Label>
           </g>
         ))}
@@ -412,9 +464,9 @@ function TitleBlock({
   title,
   scale,
   source,
-}: Omit<SheetProps, "children" | "className" | "label">) {
-  const { x1, y1, tb } = SHEET;
-  const x0 = 500;
+}: Omit<SheetProps, "children" | "className" | "label" | "size" | "grid">) {
+  const { x1, y1, tb } = useContext(Size);
+  const x0 = x1 - 464;
   const mid = tb + 30;
   const c1 = x0 + 214;
   const c2 = x1 - 104;
