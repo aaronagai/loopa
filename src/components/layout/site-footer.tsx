@@ -19,7 +19,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-5 md:col-span-4">
           <Logo className="h-[18px] w-auto self-start text-foreground" />
           <p className="type-body max-w-xs text-body">
-            {site.tagline} {site.signoff}
+            {site.tagline}
           </p>
         </div>
 

@@ -7,7 +7,6 @@ export const site = {
   name: "LOOPA",
   legalName: "Loopa Systems Sdn. Bhd.",
   tagline: "Move Beyond the Current.",
-  signoff: "Born in Sarawak. Built for the real world.",
   origin: "Sarawak, Malaysia",
   copyrightYear: 2026,
   industry: "Technology, software and digital infrastructure",
