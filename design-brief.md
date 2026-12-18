@@ -43,9 +43,12 @@ Every illustrated section now uses the technical-drawing kit (`src/components/dr
 
 | Section | Drawing | Notes |
 |---|---|---|
-| Hero | Batang Lupar in plan, estuary to Sri Aman (`RiverPlan`) | Traced from SRTM by `scripts/drawings/river.py`. Replaces the stock photo. A short mark runs up the channel on a slow loop (the Benak); hidden with reduced motion. Phone: drawing sits in the lower half. Second button "See our systems" → Portfolio. |
 | Approach | Field → Data → Intelligence → Operations, with the return loop (`FieldToDecision`, LP-05) | Replaces the empty product-shot placeholder. Links carry slow flowing dashes. |
 | Capabilities | Exploded axonometric of the stack (`StackAxo`, LP-06) + layer list | Replaces the Rox tile grid. Pointing at / tapping a layer lights its plate. |
 | Portfolio | Rows tightened (7/5 columns); summaries now describe each system | Industries cards keep the sector copy, so the two don't repeat. |
 
 `Sheet` takes `size` and `grid` for non-1000×700 sheets; `Plate` is a frameless drawing (hero).
+
+## Hero: Atlas (18 Dec 2026)
+
+Picked from Mobbin ([Atlas](https://mobbin.com/sites/sections/178d1c34-3175-4c87-9151-fb4f7514c9e0)) over Lightship, Linear, Better Stack, Dovetail and Vizcom. Full-bleed sky photo (Mount Santubong breaking cloud, Cerevisae, CC BY-SA 4.0), fine column lines (8 on laptop, 4 on phone) with two full-width rules framing the headline, headline in caps split into two staggered lines (`type-hero`), body set in two steps, small buttons beneath. Phone: same pieces, flush left. Replaces the Batang Lupar drawing.

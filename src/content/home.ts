@@ -8,19 +8,26 @@ import { site } from "./site";
 
 export const hero = {
   heading: site.tagline,
+  /** The headline set as two staggered lines (Atlas layout). */
+  lines: ["Move Beyond", "the Current."],
+  /** Body, set in two steps: the second part sits further right. */
   body: [
-    "Sarawak-built digital infrastructure, software platforms and intelligent systems for traditional and asset-intensive industries.",
+    "Sarawak-built digital infrastructure, software platforms and intelligent systems",
+    "for traditional and asset-intensive industries.",
   ],
   secondary: { label: "See our systems", href: "/#portfolio" },
-  /** Corner notes on the hero drawing (Batang Lupar, traced from SRTM). */
-  plate: {
-    place: "Batang Lupar · Sri Aman Division",
-    coords: "1°14′ N · 111°28′ E",
-    source: "Traced from SRTM elevation",
+  image: {
+    src: "/santubong.jpg",
+    alt: "Mount Santubong, Sarawak, its peak breaking through a bank of cloud",
+    credit: {
+      label: "Photo: Cerevisae, CC BY-SA 4.0",
+      href: "https://commons.wikimedia.org/wiki/File:Mount_Santubong_view_from_Loba_Kara_river_bridge.jpg",
+    },
   },
 } satisfies SectionCopy & {
+  lines: [string, string];
   secondary: { label: string; href: string };
-  plate: { place: string; coords: string; source: string };
+  image: { src: string; alt: string; credit: { label: string; href: string } };
 };
 
 export const approach: SectionCopy = {

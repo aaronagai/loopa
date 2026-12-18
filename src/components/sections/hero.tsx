@@ -1,52 +1,76 @@
+import Image from "next/image";
 import { home, primaryCta } from "@/content";
 import { ButtonLink } from "@/components/ui";
-import { RiverPlan } from "@/components/drawings";
 
 /**
- * Runway-style hero (centred headline, one main button) over a line drawing
- * of Batang Lupar, the river LOOPA is named after, so the first screen
- * speaks the same drawing language as the rest of the site.
+ * Atlas-style hero: one full-bleed sky (Mount Santubong breaking the
+ * cloud), fine column lines over it, and the headline split into two
+ * staggered uppercase blocks that sit on those columns, with the body set
+ * in two steps beneath. Phone: same pieces, stacked flush left.
  */
+const COLS = 8;
+
 export function Hero() {
   const { hero } = home;
+  const [first, second] = hero.lines;
+  const [bodyA, bodyB] = hero.body;
   return (
     <section
       id="top"
-      className="relative isolate flex h-[calc(100svh-60px)] max-h-[960px] min-h-[560px] items-center justify-center overflow-hidden"
+      className="relative isolate h-[calc(100svh-60px)] max-h-[1000px] min-h-[600px] overflow-hidden bg-[#3b5468] text-white"
     >
-      <RiverPlan className="absolute inset-x-0 bottom-0 -z-10 h-[58%] w-full md:inset-0 md:h-full dw-fixed" />
-      {/* Clears the lines behind the type; fades the drawing into the page. */}
+      <Image
+        src={hero.image.src}
+        alt={hero.image.alt}
+        fill
+        priority
+        sizes="(max-aspect-ratio: 2/1) 206vh, 100vw"
+        className="-z-20 object-cover object-[38%_100%]"
+      />
+      {/* Keeps white type legible on the pale sky; fades into the page. */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(ellipse 42% 38% at 50% 50%, var(--background) 30%, transparent 100%)",
-        }}
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(10_14_20/0.35),rgb(10_14_20/0.08)_45%,rgb(10_14_20/0.2)_78%,var(--background))]"
       />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-16 bg-gradient-to-b from-transparent to-background" />
 
-      <div className="flex flex-col items-center px-5 text-center">
-        <h1 className="type-display max-w-[14ch] text-balance">{hero.heading}</h1>
-        {hero.body.map((p) => (
-          <p key={p} className="type-lead mt-6 max-w-lg text-pretty text-body">
-            {p}
-          </p>
+      {/* Column lines, plus two rules framing the headline. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 grid grid-cols-4 px-5 md:px-8 lg:grid-cols-8">
+        {Array.from({ length: COLS }, (_, i) => (
+          <span key={i} className={i >= 4 ? "hidden border-l border-white/15 lg:block" : "border-l border-white/15"} />
         ))}
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
-          <ButtonLink href={hero.secondary.href} variant="secondary">
-            {hero.secondary.label}
-          </ButtonLink>
+      </div>
+
+      <div className="grid h-full grid-cols-4 content-center px-5 md:px-8 lg:grid-cols-8">
+        {/* full-width rules: above the headline, and between headline and body */}
+        <span aria-hidden className="col-span-full -mx-5 mb-8 border-t border-white/15 md:-mx-8 lg:mb-10" />
+        <h1 className="type-hero col-span-4 uppercase lg:col-span-8 lg:grid lg:grid-cols-8">
+          <span className="block lg:col-span-4 lg:col-start-3">{first}</span>
+          <span className="block lg:col-span-5 lg:col-start-4 lg:mt-[0.3em]">{second}</span>
+        </h1>
+        <span aria-hidden className="col-span-full -mx-5 mt-8 border-t border-white/15 md:-mx-8 lg:mt-10" />
+        <div className="col-span-4 pt-8 lg:col-span-3 lg:col-start-5 lg:pt-10">
+          <p className="type-lead max-w-[30rem] text-pretty text-white/90">
+            {bodyA} <span className="lg:block lg:pl-[22%] lg:whitespace-nowrap">{bodyB}</span>
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href={primaryCta.href} size="sm">
+              {primaryCta.label}
+            </ButtonLink>
+            <ButtonLink href={hero.secondary.href} variant="secondary" size="sm" className="border-white/40 text-white">
+              {hero.secondary.label}
+            </ButtonLink>
+          </div>
         </div>
       </div>
 
-      <div className="type-label pointer-events-none absolute inset-x-0 bottom-4 flex justify-between px-5 text-muted md:bottom-6 md:px-8">
-        <span>{hero.plate.place}</span>
-        <span className="hidden sm:inline">
-          {hero.plate.coords} · {hero.plate.source}
-        </span>
-      </div>
+      <a
+        href={hero.image.credit.href}
+        target="_blank"
+        rel="noreferrer"
+        className="absolute right-4 bottom-3 text-[11px] text-white/50 transition-colors duration-150 hover:text-white md:right-8"
+      >
+        {hero.image.credit.label}
+      </a>
     </section>
   );
 }

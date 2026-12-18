@@ -68,6 +68,11 @@
   font-size: 3.25rem; line-height: 1; letter-spacing: -0.015em;
   @media (width >= 48rem) { font-size: 5.5rem; }
 }
+/* Hero only: the display face set in caps, Atlas-style. */
+@utility type-hero {
+  font-size: 3rem; line-height: 0.95; letter-spacing: -0.02em; font-weight: 600;
+  @media (width >= 48rem) { font-size: clamp(4.25rem, 6.2vw, 6.75rem); }
+}
 @utility type-h2 {
   font-size: 2.125rem; line-height: 1.08; letter-spacing: -0.01em;
   @media (width >= 48rem) { font-size: 3.25rem; }
@@ -198,34 +203,6 @@ p {
 .dw-tint { fill: rgb(244 244 245 / 0.28); stroke: none; }
 .dw-soft { stroke-opacity: 0.4; }
 .dw-water { fill: rgb(244 244 245 / 0.035); stroke: none; }
-
-/* Drawings shown at a fixed scale (the hero): keep laptop weights on phones. */
-@media (width < 48rem) {
-  /* The hero shows ~600 units across a phone: about 0.65 px per unit. */
-  .dw.dw-fixed {
-    --w-hair: 1.4;
-    --w-thin: 2;
-    --w-bold: 3.4;
-    --fs-key: 17px;
-  }
-}
-
-/* The Benak: a short mark running up the channel, mouth to Sri Aman. */
-.dw-bore {
-  stroke-dasharray: 0.03 2;
-  stroke-dashoffset: 0.03;
-  opacity: 0;
-  animation: dw-bore 18s linear 3s infinite;
-}
-@keyframes dw-bore {
-  0% { stroke-dashoffset: 0.03; opacity: 0; }
-  4% { opacity: 1; }
-  70% { opacity: 1; }
-  78%, 100% { stroke-dashoffset: -1; opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .dw-bore { display: none; }
-}
 
 /* Fill a stroked marker with the page colour so lines behind it stop at its edge. */
 .dw-occ-fill { fill: var(--background); }

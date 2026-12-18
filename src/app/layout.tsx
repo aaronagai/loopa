@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     title: site.seoTitle,
     description: site.description,
     locale: "en_MY",
-    images: [{ url: `${site.url}/hero.jpg`, alt: site.seoTitle }],
+    images: [{ url: `${site.url}/santubong.jpg`, alt: site.seoTitle }],
   },
 };
 
