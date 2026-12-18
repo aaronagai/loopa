@@ -15,7 +15,7 @@ export const site = {
     "LOOPA is a Sarawak technology company building software, data platforms and operational systems for plantations, energy, utilities, construction and geospatial work across Sarawak and Malaysia.",
   /** Default <title>: leads with what people search for. */
   seoTitle: "LOOPA | Software and Systems Company in Sarawak",
-  /** Public URL. Set NEXT_PUBLIC_SITE_URL once the domain is chosen. */
+  /** Public URL (https://loopa.my in production, set via NEXT_PUBLIC_SITE_URL). */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   /**
    * Let search engines index the site. Keep false while it lives on a

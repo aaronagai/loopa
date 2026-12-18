@@ -26,9 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /loopa
-          NEXT_PUBLIC_SITE_URL: https://aaronagai.com/loopa
-          NEXT_PUBLIC_INDEXABLE: "false"
+          NEXT_PUBLIC_SITE_URL: https://loopa.my
+          NEXT_PUBLIC_INDEXABLE: "true"
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
