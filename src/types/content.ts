@@ -16,6 +16,8 @@ export type Industry = {
   short: string;
   summary: string;
   focusAreas: string[];
+  /** Screenshot of the LOOPA product built for this sector. */
+  preview: { product: string; src: string; alt: string; href: string };
 };
 
 export type Capability = {

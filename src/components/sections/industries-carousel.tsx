@@ -1,15 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight } from "reicon-react";
+import Image from "next/image";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "reicon-react";
 import type { Industry } from "@/types/content";
-import { Container, Placeholder } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
 type CarouselProps = { heading: string; items: Industry[] };
 
 /**
- * Horizontal card rail: arrows top-right, progress bar below.
+ * Horizontal card rail of product previews: arrows top-right, progress bar below.
  * Native scroll + snap, so touch, trackpad and keyboard all work.
  */
 export function Carousel({ heading, items }: CarouselProps) {
@@ -78,24 +79,40 @@ export function Carousel({ heading, items }: CarouselProps) {
               key={item.id}
               className="w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[calc((100%-48px)/4)]"
             >
-              <article className="group relative aspect-[4/4.4] overflow-hidden border border-line bg-surface">
-                <Placeholder
-                  intent={`Photo: ${item.name}`}
-                  tone="light"
-                  className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-                />
-                {/* Keeps the title and line readable once photos go in. */}
-                <div
-                  aria-hidden
-                  className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.45),transparent_35%,transparent_60%,rgb(0_0_0/0.55))]"
-                />
-                <h3 className="type-h4 absolute top-6 right-6 left-6">
-                  {item.name}
-                </h3>
-                <p className="type-small absolute right-6 bottom-6 left-6 max-w-sm text-body">
-                  {item.summary}
-                </p>
-              </article>
+              <a
+                href={item.preview.href}
+                target="_blank"
+                rel="noopener"
+                aria-label={`${item.name}: open ${item.preview.product}`}
+                className="group flex aspect-[4/4.4] flex-col overflow-hidden border border-line bg-surface transition-colors duration-(--duration-fast) ease-out hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              >
+                <div className="relative min-h-0 flex-1 overflow-hidden">
+                  <Image
+                    src={item.preview.src}
+                    alt={item.preview.alt}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 44vw, 78vw"
+                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+                  />
+                  {/* Keeps the title readable over light and dark screenshots. */}
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.8),rgb(0_0_0/0.1)_38%,transparent_60%)]"
+                  />
+                  <h3 className="type-h4 absolute top-6 right-6 left-6">{item.name}</h3>
+                </div>
+                <div className="border-t border-line p-6">
+                  <p className="type-label flex items-center gap-1.5 text-foreground">
+                    {item.preview.product}
+                    <ArrowUpRight
+                      size={14}
+                      aria-hidden
+                      className="transition-transform duration-(--duration-fast) ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </p>
+                  <p className="type-small mt-3 line-clamp-3 min-h-[4.35em] text-body">{item.summary}</p>
+                </div>
+              </a>
             </li>
           ))}
         </ul>
