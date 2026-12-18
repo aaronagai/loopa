@@ -2,16 +2,23 @@
  * Portfolio: one product per sector, as in the investor deck (Dec 2026).
  * Headlines and summaries are the deck's; figures come from each product.
  * The products are LOOPA's own builds, not client work: each `note` says
- * where its data comes from, as the product itself does.
+ * where its data comes from, as the product itself does. Product names are
+ * working titles, so they stay off the page: `name` is internal only.
  */
 
-/** Where the live products are hosted. Switch to https://loopa.my once they move. */
-const productHost = "https://aaronagai.com";
+/**
+ * Live demos are served from this site at /demo/<sector>/: the deploy workflow
+ * copies each product repo in (see .github/workflows/deploy.yml).
+ */
+const demo = (sector: string) => `/demo/${sector}/`;
 
 export type Product = {
   id: "ladang" | "apung" | "harbourline" | "lasisai";
+  /** Working title, not shown on the site. */
   name: string;
   sector: string;
+  /** Short sector name for the drawing title block. */
+  short: string;
   headline: string;
   summary: string;
   specs: [label: string, value: string][];
@@ -28,6 +35,7 @@ export const portfolio: Product[] = [
   {
     id: "ladang",
     name: "Ladang",
+    short: "Agriculture",
     sector: "Agriculture & Plantations",
     headline: "Turning field data into actionable intelligence.",
     summary:
@@ -39,11 +47,12 @@ export const portfolio: Product[] = [
       ["Outputs", "Crop health, stress zones, yield"],
     ],
     note: "Demo data on real drone and satellite imagery.",
-    href: `${productHost}/ladang/`,
+    href: demo("agriculture"),
   },
   {
     id: "apung",
     name: "Apung",
+    short: "Energy",
     sector: "Energy & Utilities",
     headline: "Intelligent monitoring for critical infrastructure.",
     summary:
@@ -55,11 +64,12 @@ export const portfolio: Product[] = [
       ["Monitors", "Output, module temperature, moorings"],
     ],
     note: "Concept. Telemetry is simulated; not affiliated with Sarawak Energy.",
-    href: `${productHost}/apung/`,
+    href: demo("energy"),
   },
   {
     id: "harbourline",
     name: "Harbourline",
+    short: "Maritime",
     sector: "Maritime & Logistics",
     headline: "Real-time intelligence for smarter port operations.",
     summary:
@@ -71,11 +81,12 @@ export const portfolio: Product[] = [
       ["Alerts", "AIS gaps, anchor drag, queue delays"],
     ],
     note: "Real port geometry; vessels and AIS are demo data.",
-    href: `${productHost}/harbourline/`,
+    href: demo("maritime"),
   },
   {
     id: "lasisai",
     name: "LasisAI",
+    short: "Land",
     sector: "Land & Geospatial",
     headline: "Bringing land information into one intelligent platform.",
     summary: "A unified geospatial platform for land records, title management and spatial analytics.",
@@ -86,6 +97,6 @@ export const portfolio: Product[] = [
       ["Records", "Title, area, tenure, neighbours"],
     ],
     note: "Boundaries from the state's public cadastre.",
-    href: `${productHost}/geran/`,
+    href: demo("land"),
   },
 ];

@@ -119,7 +119,7 @@ function anchor([x, y]: [number, number]) {
   );
 }
 
-export function FloatArray() {
+export function FloatArray({ label }: { label: string }) {
   const panels = [];
   for (let j = 0; j < ROWS; j++)
     for (let i = 0; i < COLS; i++) panels.push({ i, j, ...panel(i, j) });
@@ -232,7 +232,7 @@ export function FloatArray() {
   return (
     <Sheet
       number="LP-02"
-      product="Apung"
+      product={label}
       title="Floating block · isometric"
       scale="NOT TO SCALE"
       source="SIMULATED TELEMETRY"

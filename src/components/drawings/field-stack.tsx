@@ -103,7 +103,7 @@ function cells() {
   return out;
 }
 
-export function FieldStack() {
+export function FieldStack({ label }: { label: string }) {
   const nodes = sensors();
   const gw = p(0.9, D - 0.9, Z[1]);
   const tracks = [
@@ -149,11 +149,11 @@ export function FieldStack() {
   return (
     <Sheet
       number="LP-01"
-      product="Ladang"
+      product={label}
       title="Field data stack · exploded"
       scale="NOT TO SCALE"
       source="DRONE & SENSOR DATA"
-      label="Exploded axonometric of the Ladang stack: padi fields at Lundu at the base, then the field network of sensors and tractors, then per-plot crop stress analytics with a hot spot in the south-east plots, and the operations dashboard on top."
+      label="Exploded axonometric of the field data stack: padi fields at Lundu at the base, then the field network of sensors and tractors, then per-plot crop stress analytics with a hot spot in the south-east plots, and the operations dashboard on top."
     >
       <Draw d={guides} weight="hair" tone="faint" dashed at={0.2} />
 

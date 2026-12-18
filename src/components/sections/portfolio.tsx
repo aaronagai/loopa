@@ -5,7 +5,7 @@ import { ButtonLink, Section, SectionHeader } from "@/components/ui";
 import { FieldStack, FloatArray, HarbourPlan, LotPlan } from "@/components/drawings";
 import { cn } from "@/lib/utils";
 
-const drawings: Record<Product["id"], ComponentType> = {
+const drawings: Record<Product["id"], ComponentType<{ label: string }>> = {
   ladang: FieldStack,
   apung: FloatArray,
   harbourline: HarbourPlan,
@@ -26,7 +26,7 @@ export function Portfolio() {
               className="grid gap-8 border-t border-line py-10 md:py-14 lg:grid-cols-12 lg:items-center lg:gap-12"
             >
               <figure className={cn("border border-line bg-background lg:col-span-8", i % 2 === 1 && "lg:order-2")}>
-                <Drawing />
+                <Drawing label={product.short} />
               </figure>
               <div className="lg:col-span-4">
                 <p className="type-label text-muted">
@@ -44,7 +44,7 @@ export function Portfolio() {
                 </dl>
                 <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <ButtonLink href={product.href} variant="secondary" size="sm" target="_blank" rel="noopener">
-                    Open {product.name}
+                    Open live demo
                     <ArrowUpRight size={16} aria-hidden />
                   </ButtonLink>
                 </div>

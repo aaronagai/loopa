@@ -60,7 +60,7 @@ const seg = (pts: readonly (readonly number[])[], a: number, b: number) =>
     )
     .join("L");
 
-export function HarbourPlan() {
+export function HarbourPlan({ label }: { label: string }) {
   const wharf = harbour.routePoints.wharf;
   const lng = harbour.routePoints.lng;
   const ship = hull(wharf, wharf.length - 7);
@@ -74,7 +74,7 @@ export function HarbourPlan() {
   return (
     <Sheet
       number="LP-03"
-      product="Harbourline"
+      product={label}
       title="Port plan · Tanjung Kidurong"
       scale="SCALE AS BAR"
       source="SRTM · DEMO AIS"

@@ -33,7 +33,7 @@ function inside(
   return hit;
 }
 
-export function LotPlan() {
+export function LotPlan({ label }: { label: string }) {
   const metresPerUnit = 1 / lot.unitsPerMetre;
   const scaleMetres = 40;
   const ha = (lot.titleArea / 10000).toFixed(4);
@@ -42,7 +42,7 @@ export function LotPlan() {
   return (
     <Sheet
       number="LP-04"
-      product="LasisAI"
+      product={label}
       title={`Lot ${lot.lot} · ${lot.block}`}
       scale="SCALE AS BAR"
       source="ELASIS CADASTRE"

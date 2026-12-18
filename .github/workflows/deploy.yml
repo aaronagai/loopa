@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Picks up changes pushed to the demo repos (copied in below) once a day.
+  schedule:
+    - cron: "0 19 * * *" # 03:00 MYT
 
 permissions:
   contents: read
@@ -28,6 +31,23 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://loopa.my
           NEXT_PUBLIC_INDEXABLE: "true"
+      # Live demos, served at /demo/<sector>/. Each lives in its own repo; the
+      # build tooling (src/, tools/, build.py) stays out of the site.
+      - uses: actions/checkout@v4
+        with: { repository: aaronagai/ladang, path: _demos/agriculture }
+      - uses: actions/checkout@v4
+        with: { repository: aaronagai/apung, path: _demos/energy }
+      - uses: actions/checkout@v4
+        with: { repository: aaronagai/harbourline, path: _demos/maritime }
+      - uses: actions/checkout@v4
+        with: { repository: aaronagai/geran, path: _demos/land }
+      - name: Copy demos into the site
+        run: |
+          for d in _demos/*; do
+            rsync -a --exclude='.git*' --exclude='/src' --exclude='/tools' --exclude='/build.py' \
+              --exclude='*.md' --exclude='.DS_Store' "$d/" "out/demo/$(basename "$d")/"
+          done
+          du -sh out/demo/*
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
