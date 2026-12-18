@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform, type Variants } from "motion/react";
-import { home, primaryCta, site } from "@/content";
+import { home, primaryCta } from "@/content";
 import { ButtonLink } from "@/components/ui";
 
 /**
@@ -14,8 +14,8 @@ import { ButtonLink } from "@/components/ui";
  * Motion, after Atlas:
  * - first load: headline letters fade up in sequence (a one-time moment);
  * - scroll: the screen holds while the camera drops out of the cloud to the
- *   peak; the headline lifts away and the sign-off settles over the
- *   mountain. Scrubbed, so it runs backwards on the way up.
+ *   peak; the headline lifts away and the peak is left
+ *   alone on screen. Scrubbed, so it runs backwards on the way up.
  * Reduced motion: no pin, no letter fade; the static layout.
  */
 const COLS = 8;
@@ -54,11 +54,9 @@ export function Hero() {
   // camera: start high in the cloud, drop to the peak
   const imgY = useTransform(p, [0, 1], ["0%", "-26%"]);
   const imgScale = useTransform(p, [0, 1], [1.12, 1]);
-  // headline lifts away; sign-off settles over the mountain
+  // headline lifts away as the camera drops
   const copyY = useTransform(p, [0, 0.55], ["0vh", "-38vh"]);
   const copyOpacity = useTransform(p, [0.15, 0.5], [1, 0]);
-  const signOpacity = useTransform(p, [0.55, 0.8], [0, 1]);
-  const signY = useTransform(p, [0.55, 0.8], [16, 0]);
 
   return (
     <section
@@ -125,19 +123,6 @@ export function Hero() {
           </motion.div>
         </motion.div>
 
-        {!reduce && (
-          <motion.p
-            aria-hidden
-            className="type-label pointer-events-none absolute inset-x-0 top-[34%] text-center text-[0.9375rem] text-white md:text-base"
-            style={{ opacity: signOpacity, y: signY }}
-          >
-            {site.signoff.split(". ").map((s, i, a) => (
-              <span key={s} className="block">
-                {i < a.length - 1 ? `${s}.` : s}
-              </span>
-            ))}
-          </motion.p>
-        )}
 
         <a
           href={hero.image.credit.href}

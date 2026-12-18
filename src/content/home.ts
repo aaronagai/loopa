@@ -20,7 +20,7 @@ export const hero = {
     src: "/santubong.jpg",
     alt: "Mount Santubong, Sarawak, its peak breaking through a bank of cloud",
     credit: {
-      label: "Photo: Cerevisae, CC BY-SA 4.0",
+      label: "Photo: Cerevisae, CC BY-SA 4.0, colour graded",
       href: "https://commons.wikimedia.org/wiki/File:Mount_Santubong_view_from_Loba_Kara_river_bridge.jpg",
     },
   },
