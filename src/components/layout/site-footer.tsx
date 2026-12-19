@@ -48,7 +48,12 @@ export function SiteFooter() {
         <p>
           © {site.copyrightYear} {site.legalName}
         </p>
-        <p>{site.origin}</p>
+        <p className="flex gap-6">
+          <Link href="/credits" className="transition-colors duration-(--duration-fast) hover:text-foreground">
+            Image credits
+          </Link>
+          <span>{site.origin}</span>
+        </p>
       </Container>
     </footer>
   );

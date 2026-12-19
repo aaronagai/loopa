@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight } from "reicon-react";
-import { home, industries, industryCredits } from "@/content";
+import { home, industries } from "@/content";
 import { Container, sectionY } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import { PlotPhoto } from "./plot-photo";
@@ -47,13 +47,6 @@ export function Industries() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted">
-          {industryCredits.map((c) => (
-            <a key={c.href} href={c.href} target="_blank" rel="noreferrer" className="transition-colors hover:text-foreground">
-              {c.label}
-            </a>
-          ))}
-        </p>
       </Container>
     </section>
   );

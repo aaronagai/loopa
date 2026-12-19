@@ -76,3 +76,7 @@ One block at the lower left, on the same left edge as the sections below: two-li
 ## Agriculture tile (20 Dec 2026)
 
 The oil palm photo carries LadangAI's plot treatment (PlotPhoto): lime outline, cells, one amber cell, pin and info card, square corners as on the rest of the site. The tag is the demo's own oil palm block (Block 12, KMN-B12). Hover brightens the plot.
+
+## Image credits (20 Dec 2026)
+
+No credits on or beside images (owner's request). The licences still need them, so they sit on /credits, linked from the footer's last line. Remove an entry from `src/content/credits.ts` once its photo is replaced.

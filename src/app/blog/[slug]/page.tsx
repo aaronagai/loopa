@@ -110,12 +110,6 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
           <figure className="mx-auto mt-12 max-w-5xl md:mt-16">
             <PostCover post={post} priority sizes="(min-width: 1024px) 1024px, 100vw" className="aspect-[16/9] border border-line" />
-            <figcaption className="type-small mt-3 text-muted">
-              Photo:{" "}
-              <a href={post.cover.creditHref} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-foreground hover:underline">
-                {post.cover.credit}
-              </a>
-            </figcaption>
           </figure>
 
           <div className="type-lead mx-auto mt-14 max-w-3xl text-foreground/80 md:mt-20">

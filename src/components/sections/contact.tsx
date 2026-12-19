@@ -34,15 +34,6 @@ export function Contact() {
           </ButtonLink>
         </div>
       </Container>
-
-      <a
-        href={contact.image.credit.href}
-        target="_blank"
-        rel="noreferrer"
-        className="absolute right-4 bottom-3 text-[11px] text-white/40 transition-colors hover:text-white md:right-8"
-      >
-        {contact.image.credit.label}
-      </a>
     </section>
   );
 }

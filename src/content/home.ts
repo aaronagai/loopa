@@ -12,7 +12,7 @@ type HeroCopy = Omit<SectionCopy, "body"> & {
   secondary: { label: string; href: string };
   /** Optional film; when set it replaces the photo. Files go in public/. */
   video?: { src: string; poster: string };
-  image: { src: string; alt: string; credit: { label: string; href: string } };
+  image: { src: string; alt: string };
 };
 
 export const hero: HeroCopy = {
@@ -24,10 +24,6 @@ export const hero: HeroCopy = {
   image: {
     src: "/santubong.jpg",
     alt: "Mount Santubong, Sarawak, its peak breaking through a bank of cloud",
-    credit: {
-      label: "Photo: Cerevisae, CC BY-SA 4.0, colour graded",
-      href: "https://commons.wikimedia.org/wiki/File:Mount_Santubong_view_from_Loba_Kara_river_bridge.jpg",
-    },
   },
 };
 
@@ -70,9 +66,5 @@ export const contact = {
   // Stand-in until LOOPA supplies its own Batang Lupar photo.
   image: {
     src: "/batang-lupar.jpg",
-    credit: {
-      label: "Photo: Scipio66africanus, CC BY-SA 4.0",
-      href: "https://commons.wikimedia.org/wiki/File:Sunset_at_Batang_Lupar.jpg",
-    },
   },
 };

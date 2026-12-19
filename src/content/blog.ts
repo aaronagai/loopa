@@ -3,7 +3,7 @@
  * in Sarawak actually search for (see `keyword`). Rules:
  * - Public facts only, each backed by a link in `sources`.
  * - Never invent LOOPA clients, projects, results or metrics.
- * - One distinct cover photo per post (CC-licensed, credited).
+ * - One distinct cover photo per post (CC-licensed; credited on /credits).
  */
 
 export type Block =

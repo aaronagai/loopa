@@ -117,14 +117,6 @@ export function Hero() {
           </Container>
         </motion.div>
 
-        {!video && <a
-          href={hero.image.credit.href}
-          target="_blank"
-          rel="noreferrer"
-          className="absolute right-4 bottom-3 text-[11px] text-white/50 transition-colors duration-150 hover:text-white md:right-8"
-        >
-          {hero.image.credit.label}
-        </a>}
       </div>
     </section>
   );

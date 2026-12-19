@@ -51,9 +51,3 @@ export const industries: Industry[] = [
     focusAreas: ["Land records", "Title management", "Terrain and mapping", "Spatial analytics"],
   },
 ];
-
-/** Photo credits for the tiles (the licence asks for them). */
-export const industryCredits = [
-  { label: "Oil palm: T. R. Shankar Raman, CC BY-SA 4.0, cropped, graded and annotated", href: "https://commons.wikimedia.org/wiki/File:Oil_palm_and_rainforest_fragment_Borneo.JPG" },
-  { label: "Satellite: NASA/METI/AIST/Japan Space Systems", href: "https://commons.wikimedia.org/wiki/File:Brunei-Sarawak_Border_(ASTER).jpg" },
-];
