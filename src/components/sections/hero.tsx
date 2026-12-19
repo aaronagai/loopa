@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { home, primaryCta } from "@/content";
+import { home } from "@/content";
 import { ButtonLink, Container, TypedLines } from "@/components/ui";
 
 /** Silent looping film. Stays on its first frame under reduced motion; can always be paused. */
@@ -109,9 +109,6 @@ export function Hero() {
             <div className="mt-6 md:mt-8">
               <p className="type-lead max-w-[36rem] text-pretty text-white md:text-[1.25rem] md:leading-[1.4]">{hero.body}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href={primaryCta.href} size="sm">
-                  {primaryCta.label}
-                </ButtonLink>
                 <ButtonLink href={hero.secondary.href} variant="secondary" size="sm" className="border-white/40 text-white">
                   {hero.secondary.label}
                 </ButtonLink>

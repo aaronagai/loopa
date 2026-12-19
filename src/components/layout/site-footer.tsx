@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { capabilities, industries, mainNav, primaryCta, site } from "@/content";
+import { capabilities, industries, mainNav, site } from "@/content";
 import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/ui";
 
@@ -8,7 +8,7 @@ const columns = [
   { title: "Capabilities", links: capabilities.slice(0, 5).map((c) => ({ label: c.name, href: `/capabilities#${c.id}` })) },
   {
     title: "Company",
-    links: [...mainNav.filter((n) => n.href !== "/#industries" && n.href !== "/capabilities"), primaryCta],
+    links: mainNav.filter((n) => n.href !== "/#industries" && n.href !== "/capabilities"),
   },
 ];
 

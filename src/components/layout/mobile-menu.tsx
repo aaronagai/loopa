@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { Menu, X } from "reicon-react";
-import { mainNav, primaryCta, systemsMenu } from "@/content";
+import { mainNav, systemsMenu } from "@/content";
 import { portfolio } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
 
@@ -47,7 +47,7 @@ export function MobileMenu({ open, setOpen }: { open: boolean; setOpen: (open: b
       >
         <nav aria-label="Mobile">
           <ul>
-            {[...mainNav, primaryCta].map((item) => (
+            {mainNav.map((item) => (
               <li key={item.href} className="border-b border-white/15">
                 <a
                   href={item.href}

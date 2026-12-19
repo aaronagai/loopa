@@ -14,9 +14,6 @@ export const mainNav: NavEntry[] = [
   { label: "Blog", href: "/blog" },
 ];
 
-/** The one primary action: last item in the header, and the closing CTA. */
-export const primaryCta: NavItem = { label: "Contact us", href: "/#contact" };
-
 /** The outlined box on the right of the header; lists the live demos. */
 export const systemsMenu = {
   label: "Live systems",

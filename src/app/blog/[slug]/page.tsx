@@ -5,7 +5,6 @@ import { ArrowLeft } from "reicon-react";
 import { blog, getPost, formatDate, postHref, readTime, site, type Block } from "@/content";
 import { Container } from "@/components/ui";
 import { PostCover, Tag } from "@/components/blog/post-parts";
-import { Contact } from "@/components/sections";
 import { JsonLd } from "@/lib/json-ld";
 
 export function generateStaticParams() {
@@ -155,7 +154,6 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         </Container>
       </section>
 
-      <Contact />
     </>
   );
 }

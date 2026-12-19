@@ -12,7 +12,7 @@ Reference: [Cohere hero](https://mobbin.com/sites/sections/d54bc70e-c2b1-4d2b-93
 | 4 | Industries | Full-bleed image grid after Anduril: tall, wide, two squares |
 | 5 | Capabilities | Bento grid (1+2 / 2+1 / 1+1+1), grey, dark and outlined tiles |
 | 6 | Story | Warm cards with mono labels (Cohere "latest news") |
-| 7 | Contact | Lavender panel, angled CTA, shapes bleeding off the edge |
+| 7 | Contact | Removed 20 Dec 2026 at the owner's request |
 | 8 | Footer | Near-black, statement left, link columns, legal row |
 
 Tokens live in `src/app/globals.css`. Type: Inter Tight (display/body), Geist Mono (labels) as stand-ins for Cohere's custom faces.
@@ -22,7 +22,7 @@ Open: logo, photography, product screenshots, contact channel.
 **9 Dec 2026:** a one-to-one copy of the live cohere.com was tried and reverted at the owner's request; only its header was kept (commit 8e7e4f5 has the full version).
 
 ## Hero (9 Dec 2026)
-Runway-style: full-bleed image (grey placeholder until a Sarawak landscape photo exists), 25% black scrim, centred white headline (52px phone / 96px laptop), one line, one white pill "Contact us". No logo row (no real clients yet). Reference: https://mobbin.com/sites/sections/73800d96-759e-43c4-b52c-67628bcefc83
+Runway-style: full-bleed image (grey placeholder until a Sarawak landscape photo exists), 25% black scrim, centred white headline (52px phone / 96px laptop), one line, one white pill. No logo row (no real clients yet). Reference: https://mobbin.com/sites/sections/73800d96-759e-43c4-b52c-67628bcefc83
 
 ## Design system (consolidated 9 Dec 2026)
 Dark, monochrome, premium. No rounded corners anywhere.
@@ -57,7 +57,7 @@ Motion (after Atlas): headline letters fade up one by one on first load; on scro
 
 ## Top bar: SpaceX (19 Dec 2026)
 
-Copied from live spacex.com (measured at 1470px): 74px, edge to edge, 13px bold caps tracked 0.09em, transparent over the hero, fades out on scroll down and back on scroll up (300ms). Labels with a sub-menu show a chevron and a plain list on hover. Motion recorded from their site: menu list one 500ms fade, page dim 300ms, box panel 100px glide from the right with a fade over 1s and the same back, all plain `ease`, no delay on leave, no stagger. These exceed the usual 300ms UI cap on purpose. Their "Upcoming Launches" box is our "Live systems": the four demos with thumbnails. Ours differs in three ways: square corners, "Contact us" as the last nav item, and a solid bar past the hero because our pages have text under it. Phone: full-screen black menu. Next: a video hero in the same spirit (SpaceX, Anduril, Helsing, Lockheed Martin).
+Copied from live spacex.com (measured at 1470px): 74px, edge to edge, 13px bold caps tracked 0.09em, transparent over the hero, fades out on scroll down and back on scroll up (300ms). Labels with a sub-menu show a chevron and a plain list on hover. Motion recorded from their site: menu list one 500ms fade, page dim 300ms, box panel 100px glide from the right with a fade over 1s and the same back, all plain `ease`, no delay on leave, no stagger. These exceed the usual 300ms UI cap on purpose. Their "Upcoming Launches" box is our "Live systems": the four demos with thumbnails. Ours differs in two ways: square corners and a solid bar past the hero because our pages have text under it. Phone: full-screen black menu. Next: a video hero in the same spirit (SpaceX, Anduril, Helsing, Lockheed Martin).
 
 ## Capabilities page (19 Dec 2026)
 

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { blog, formatDate, postHref, readTime, site } from "@/content";
 import { Container, sectionY } from "@/components/ui";
 import { PostCover, Tag } from "@/components/blog/post-parts";
-import { Contact } from "@/components/sections";
 import { JsonLd } from "@/lib/json-ld";
 
 export const metadata: Metadata = {
@@ -75,7 +74,6 @@ export default function BlogIndex() {
           </ul>
         </Container>
       </section>
-      <Contact />
     </>
   );
 }

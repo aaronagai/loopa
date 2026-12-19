@@ -1,7 +1,6 @@
 import {
   Approach,
   Blog,
-  Contact,
   Hero,
   Industries,
 } from "@/components/sections";
@@ -14,7 +13,6 @@ export default function HomePage() {
       <Approach />
       <Industries />
       <Blog />
-      <Contact />
     </>
   );
 }

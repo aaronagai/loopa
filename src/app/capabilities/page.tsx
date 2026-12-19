@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { home, site } from "@/content";
 import { Container } from "@/components/ui";
-import { CapabilityList, CapabilityStack, Contact } from "@/components/sections";
+import { CapabilityList, CapabilityStack } from "@/components/sections";
 
 const { capabilitiesIntro: intro } = home;
 const title = "Capabilities: Software, data, AI and geospatial systems";
@@ -41,7 +41,6 @@ export default function CapabilitiesPage() {
           <CapabilityList />
         </div>
       </Container>
-      <Contact />
     </>
   );
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { home, site } from "@/content";
 import { Container } from "@/components/ui";
-import { Contact } from "@/components/sections";
 
 const { story } = home;
 const description = "Where the name LOOPA comes from, and the idea behind how we work.";
@@ -37,7 +36,6 @@ export default function StoryPage() {
           ))}
         </div>
       </Container>
-      <Contact />
     </>
   );
 }

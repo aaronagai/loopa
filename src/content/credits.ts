@@ -26,12 +26,6 @@ const sections: ImageCredit[] = [
     href: "https://commons.wikimedia.org/wiki/File:Brunei-Sarawak_Border_(ASTER).jpg",
     changes: "Cropped and colour graded",
   },
-  {
-    subject: "Batang Lupar (contact banner)",
-    credit: "Scipio66africanus, CC BY-SA 4.0",
-    href: "https://commons.wikimedia.org/wiki/File:Sunset_at_Batang_Lupar.jpg",
-    changes: "Cropped, blurred and colour graded",
-  },
 ];
 
 export const imageCredits: ImageCredit[] = [

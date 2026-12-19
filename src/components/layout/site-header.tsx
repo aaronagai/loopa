@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "reicon-react";
-import { industries, mainNav, primaryCta, site, systemsMenu } from "@/content";
+import { industries, mainNav, site, systemsMenu } from "@/content";
 import type { NavEntry } from "@/content/navigation";
 import { portfolio } from "@/content/portfolio";
 import { Logo } from "@/components/brand/logo";
@@ -114,7 +114,7 @@ export function SiteHeader() {
 
         <nav aria-label="Main" className="hidden h-full lg:block">
           <ul className="flex h-full items-center gap-x-5 xl:gap-x-8">
-            {[...mainNav, primaryCta as NavEntry].map((item) => {
+            {mainNav.map((item) => {
               const isOpen = Boolean(item.menu) && open === item.menu;
               return (
                 <li

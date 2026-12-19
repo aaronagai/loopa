@@ -59,13 +59,3 @@ export const story = {
     "That is our philosophy: challenging conventional approaches, bringing new ideas into traditional industries, and helping businesses move forward through technology.",
   ],
 };
-
-export const contact = {
-  heading: "Ready to move beyond the current?",
-  // TODO: confirm contact copy and channels with LOOPA.
-  body: "We work with businesses, enterprise clients, government-linked companies, infrastructure operators and technology partners.",
-  // Stand-in until LOOPA supplies its own Batang Lupar photo.
-  image: {
-    src: "/batang-lupar.jpg",
-  },
-};
