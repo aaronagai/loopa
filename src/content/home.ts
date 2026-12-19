@@ -6,15 +6,20 @@ import { site } from "./site";
  * project brief; refine it here, not inside components.
  */
 
-export const hero = {
+type HeroCopy = Omit<SectionCopy, "body"> & {
+  body: string;
+  lines: [string, string];
+  secondary: { label: string; href: string };
+  /** Optional film; when set it replaces the photo. Files go in public/. */
+  video?: { src: string; poster: string };
+  image: { src: string; alt: string; credit: { label: string; href: string } };
+};
+
+export const hero: HeroCopy = {
   heading: site.tagline,
-  /** The headline set as two staggered lines (Atlas layout). */
+  /** The headline, set as two lines. */
   lines: ["Move Beyond", "the Current."],
-  /** Body, set in two steps: the second part sits further right. */
-  body: [
-    "Sarawak-built digital infrastructure, software platforms and intelligent systems",
-    "for traditional and asset-intensive industries.",
-  ],
+  body: "Sarawak-built digital infrastructure, software platforms and intelligent systems for traditional and asset-intensive industries.",
   secondary: { label: "See our systems", href: "/#portfolio" },
   image: {
     src: "/santubong.jpg",
@@ -24,10 +29,6 @@ export const hero = {
       href: "https://commons.wikimedia.org/wiki/File:Mount_Santubong_view_from_Loba_Kara_river_bridge.jpg",
     },
   },
-} satisfies SectionCopy & {
-  lines: [string, string];
-  secondary: { label: string; href: string };
-  image: { src: string; alt: string; credit: { label: string; href: string } };
 };
 
 export const approach = {

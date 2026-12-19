@@ -1,54 +1,63 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform, type Variants } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { home, primaryCta } from "@/content";
-import { ButtonLink } from "@/components/ui";
+import { ButtonLink, Container, TypedLines } from "@/components/ui";
+
+/** Silent looping film. Stays on its first frame under reduced motion; can always be paused. */
+function Film({ src, poster, reduce }: { src: string; poster: string; reduce: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    if (reduce) ref.current?.pause();
+    else ref.current?.play().catch(() => {});
+  }, [reduce]);
+  return (
+    <>
+      <video
+        ref={ref}
+        src={src}
+        poster={poster}
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        className="absolute inset-0 -z-20 size-full object-cover"
+      />
+      <button
+        type="button"
+        onClick={() => (playing ? ref.current?.pause() : ref.current?.play())}
+        className="type-nav-sm absolute right-4 bottom-4 z-10 min-h-11 px-2 text-white/70 transition-colors hover:text-white md:right-7"
+      >
+        {playing ? "Pause" : "Play"}
+      </button>
+    </>
+  );
+}
 
 /**
- * Atlas-style hero. One full-bleed sky (Mount Santubong breaking the
- * cloud), fine column lines over it, the headline split into two staggered
- * caps lines, the body set in two steps.
+ * Full-screen hero: film or photo behind, one text block at the lower left
+ * on the same left edge as the sections below, so the subject stays clear.
  *
  * Motion, after Atlas:
- * - first load: headline letters fade up in sequence (a one-time moment);
+ * - first load: the headline types itself out (TypedLines); the rest is just there;
  * - scroll: the screen holds while the camera drops out of the cloud to the
  *   peak; the headline lifts away and the peak is left
  *   alone on screen. Scrubbed, so it runs backwards on the way up.
  * Reduced motion: no pin, no letter fade; the static layout.
  */
-const COLS = 8;
-const ease = [0.22, 1, 0.36, 1] as const;
-
-const lineV: Variants = { hidden: {}, shown: { transition: { staggerChildren: 0.035 } } };
-const charV: Variants = {
-  hidden: { opacity: 0, y: "0.25em" },
-  shown: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
-};
-const fadeV = (delay: number): Variants => ({
-  hidden: { opacity: 0, y: 12 },
-  shown: { opacity: 1, y: 0, transition: { delay, duration: 0.7, ease } },
-});
-
-function Letters({ text, className }: { text: string; className?: string }) {
-  return (
-    <motion.span variants={lineV} className={className} aria-hidden>
-      {text.split("").map((c, i) => (
-        <motion.span key={i} variants={charV} className="inline-block whitespace-pre">
-          {c}
-        </motion.span>
-      ))}
-    </motion.span>
-  );
-}
-
 export function Hero() {
   const { hero } = home;
-  const [first, second] = hero.lines;
-  const [bodyA, bodyB] = hero.body;
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion() ?? false;
+  const reduced = useReducedMotion() ?? false;
+  const { video } = hero;
+  // the pinned camera drop belongs to the photo; the film moves by itself
+  const reduce = reduced || !!video;
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
   // camera: start high in the cloud, drop to the peak
@@ -65,12 +74,10 @@ export function Hero() {
       className={reduce ? "relative -mt-[74px]" : "relative -mt-[74px] h-[200svh]"}
       aria-label={hero.heading}
     >
-      <motion.div
-        initial={reduce ? false : "hidden"}
-        animate="shown"
-        className="sticky top-0 isolate h-svh max-h-[1000px] min-h-[600px] overflow-hidden bg-[#3b5468] text-white"
+      <div
+        className="sticky top-0 isolate h-svh min-h-[600px] overflow-hidden bg-black text-white"
       >
-        <motion.div
+        {video ? <Film {...video} reduce={reduced} /> : <motion.div
           className="absolute inset-x-0 top-0 -z-20 h-[135%] origin-top"
           style={reduce ? undefined : { y: imgY, scale: imgScale }}
         >
@@ -82,57 +89,43 @@ export function Hero() {
             sizes="(max-aspect-ratio: 3/2) 206vh, 100vw"
             className="object-cover object-[38%_100%]"
           />
-        </motion.div>
+        </motion.div>}
         {/* Keeps white type legible on the pale sky; fades into the page. */}
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(10_14_20/0.35),rgb(10_14_20/0.08)_45%,rgb(10_14_20/0.2)_78%,var(--background))]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--background),rgb(0_0_0/0.55)_35%,transparent_75%),linear-gradient(to_right,rgb(0_0_0/0.45),transparent_70%)]"
+          style={video ? undefined : { background: "linear-gradient(to bottom,rgb(10 14 20/0.35),rgb(10 14 20/0.08) 40%,rgb(10 14 20/0.5) 75%,var(--background))" }}
         />
 
-        {/* Column lines. */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 grid grid-cols-4 px-5 md:px-8 lg:grid-cols-8">
-          {Array.from({ length: COLS }, (_, i) => (
-            <span key={i} className={i >= 4 ? "hidden border-l border-white/15 lg:block" : "border-l border-white/15"} />
-          ))}
-        </div>
-
-        <motion.div
-          className="grid h-full grid-cols-4 content-center px-5 pt-[74px] md:px-8 lg:grid-cols-8"
-          style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}
-        >
-          {/* full-width rules: above the headline, and between headline and body */}
-          <span aria-hidden className="col-span-full -mx-5 mb-8 border-t border-white/15 md:-mx-8 lg:mb-10" />
-          <h1 className="type-hero col-span-4 uppercase lg:col-span-8 lg:grid lg:grid-cols-8">
-            <span className="sr-only">{hero.heading}</span>
-            <Letters text={first} className="block lg:col-span-4 lg:col-start-3" />
-            <Letters text={second} className="block lg:col-span-5 lg:col-start-4 lg:mt-[0.3em]" />
-          </h1>
-          <span aria-hidden className="col-span-full -mx-5 mt-8 border-t border-white/15 md:-mx-8 lg:mt-10" />
-          <motion.div variants={fadeV(0.7)} className="col-span-4 pt-8 lg:col-span-3 lg:col-start-5 lg:pt-10">
-            <p className="type-lead max-w-[30rem] text-pretty text-white/90">
-              {bodyA} <span className="lg:block lg:whitespace-nowrap lg:pl-[22%]">{bodyB}</span>
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={primaryCta.href} size="sm">
-                {primaryCta.label}
-              </ButtonLink>
-              <ButtonLink href={hero.secondary.href} variant="secondary" size="sm" className="border-white/40 text-white">
-                {hero.secondary.label}
-              </ButtonLink>
+        <motion.div className="h-full" style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}>
+          <Container className="flex h-full flex-col justify-end pt-[74px] pb-20 md:pb-24">
+            <h1 className="type-hero uppercase">
+              <span className="sr-only">{hero.heading}</span>
+              <TypedLines lines={hero.lines} />
+            </h1>
+            <div className="mt-6 md:mt-8">
+              <p className="type-lead max-w-[36rem] text-pretty text-white md:text-[1.25rem] md:leading-[1.4]">{hero.body}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <ButtonLink href={primaryCta.href} size="sm">
+                  {primaryCta.label}
+                </ButtonLink>
+                <ButtonLink href={hero.secondary.href} variant="secondary" size="sm" className="border-white/40 text-white">
+                  {hero.secondary.label}
+                </ButtonLink>
+              </div>
             </div>
-          </motion.div>
+          </Container>
         </motion.div>
 
-
-        <a
+        {!video && <a
           href={hero.image.credit.href}
           target="_blank"
           rel="noreferrer"
           className="absolute right-4 bottom-3 text-[11px] text-white/50 transition-colors duration-150 hover:text-white md:right-8"
         >
           {hero.image.credit.label}
-        </a>
-      </motion.div>
+        </a>}
+      </div>
     </section>
   );
 }
