@@ -30,14 +30,20 @@ export const hero = {
   image: { src: string; alt: string; credit: { label: string; href: string } };
 };
 
-export const approach: SectionCopy = {
-  eyebrow: "Approach",
+export const approach = {
   heading: "Systems that become part of how businesses operate",
   body: [
     "We help businesses modernize their operations through technology, better data infrastructure and intelligent software systems. We are not just another web development agency.",
     "Over time, we intend to develop our own software products and intellectual property.",
   ],
-};
+  image: {
+    src: "/approach.jpg",
+    credit: {
+      label: "Photo: TheHolySnail, CC BY-SA 4.0, colour graded",
+      href: "https://commons.wikimedia.org/wiki/File:Bakun-HEP.jpg",
+    },
+  },
+} satisfies SectionCopy & { image: { src: string; credit: { label: string; href: string } } };
 
 export const industriesIntro: SectionCopy = {
   heading: "Technology for traditional and asset-intensive industries",

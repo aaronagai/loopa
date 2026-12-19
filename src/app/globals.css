@@ -121,12 +121,18 @@ p {
   text-wrap: pretty;
 }
 
-/* Hide scrollbars on horizontal scrollers; they keep native scroll. */
-.no-scrollbar {
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+/* Industries tiles: timing and curve recorded from anduril.com. */
+@media (hover: hover) {
+  .tile-more { display: grid; grid-template-rows: 0fr; opacity: 0; }
+  .tile-arrow { opacity: 0; }
+  .tile-more, .tile-arrow {
+    transition: grid-template-rows 500ms cubic-bezier(0.215, 0.61, 0.355, 1), opacity 500ms cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  .tile:is(:hover, :focus-visible) .tile-more { grid-template-rows: 1fr; opacity: 1; }
+  .tile:is(:hover, :focus-visible) .tile-arrow { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .tile-more { transition-property: opacity; }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

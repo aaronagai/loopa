@@ -9,7 +9,7 @@ Reference: [Cohere hero](https://mobbin.com/sites/sections/d54bc70e-c2b1-4d2b-93
 | 1 | Header | Replaced 19 Dec 2026, see "Top bar: SpaceX" |
 | 2 | Hero | Centred large light grotesk headline, pill + underlined link, 2/3 + 1/3 image row |
 | 3 | Approach | Deep green band, headline + side copy, product frame |
-| 4 | Industries | Photo card rail, arrows top-right, progress bar |
+| 4 | Industries | Full-bleed image grid after Anduril: tall, wide, two squares |
 | 5 | Capabilities | Bento grid (1+2 / 2+1 / 1+1+1), grey, dark and outlined tiles |
 | 6 | Story | Warm cards with mono labels (Cohere "latest news") |
 | 7 | Contact | Lavender panel, angled CTA, shapes bleeding off the edge |
@@ -62,3 +62,9 @@ Copied from live spacex.com (measured at 1470px): 74px, edge to edge, 13px bold 
 ## Capabilities page (19 Dec 2026)
 
 Moved off the home page to /capabilities at the owner's request. The stack drawing (LP-06) opens the page; below it one ruled row per capability: name left, summary, what it covers and links to the live systems that show it right. No menu under Capabilities in the top bar (seven long caps lines were "an eyesore"); only Industries, with four short names, keeps one.
+
+## Approach and Industries (19 Dec 2026)
+
+Approach follows Helsing: one full-screen image graded red, dark on the left, text bottom left, 72px heading with its first line indented, body in a 552px column set further in. No eyebrow, button, drawing or text motion.
+
+Industries follows Anduril: 12 columns, one tall tile (2 rows), one wide, two square. Hover, recorded from their site: the line under the name opens over 500ms `cubic-bezier(0.215, 0.61, 0.355, 1)` and lifts the name, an arrow fades in, the image does not zoom. Touch screens always show the line. Energy and Maritime use renders of LOOPA's own 3D models.

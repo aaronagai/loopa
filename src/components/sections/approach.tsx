@@ -1,36 +1,42 @@
-import { home, primaryCta } from "@/content";
-import { ButtonLink, Container, Eyebrow, ScrollWords, sectionY } from "@/components/ui";
-import { FieldToDecision } from "@/components/drawings";
+import Image from "next/image";
+import { home } from "@/content";
+import { Container } from "@/components/ui";
 
-/** Positioning statement with the field-to-decision system diagram below. */
+/**
+ * Full-screen statement after Helsing's: one dark image lit from the right,
+ * text at the bottom left, the heading's first line indented and the body in
+ * a narrow column set further in. Nothing moves; the image does the work.
+ */
 export function Approach() {
   const { approach } = home;
   return (
-    <section id="approach" className={`scroll-mt-16 ${sectionY}`}>
-      <Container className="grid gap-10 md:grid-cols-12">
-        <div className="md:col-span-7">
-          <Eyebrow>{approach.eyebrow}</Eyebrow>
-          <h2 className="type-h2 mt-5 text-balance">
-            <ScrollWords text={approach.heading} />
-          </h2>
-        </div>
-        <div className="flex flex-col gap-4 md:col-span-4 md:col-start-9 md:self-end">
-          {approach.body?.map((p) => (
-            <p key={p} className="type-body text-body">
+    <section id="approach" className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-black">
+      <Image src={approach.image.src} alt="" fill sizes="100vw" className="-z-20 object-cover object-[78%_50%] md:object-center" />
+      {/* Wide: dark from the left. Phone: dark from the bottom. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,#000_30%,rgb(0_0_0/0.75)_58%,transparent)] md:bg-[linear-gradient(to_right,#050203_43%,rgb(5_2_3/0.66)_58%,transparent_82%),linear-gradient(to_top,rgb(0_0_0/0.8),transparent_45%)]"
+      />
+      <Container className="pt-[45svh] pb-20 md:pt-32 md:pb-24">
+        <h2 className="max-w-[16em] indent-[11.1%] text-[2.25rem] leading-[0.95] tracking-[-0.015em] text-white md:text-[clamp(3.25rem,5vw,4.5rem)] md:leading-[0.92]">
+          {approach.heading}
+        </h2>
+        <div className="mt-8 flex flex-col gap-6 md:mt-12 md:ml-[16.9%] md:max-w-[34.5rem]">
+          {approach.body.map((p) => (
+            <p key={p} className="type-lead text-pretty text-white md:text-[1.25rem] md:leading-[1.3]">
               {p}
             </p>
           ))}
-          <ButtonLink href={primaryCta.href} variant="secondary" size="sm" className="mt-3 self-start">
-            {primaryCta.label}
-          </ButtonLink>
         </div>
       </Container>
-
-      <Container className="mt-16 md:mt-20">
-        <figure className="border border-line bg-background">
-          <FieldToDecision />
-        </figure>
-      </Container>
+      <a
+        href={approach.image.credit.href}
+        target="_blank"
+        rel="noreferrer"
+        className="absolute right-4 bottom-3 text-[11px] text-white/60 transition-colors hover:text-white md:right-8"
+      >
+        {approach.image.credit.label}
+      </a>
     </section>
   );
 }

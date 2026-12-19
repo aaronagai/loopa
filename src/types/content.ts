@@ -12,12 +12,14 @@ export type NavItem = {
 export type Industry = {
   id: string;
   name: string;
-  /** One line for the nav drawer. */
+  /** One line, shown under the name on the Industries tiles. */
   short: string;
   summary: string;
   focusAreas: string[];
-  /** Screenshot of the LOOPA product built for this sector. */
-  preview: { src: string; alt: string; href: string };
+  /** Full-bleed tile image. */
+  image: { src: string; alt: string };
+  /** Live demo built for this sector. */
+  href: string;
 };
 
 export type Capability = {
