@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Picks up changes pushed to the demo repos (copied in below) once a day.
+  # The demo repos start this workflow when they are pushed (their update-site.yml).
+  # The daily run is a fallback in case that trigger fails.
   schedule:
     - cron: "0 19 * * *" # 03:00 MYT
 
@@ -31,16 +32,33 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://loopa.my
           NEXT_PUBLIC_INDEXABLE: "true"
-      # Live demos, served at /<sector>/ (old /demo/<sector>/ links forward there). Each lives in its own repo; the
+      # Live demos, served at /<sector>/ (old /demo/<sector>/ links forward there). Each lives in its own
+      # private repo, read with a read-only deploy key (secrets below); the
       # build tooling (src/, tools/, build.py) stays out of the site.
       - uses: actions/checkout@v4
-        with: { repository: aaronagai/ladang, path: _demos/agriculture }
+        with:
+          repository: aaronagai/ladangai
+          path: _demos/agriculture
+          ssh-key: ${{ secrets.LADANGAI_DEPLOY_KEY }}
+          persist-credentials: false
       - uses: actions/checkout@v4
-        with: { repository: aaronagai/apung, path: _demos/energy }
+        with:
+          repository: aaronagai/empanganai
+          path: _demos/energy
+          ssh-key: ${{ secrets.EMPANGANAI_DEPLOY_KEY }}
+          persist-credentials: false
       - uses: actions/checkout@v4
-        with: { repository: aaronagai/harbourline, path: _demos/maritime }
+        with:
+          repository: aaronagai/harbourline
+          path: _demos/maritime
+          ssh-key: ${{ secrets.HARBOURLINE_DEPLOY_KEY }}
+          persist-credentials: false
       - uses: actions/checkout@v4
-        with: { repository: aaronagai/geran, path: _demos/land }
+        with:
+          repository: aaronagai/lasisai
+          path: _demos/land
+          ssh-key: ${{ secrets.LASISAI_DEPLOY_KEY }}
+          persist-credentials: false
       - name: Copy demos into the site
         run: |
           for d in _demos/*; do
