@@ -6,8 +6,8 @@ import { FieldStack, FloatArray, HarbourPlan, LotPlan } from "@/components/drawi
 import { cn } from "@/lib/utils";
 
 const drawings: Record<Product["id"], ComponentType<{ label: string }>> = {
-  ladang: FieldStack,
-  apung: FloatArray,
+  ladangai: FieldStack,
+  empanganai: FloatArray,
   harbourline: HarbourPlan,
   lasisai: LotPlan,
 };
@@ -32,7 +32,10 @@ export function Portfolio() {
                 <p className="type-label text-muted">
                   {String(i + 1).padStart(2, "0")} · {product.sector}
                 </p>
-                <h3 className="type-h3 mt-5">{product.headline}</h3>
+                <h3 className="type-h3 mt-5">
+                  {product.name}
+                  <span className="mt-1 block text-muted">{product.headline}</span>
+                </h3>
                 <p className="type-body mt-4 text-body">{product.summary}</p>
                 <dl className="mt-8 border-t border-line">
                   {product.specs.map(([label, value]) => (
@@ -44,7 +47,7 @@ export function Portfolio() {
                 </dl>
                 <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <ButtonLink href={product.href} variant="secondary" size="sm" target="_blank" rel="noopener">
-                    Open live demo
+                    Open {product.name}
                     <ArrowUpRight size={16} aria-hidden />
                   </ButtonLink>
                 </div>

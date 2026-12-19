@@ -3,7 +3,7 @@
 import { Callout, Draw, Fade, Sheet, iso, poly } from "./sheet";
 
 /**
- * Ladang: exploded axonometric of the stack behind the dashboard, from
+ * LadangAI: exploded axonometric of the stack behind the dashboard, from
  * the padi fields at Lundu up through the sensor network and per-plot
  * analytics to the screen the farm team uses.
  */

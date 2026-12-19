@@ -34,7 +34,7 @@ Dark, monochrome, premium. No rounded corners anywhere.
 
 ## Portfolio + technical drawings (18 Dec 2026)
 - Sectors follow the investor deck: Agriculture & Plantations, Energy & Utilities, Maritime & Logistics, Land & Geospatial.
-- Portfolio: one row per product (Ladang, Apung, Harbourline, LasisAI), drawing (8 cols) beside deck copy + specs (4 cols), alternating sides on laptop, stacked below 1024px. Each row links to the live product and states its data source.
+- Portfolio: one row per product (LadangAI, EmpanganAI, Harbourline, LasisAI), drawing (8 cols) beside deck copy + specs (4 cols), alternating sides on laptop, stacked below 1024px. Each row leads with the product name (headline beneath it in muted), links to the live product and states its data source.
 - Drawings are hand-built SVG sheets (src/components/drawings): frame with grid refs, title block, DIN lettering, monochrome line weights. Harbourline and LasisAI geometry is baked from the product repos by scripts/drawings/build.py. Lines draw in once on first view; static under reduced motion.
 
 ## Section upgrade: one drawing language (18 Dec 2026)

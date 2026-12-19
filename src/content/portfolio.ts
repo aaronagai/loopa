@@ -4,8 +4,7 @@
  * figures come from the product itself (the Industries cards carry the
  * sector-level copy, so the two sections don't repeat each other).
  * The products are LOOPA's own builds, not client work: each `note` says
- * where its data comes from, as the product itself does. Product names are
- * working titles, so they stay off the page: `name` is internal only.
+ * where its data comes from, as the product itself does.
  */
 
 /**
@@ -15,8 +14,8 @@
 const demo = (sector: string) => `/${sector}/`;
 
 export type Product = {
-  id: "ladang" | "apung" | "harbourline" | "lasisai";
-  /** Working title, not shown on the site. */
+  id: "ladangai" | "empanganai" | "harbourline" | "lasisai";
+  /** Product name, as shown on the site and inside the product. */
   name: string;
   sector: string;
   /** Short sector name for the drawing title block. */
@@ -35,8 +34,8 @@ export const portfolioIntro = {
 
 export const portfolio: Product[] = [
   {
-    id: "ladang",
-    name: "Ladang",
+    id: "ladangai",
+    name: "LadangAI",
     short: "Agriculture",
     sector: "Agriculture & Plantations",
     headline: "Turning field data into actionable intelligence.",
@@ -52,8 +51,8 @@ export const portfolio: Product[] = [
     href: demo("agriculture"),
   },
   {
-    id: "apung",
-    name: "Apung",
+    id: "empanganai",
+    name: "EmpanganAI",
     short: "Energy",
     sector: "Energy & Utilities",
     headline: "Intelligent monitoring for critical infrastructure.",

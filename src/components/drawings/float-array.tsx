@@ -3,7 +3,7 @@
 import { Callout, Draw, Fade, Label, Sheet, iso, poly } from "./sheet";
 
 /**
- * Apung: isometric cut-away of one floating block on Batang Ai reservoir,
+ * EmpanganAI: isometric cut-away of one floating block on Batang Ai reservoir,
  * the scene the dashboard renders: 6 rows of 7 tilted modules on HDPE
  * floats, moored to anchors on the bed. Three modules carry the flags the
  * dashboard raises for maintenance.
