@@ -57,4 +57,8 @@ Motion (after Atlas): headline letters fade up one by one on first load; on scro
 
 ## Top bar: SpaceX (19 Dec 2026)
 
-Copied from live spacex.com (measured at 1470px): 74px, edge to edge, 13px bold caps tracked 0.09em, transparent over the hero, fades out on scroll down and back on scroll up (300ms). Labels with a sub-menu show a chevron and a plain list on hover. Their "Upcoming Launches" box is our "Live systems": the four demos with thumbnails. Ours differs in three ways: square corners, "Contact us" as the last nav item, and a solid bar past the hero because our pages have text under it. Phone: full-screen black menu. Next: a video hero in the same spirit (SpaceX, Anduril, Helsing, Lockheed Martin).
+Copied from live spacex.com (measured at 1470px): 74px, edge to edge, 13px bold caps tracked 0.09em, transparent over the hero, fades out on scroll down and back on scroll up (300ms). Labels with a sub-menu show a chevron and a plain list on hover. Motion recorded from their site: menu list one 500ms fade, page dim 300ms, box panel 100px glide from the right with a fade over 1s and the same back, all plain `ease`, no delay on leave, no stagger. These exceed the usual 300ms UI cap on purpose. Their "Upcoming Launches" box is our "Live systems": the four demos with thumbnails. Ours differs in three ways: square corners, "Contact us" as the last nav item, and a solid bar past the hero because our pages have text under it. Phone: full-screen black menu. Next: a video hero in the same spirit (SpaceX, Anduril, Helsing, Lockheed Martin).
+
+## Capabilities page (19 Dec 2026)
+
+Moved off the home page to /capabilities at the owner's request. The stack drawing (LP-06) opens the page; below it one ruled row per capability: name left, summary, what it covers and links to the live systems that show it right. No menu under Capabilities in the top bar (seven long caps lines were "an eyesore"); only Industries, with four short names, keeps one.

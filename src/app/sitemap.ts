@@ -6,6 +6,7 @@ import { blog, postHref, site } from "@/content";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${site.url}/`, changeFrequency: "monthly", priority: 1 },
+    { url: `${site.url}/capabilities/`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${site.url}/blog/`, changeFrequency: "weekly", priority: 0.8 },
     ...blog.posts.map((p) => ({
       url: `${site.url}${postHref(p)}/`,

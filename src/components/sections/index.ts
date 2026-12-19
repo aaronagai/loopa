@@ -1,7 +1,8 @@
 export { Hero } from "./hero";
 export { Approach } from "./approach";
 export { Industries } from "./industries";
-export { Capabilities } from "./capabilities";
+export { CapabilityList } from "./capability-list";
+export { CapabilityStack } from "./capability-stack";
 export { Story } from "./story";
 export { Blog } from "./blog";
 export { Contact } from "./contact";

@@ -1,7 +1,6 @@
 import {
   Approach,
   Blog,
-  Capabilities,
   Contact,
   Hero,
   Industries,
@@ -17,7 +16,6 @@ export default function HomePage() {
       <Approach />
       <Industries />
       <Portfolio />
-      <Capabilities />
       <Story />
       <Blog />
       <Contact />

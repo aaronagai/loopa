@@ -23,6 +23,10 @@ export type Industry = {
 export type Capability = {
   id: string;
   name: string;
+  summary: string;
+  includes: string[];
+  /** Portfolio ids of the live systems that show it. */
+  seenIn?: ("ladangai" | "empanganai" | "harbourline" | "lasisai")[];
 };
 
 export type SectionCopy = {

@@ -41,8 +41,8 @@ export function MobileMenu({ open, setOpen }: { open: boolean; setOpen: (open: b
         id="mobile-menu"
         inert={!open}
         className={cn(
-          "absolute inset-x-0 top-0 -z-[5] h-dvh overflow-y-auto overscroll-contain bg-black px-5 pt-[90px] pb-[max(2rem,env(safe-area-inset-bottom))] transition-opacity ease-out md:px-8",
-          open ? "opacity-100 duration-(--duration-slow)" : "opacity-0 duration-(--duration-fast)",
+          "absolute inset-x-0 top-0 -z-[5] h-dvh overflow-y-auto overscroll-contain bg-black px-5 pt-[90px] pb-[max(2rem,env(safe-area-inset-bottom))] transition-opacity duration-300 ease-[ease] md:px-8",
+          open ? "opacity-100" : "opacity-0",
         )}
       >
         <nav aria-label="Mobile">

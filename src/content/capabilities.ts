@@ -1,18 +1,54 @@
 import type { Capability } from "@/types/content";
 
+/**
+ * The capabilities page, one row each. `includes` uses the names from the
+ * stack below; `seenIn` lists portfolio ids whose live demo shows the work.
+ */
 export const capabilities: Capability[] = [
-  { id: "software", name: "Custom software and platform development" },
-  { id: "data", name: "Data collection, integration and visualization" },
-  { id: "ai", name: "AI integrations, workflows and automation" },
+  {
+    id: "software",
+    name: "Custom software and platform development",
+    summary: "Web platforms, mobile apps and internal tools, shaped around how your teams already work.",
+    includes: ["Web platforms", "Mobile apps", "Internal tools", "Client portals"],
+  },
+  {
+    id: "data",
+    name: "Data collection, integration and visualization",
+    summary: "Sensor readings, field surveys, drone imagery and spreadsheets, brought into one place and made easy to read.",
+    includes: ["Sensors and IoT", "Field surveys", "Drone imagery", "Enterprise systems"],
+    seenIn: ["ladangai"],
+  },
+  {
+    id: "ai",
+    name: "AI integrations, workflows and automation",
+    summary: "AI where it removes work: flagging problems early, summarizing long records and moving routine tasks along.",
+    includes: ["AI integrations", "Workflows", "Automation"],
+  },
   {
     id: "dashboards",
     name: "Operational dashboards and decision-support interfaces",
+    summary: "Screens that show what is happening, what needs attention and where to act first.",
+    includes: ["Operational dashboards", "Decision support", "Alerts"],
+    seenIn: ["empanganai", "harbourline"],
   },
-  { id: "transformation", name: "Digital transformation" },
-  { id: "geospatial", name: "Geospatial technology and spatial analytics" },
+  {
+    id: "transformation",
+    name: "Digital transformation",
+    summary: "Moving paper and disconnected systems onto software, one process at a time, with the people who will use it.",
+    includes: ["Process digitization", "System modernization", "Team adoption"],
+  },
+  {
+    id: "geospatial",
+    name: "Geospatial technology and spatial analytics",
+    summary: "Land, assets and terrain on one map, in 2D and 3D, with the records attached to each place.",
+    includes: ["GIS and maps", "Spatial analytics", "Terrain models"],
+    seenIn: ["lasisai"],
+  },
   {
     id: "products",
     name: "Reusable software components and proprietary technology",
+    summary: "Shared building blocks we carry from one system to the next, so each new one starts from working parts.",
+    includes: ["Reusable components", "Shared modules", "Access control", "Audit trails"],
   },
 ];
 

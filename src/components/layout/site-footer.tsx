@@ -5,10 +5,10 @@ import { Container } from "@/components/ui";
 
 const columns = [
   { title: "Industries", links: industries.map((i) => ({ label: i.name, href: "/#industries" })) },
-  { title: "Capabilities", links: capabilities.slice(0, 5).map((c) => ({ label: c.name, href: "/#capabilities" })) },
+  { title: "Capabilities", links: capabilities.slice(0, 5).map((c) => ({ label: c.name, href: `/capabilities#${c.id}` })) },
   {
     title: "Company",
-    links: [...mainNav.filter((n) => n.href !== "/#industries" && n.href !== "/#capabilities"), primaryCta],
+    links: [...mainNav.filter((n) => n.href !== "/#industries" && n.href !== "/capabilities"), primaryCta],
   },
 ];
 
