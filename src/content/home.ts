@@ -38,12 +38,8 @@ export const approach = {
   ],
   image: {
     src: "/approach.jpg",
-    credit: {
-      label: "Photo: TheHolySnail, CC BY-SA 4.0, colour graded",
-      href: "https://commons.wikimedia.org/wiki/File:Bakun-HEP.jpg",
-    },
   },
-} satisfies SectionCopy & { image: { src: string; credit: { label: string; href: string } } };
+} satisfies SectionCopy & { image: { src: string } };
 
 export const industriesIntro: SectionCopy = {
   heading: "Technology for traditional and asset-intensive industries",
