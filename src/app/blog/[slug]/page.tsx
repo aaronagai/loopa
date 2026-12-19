@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   return {
     title,
     description: post.description,
-    keywords: [post.keyword, "Sarawak", "Kuching", "LOOPA"],
+    keywords: [post.keyword, "Malaysia", "Sarawak", "Kuching", "LOOPA"],
     alternates: { canonical: `${site.url}${postHref(post)}/` },
     openGraph: {
       type: "article",
@@ -72,9 +72,14 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
               dateModified: post.date,
               mainEntityOfPage: url,
               keywords: post.keyword,
+              inLanguage: "en-MY",
+              articleSection: post.tag,
               author: { "@type": "Organization", name: site.legalName, url: site.url },
               publisher: { "@type": "Organization", name: site.legalName, url: site.url },
-              about: { "@type": "Place", name: "Sarawak, Malaysia" },
+              about: [
+                { "@type": "Country", name: "Malaysia" },
+                { "@type": "State", name: "Sarawak" },
+              ],
             },
             {
               "@type": "BreadcrumbList",

@@ -6,7 +6,7 @@ import { PostCover, Tag } from "@/components/blog/post-parts";
 import { JsonLd } from "@/lib/json-ld";
 
 export const metadata: Metadata = {
-  title: "Blog: Software, data and digital transformation in Sarawak",
+  title: "Blog: Software, data and digital transformation in Malaysia",
   description: blog.intro,
   alternates: { canonical: `${site.url}/blog/` },
   openGraph: {
@@ -28,6 +28,8 @@ export default function BlogIndex() {
           name: `${site.name} Blog`,
           url: `${site.url}/blog`,
           description: blog.intro,
+          inLanguage: "en-MY",
+          keywords: blog.posts.map((p) => p.keyword),
           publisher: { "@type": "Organization", name: site.legalName, url: site.url },
           blogPost: blog.posts.map((p) => ({
             "@type": "BlogPosting",
@@ -41,7 +43,7 @@ export default function BlogIndex() {
         <Container>
           <p className="type-label text-muted">Blog</p>
           <h1 className="type-h2 mt-5 max-w-[20ch] text-balance">
-            Software, data and digital transformation in Sarawak
+            Software, data and digital transformation in Malaysia
           </h1>
           <p className="type-lead mt-6 max-w-2xl text-body">{blog.intro}</p>
 

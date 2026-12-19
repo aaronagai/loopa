@@ -28,11 +28,17 @@ export const metadata: Metadata = {
   // Off until the site moves to its own domain (see site.indexable).
   robots: site.indexable ? undefined : { index: false, follow: true },
   keywords: [
+    "software development company Malaysia",
+    "custom software development Malaysia",
+    "digital transformation Malaysia",
+    "data platform Malaysia",
+    "operational dashboard Malaysia",
+    "plantation management system Malaysia",
+    "GIS mapping Malaysia",
     "software development company Sarawak",
     "systems provider Sarawak",
     "digital transformation Sarawak",
     "Kuching software company",
-    "plantation management system",
     "GIS mapping Sarawak",
   ],
   openGraph: {
@@ -69,8 +75,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             slogan: site.tagline,
             description: site.description,
             areaServed: [
-              { "@type": "State", name: "Sarawak" },
               { "@type": "Country", name: "Malaysia" },
+              { "@type": "State", name: "Sarawak" },
             ],
             address: { "@type": "PostalAddress", addressRegion: "Sarawak", addressCountry: "MY" },
             knowsAbout: [

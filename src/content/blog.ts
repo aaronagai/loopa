@@ -1,6 +1,6 @@
 /**
  * Blog articles. Written for search: each post targets one phrase people
- * in Sarawak actually search for (see `keyword`). Rules:
+ * in Malaysia and Sarawak actually search for (see `keyword`). Rules:
  * - Public facts only, each backed by a link in `sources`.
  * - Never invent LOOPA clients, projects, results or metrics.
  * - One distinct cover photo per post (CC-licensed; credited on /credits).
@@ -31,11 +31,11 @@ export type BlogPost = {
 const posts: BlogPost[] = [
   {
     slug: "software-development-company-sarawak",
-    title: "How to choose a software development company in Sarawak",
-    seoTitle: "Choosing a Software Development Company in Sarawak",
+    title: "How to choose a software development company in Malaysia",
+    seoTitle: "Choosing a Software Development Company in Malaysia",
     description:
-      "What to look for in a Sarawak software partner: local context, systems thinking, data ownership and support after launch. A practical checklist for Kuching, Miri, Sibu and Bintulu businesses.",
-    keyword: "software development company Sarawak",
+      "What to look for in a Malaysian software partner: local context, systems thinking, data ownership and support after launch, with lessons from Kuching, Miri, Sibu and Bintulu.",
+    keyword: "software development company Malaysia",
     tag: "Guide",
     date: "2026-12-09",
     cover: {
@@ -109,11 +109,11 @@ const posts: BlogPost[] = [
   },
   {
     slug: "digital-transformation-sarawak-pcds-2030",
-    title: "Digital transformation in Sarawak: what PCDS 2030 means for local businesses",
-    seoTitle: "Digital Transformation in Sarawak: PCDS 2030 Explained",
+    title: "Digital transformation in Malaysia: what Sarawak's PCDS 2030 means for local businesses",
+    seoTitle: "Digital Transformation in Malaysia: Sarawak's PCDS 2030",
     description:
-      "Sarawak's Post COVID-19 Development Strategy 2030 puts digital transformation at the centre of the economy. What that means for plantations, utilities, construction and other local industries.",
-    keyword: "digital transformation Sarawak",
+      "How Sarawak's Post COVID-19 Development Strategy 2030 fits Malaysia's digital economy, and what it means for plantations, utilities, construction and local industries.",
+    keyword: "digital transformation Malaysia",
     tag: "Strategy",
     date: "2026-12-09",
     cover: {
@@ -192,10 +192,10 @@ const posts: BlogPost[] = [
   },
   {
     slug: "plantation-management-system-sarawak",
-    title: "Plantation management systems for Sarawak estates",
+    title: "Plantation management systems for Malaysian estates",
     description:
-      "Sarawak has Malaysia's largest oil palm planted area. How a plantation management system connects field records, harvesting, yield and estate operations into one view.",
-    keyword: "plantation management system Sarawak",
+      "How Malaysian plantations connect field records, harvesting, yield and estate operations in one plantation management system, with lessons from Sarawak estates.",
+    keyword: "plantation management system Malaysia",
     tag: "Industry",
     date: "2026-12-09",
     cover: {
@@ -257,11 +257,11 @@ const posts: BlogPost[] = [
   },
   {
     slug: "drone-surveying-gis-mapping-sarawak",
-    title: "Drone surveying and GIS mapping in Sarawak: from imagery to decisions",
-    seoTitle: "Drone Surveying and GIS Mapping in Sarawak",
+    title: "Drone surveying and GIS mapping in Malaysia: from imagery to decisions",
+    seoTitle: "Drone Surveying and GIS Mapping in Malaysia",
     description:
-      "How drone surveys, satellite imagery and GIS platforms help Sarawak plantations, contractors and resource companies map land, track change and plan work across large, remote areas.",
-    keyword: "GIS mapping Sarawak",
+      "How drone surveys, satellite imagery and GIS platforms help Malaysian plantations, contractors and resource companies map land, track change and plan work across large areas.",
+    keyword: "GIS mapping Malaysia",
     tag: "Industry",
     date: "2026-12-09",
     cover: {
@@ -329,11 +329,11 @@ const posts: BlogPost[] = [
   },
   {
     slug: "asset-monitoring-energy-utilities-sarawak",
-    title: "Remote asset monitoring for energy and utilities in Sarawak",
-    seoTitle: "Asset Monitoring for Energy and Utilities in Sarawak",
+    title: "Remote asset monitoring for Malaysia's energy and utilities",
+    seoTitle: "Asset Monitoring for Energy and Utilities in Malaysia",
     description:
-      "Sarawak's hydropower, water and power networks stretch across remote terrain. How sensors, connected data and monitoring dashboards help operators maintain assets and respond faster.",
-    keyword: "asset monitoring Sarawak",
+      "How Malaysian energy and utility operators use sensors, connected data and monitoring dashboards to maintain assets and respond faster across remote terrain.",
+    keyword: "asset monitoring Malaysia",
     tag: "Industry",
     date: "2026-12-09",
     cover: {
@@ -394,11 +394,11 @@ const posts: BlogPost[] = [
   },
   {
     slug: "construction-project-dashboard-sarawak",
-    title: "Construction project dashboards for Sarawak infrastructure",
-    seoTitle: "Construction Project Dashboards for Sarawak",
+    title: "Construction project dashboards for Malaysian infrastructure",
+    seoTitle: "Construction Project Dashboards for Malaysia",
     description:
-      "Roads, bridges and public works across Sarawak run on long supply lines and remote sites. How digital site reporting and project dashboards keep contractors and owners on the same page.",
-    keyword: "construction project management software Sarawak",
+      "How digital site reporting and construction project dashboards keep Malaysian contractors, owners and infrastructure teams aligned across remote sites.",
+    keyword: "construction project management software Malaysia",
     tag: "Industry",
     date: "2026-12-09",
     cover: {
@@ -486,7 +486,7 @@ export function formatDate(iso: string) {
 export const blog = {
   heading: "Blog",
   intro:
-    "Guides on software, data and digital transformation for Sarawak's traditional and asset-intensive industries.",
+    "Practical guides for Malaysian businesses on software development, digital transformation, GIS mapping, plantation management and asset monitoring—with a focus on Sarawak's traditional and asset-intensive industries.",
   cta: { label: "See all articles", href: "/blog" },
   posts,
 };

@@ -19,7 +19,7 @@ export const hero: HeroCopy = {
   heading: site.tagline,
   /** The headline, set as two lines. */
   lines: ["Move Beyond", "the Current."],
-  body: "Sarawak-built digital infrastructure, software platforms and intelligent systems for traditional and asset-intensive industries.",
+  body: "Malaysia-focused digital infrastructure, software platforms and intelligent systems for traditional and asset-intensive industries.",
   secondary: { label: "See our systems", href: "/#industries" },
   video: { src: "/hero.mp4" },
   image: {
