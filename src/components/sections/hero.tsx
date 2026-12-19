@@ -7,7 +7,7 @@ import { home, primaryCta } from "@/content";
 import { ButtonLink, Container, TypedLines } from "@/components/ui";
 
 /** Silent looping film. Stays on its first frame under reduced motion; can always be paused. */
-function Film({ src, poster, reduce }: { src: string; poster: string; reduce: boolean }) {
+function Film({ src, poster, reduce }: { src: string; poster?: string; reduce: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
@@ -28,7 +28,10 @@ function Film({ src, poster, reduce }: { src: string; poster: string; reduce: bo
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         className="absolute inset-0 -z-20 size-full object-cover"
-      />
+      >
+        <source src={src} type="video/mp4" />
+        Your browser does not support the hero video.
+      </video>
       <button
         type="button"
         onClick={() => (playing ? ref.current?.pause() : ref.current?.play())}

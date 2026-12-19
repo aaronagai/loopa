@@ -11,7 +11,7 @@ type HeroCopy = Omit<SectionCopy, "body"> & {
   lines: [string, string];
   secondary: { label: string; href: string };
   /** Optional film; when set it replaces the photo. Files go in public/. */
-  video?: { src: string; poster: string };
+  video?: { src: string; poster?: string };
   image: { src: string; alt: string };
 };
 
@@ -20,7 +20,8 @@ export const hero: HeroCopy = {
   /** The headline, set as two lines. */
   lines: ["Move Beyond", "the Current."],
   body: "Sarawak-built digital infrastructure, software platforms and intelligent systems for traditional and asset-intensive industries.",
-  secondary: { label: "See our systems", href: "/#portfolio" },
+  secondary: { label: "See our systems", href: "/#industries" },
+  video: { src: "/hero.mp4" },
   image: {
     src: "/santubong.jpg",
     alt: "Mount Santubong, Sarawak, its peak breaking through a bank of cloud",
