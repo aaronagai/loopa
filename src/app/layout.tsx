@@ -84,7 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <SiteHeader />
-        <main className="flex-1 pt-[60px]">{children}</main>
+        <main className="flex-1 pt-[74px]">{children}</main>
         <SiteFooter />
       </body>
     </html>

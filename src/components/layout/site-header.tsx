@@ -1,28 +1,44 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { capabilities, industries, mainNav, primaryCta, site } from "@/content";
+import { ChevronDown } from "reicon-react";
+import { capabilities, industries, mainNav, primaryCta, site, systemsMenu } from "@/content";
 import type { NavEntry } from "@/content/navigation";
+import { portfolio } from "@/content/portfolio";
 import { Logo } from "@/components/brand/logo";
-import { ButtonLink, Placeholder } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import { MobileMenu } from "./mobile-menu";
 
-type DrawerId = NonNullable<NavEntry["drawer"]>;
+type MenuId = NonNullable<NavEntry["menu"]> | "systems";
+
+const subLinks: Record<NonNullable<NavEntry["menu"]>, { id: string; name: string }[]> = { industries, capabilities };
+
+/** Each live demo with the preview image its Industries card uses. */
+const systems = portfolio.map((p) => ({
+  ...p,
+  image: industries.find((i) => i.preview.href === p.href)?.preview.src,
+}));
 
 /**
- * Fixed 60px header, behaviour matched to cohere.com:
- * - nav labels roll up on hover (300ms ease-out)
- * - the item whose drawer is open gets a faint highlight (200ms)
- * - the drawer opens by grid-rows 0fr -> 1fr over 650ms ease-in-out
- * - drawer items fade down (0.5s), the page behind blurs (30px) and dims (20%)
+ * Top bar, after spacex.com (measured Dec 2026): 74px, edge to edge, 13px
+ * bold caps tracked 0.09em, no background over the hero.
+ * - scrolling down fades the bar out, scrolling up brings it back (300ms);
+ * - hovering a label shows a chevron and a plain list of links under it;
+ * - the outlined box on the right opens the live demos.
+ * Past the hero the bar and its menus turn solid, so they stay readable over
+ * page text (spacex.com has none, so it never needs this).
  */
 export function SiteHeader() {
-  const [open, setOpen] = useState<DrawerId | null>(null);
+  const [open, setOpen] = useState<MenuId | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [solid, setSolid] = useState(false);
+  const ref = useRef<HTMLElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const show = useCallback((id: DrawerId | null) => {
+  const show = useCallback((id: MenuId | null) => {
     clearTimeout(closeTimer.current);
     setOpen(id);
   }, []);
@@ -32,177 +48,215 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
+    let last = window.scrollY;
+    const update = () => {
+      const y = window.scrollY;
+      const hero = document.getElementById("top");
+      setSolid(y > (hero ? hero.offsetHeight - 74 : 8));
+      if (y <= 74) setHidden(false);
+      else if (Math.abs(y - last) < 6) return;
+      else {
+        setHidden(y > last);
+        if (y > last) setOpen(null);
+      }
+      last = y;
+    };
+    const frame = requestAnimationFrame(update);
+    window.addEventListener("scroll", update, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+    };
+  }, []);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    const onDown = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(null);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+    };
   }, []);
 
   return (
-    <>
+    <header
+      ref={ref}
+      onMouseLeave={scheduleClose}
+      onFocus={() => setHidden(false)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(null)}
+      className={cn(
+        "fixed inset-x-0 top-0 z-[100] transition-opacity duration-300 ease-out",
+        hidden && !mobileOpen && "pointer-events-none opacity-0",
+      )}
+    >
+      {/* Shade over the hero; deepens behind an open menu. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[130px] bg-linear-to-b from-black/60 to-transparent"
+      />
       <div
         aria-hidden
         className={cn(
-          "pointer-events-none fixed inset-x-0 top-0 z-[99] min-h-screen bg-black/40 backdrop-blur-[30px] transition-opacity duration-300 ease-in-out lg:min-h-[90vh]",
-          open ? "opacity-100" : "opacity-0",
+          "pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-linear-to-b from-black via-black/80 to-transparent transition-opacity duration-(--duration-base) ease-out",
+          open && !solid ? "opacity-100" : "opacity-0",
         )}
-        style={{ mask: "linear-gradient(black, black, transparent)" }}
       />
-      <header className="fixed inset-x-0 top-0 z-[100]" onMouseLeave={scheduleClose}>
-        <div className="relative z-10 border-b border-line bg-background/85 backdrop-blur-xl">
-          <div className="mx-auto flex h-[60px] max-w-[1440px] items-center px-5 md:px-8">
-            <Link
-              href="/"
-              aria-label={`${site.name} home`}
-              className="mr-10 flex shrink-0 items-center"
-              onMouseEnter={() => show(null)}
-            >
-              <Logo className="h-[18px] w-auto text-foreground" />
-            </Link>
+      <div
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-0 -z-10 border-b border-line bg-background transition-opacity duration-(--duration-slow) ease-out",
+          solid ? "opacity-100" : "opacity-0",
+        )}
+      />
 
-            <nav aria-label="Main" className="hidden lg:block">
-              <ul className="flex items-center gap-x-1">
-                {mainNav.map((item) => (
-                  <li
-                    key={item.href}
-                    className="group/item flex items-center"
-                    onMouseEnter={() => show(item.drawer ?? null)}
+      <div className="flex h-[74px] items-center px-5 md:px-8 xl:px-10">
+        <Link
+          href="/"
+          aria-label={`${site.name} home`}
+          className="mr-6 flex h-11 shrink-0 items-center xl:mr-8"
+          onMouseEnter={() => show(null)}
+        >
+          <Logo className="h-[19px] w-auto text-foreground" />
+        </Link>
+
+        <nav aria-label="Main" className="hidden h-full lg:block">
+          <ul className="flex h-full items-center gap-x-5 xl:gap-x-8">
+            {[...mainNav, primaryCta as NavEntry].map((item) => {
+              const isOpen = Boolean(item.menu) && open === item.menu;
+              return (
+                <li
+                  key={item.href}
+                  className="relative flex h-full items-center"
+                  onMouseEnter={() => show(item.menu ?? null)}
+                >
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(null)}
+                    onFocus={() => show(item.menu ?? null)}
+                    className="relative py-3 type-nav text-foreground/90 transition-colors duration-(--duration-fast) hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
                   >
-                    <a
-                      href={item.href}
-                      onClick={() => setOpen(null)}
-                      onFocus={() => show(item.drawer ?? null)}
-                      aria-expanded={item.drawer ? open === item.drawer : undefined}
+                    {item.label}
+                    {item.menu && (
+                      <ChevronDown
+                        size={13}
+                        aria-hidden
+                        className={cn(
+                          "absolute top-1/2 left-full ml-0.5 -translate-y-1/2 transition-opacity duration-(--duration-fast)",
+                          isOpen ? "opacity-100" : "opacity-0",
+                        )}
+                      />
+                    )}
+                  </Link>
+                  {item.menu && (
+                    <ul
+                      inert={!isOpen}
                       className={cn(
-                        "inline-flex items-center px-3 py-1.5 text-body transition-colors duration-200 ease-standard outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground",
-                        item.drawer && open === item.drawer && "bg-white/[0.06] text-foreground",
+                        "absolute left-0",
+                        // over page text the list needs its own backing
+                        solid ? "top-[73px] -ml-5 border border-line bg-background px-5 py-3" : "top-[54px] pb-4",
+                        solid && "transition-opacity duration-(--duration-fast) ease-out",
+                        solid && !isOpen && "opacity-0",
                       )}
                     >
-                      <RollLabel>{item.label}</RollLabel>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className="ml-auto flex items-center gap-x-5" onMouseEnter={() => show(null)}>
-              <ButtonLink href={primaryCta.href} size="sm" className="hidden lg:inline-flex">
-                {primaryCta.label}
-              </ButtonLink>
-              <MobileMenu />
-            </div>
-          </div>
-        </div>
+                      {subLinks[item.menu].map((sub, i) => (
+                        <li
+                          key={sub.id}
+                          className={cn(
+                            "transition-[opacity,translate] ease-out",
+                            isOpen
+                              ? "translate-y-0 opacity-100 duration-(--duration-base)"
+                              : "-translate-y-1 opacity-0 duration-(--duration-fast) motion-reduce:translate-y-0",
+                          )}
+                          style={{ transitionDelay: isOpen ? `${i * 25}ms` : "0ms" }}
+                        >
+                          <Link
+                            href={item.href}
+                            onClick={() => setOpen(null)}
+                            className="block py-[7px] type-nav whitespace-nowrap text-foreground/60 transition-colors duration-(--duration-fast) hover:text-white focus-visible:text-white"
+                          >
+                            {sub.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
         <div
-          className={cn(
-            "hidden transition-[grid-template-rows] duration-[650ms] ease-in-out lg:grid",
-            open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-          )}
-          onMouseEnter={() => open && show(open)}
+          className="relative ml-auto hidden h-full items-center lg:flex"
+          onMouseEnter={() => show("systems")}
         >
-          <div className="overflow-hidden">
-            <div className="border-b border-line bg-background" aria-hidden={!open} inert={!open}>
-              {/* key re-mounts the drawer so its items replay their entrance */}
-              <Drawer key={open ?? "closed"} id={open} onNavigate={() => setOpen(null)} />
-            </div>
-          </div>
-        </div>
-      </header>
-    </>
-  );
-}
+          <button
+            type="button"
+            aria-expanded={open === "systems"}
+            aria-controls="systems-menu"
+            onClick={() => show("systems")}
+            onFocus={() => show("systems")}
+            className="flex h-[33px] w-[168px] items-center justify-between border border-white/25 px-2.5 type-nav-sm text-foreground/90 transition-colors duration-(--duration-fast) hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground xl:w-[263px]"
+          >
+            {systemsMenu.label}
+            <ChevronDown
+              size={14}
+              aria-hidden
+              className={cn(
+                "transition-transform duration-(--duration-base) ease-out motion-reduce:transition-none",
+                open === "systems" && "rotate-180",
+              )}
+            />
+          </button>
 
-/** Two stacked copies: the first slides up and out as the second slides in. */
-function RollLabel({ children }: { children: string }) {
-  return (
-    <span className="relative block overflow-hidden">
-      <span className="block type-14 transition-transform duration-300 ease-out group-hover/item:-translate-y-full group-focus-within/item:-translate-y-full motion-reduce:transform-none">
-        {children}
-      </span>
-      <span
-        aria-hidden
-        className="absolute inset-x-0 top-0 block translate-y-[110%] type-14 transition-transform duration-300 ease-out group-hover/item:translate-y-0 group-focus-within/item:translate-y-0 motion-reduce:hidden"
-      >
-        {children}
-      </span>
-    </span>
-  );
-}
-
-const itemAnim = "opacity-0 motion-safe:animate-fade-in-down-drawer motion-reduce:opacity-100";
-
-function Drawer({ id, onNavigate }: { id: DrawerId | null; onNavigate: () => void }) {
-  if (!id) return <div className="h-[420px]" />;
-
-  return (
-    <div className="flex min-h-[420px]">
-      <div className="flex flex-1 pl-[max(2rem,calc((100vw-1440px)/2+2rem))]">
-        {id === "industries" && (
-          <Column label="Industries" width="w-[400px]">
-            <ul className="flex flex-col gap-y-5">
-              {industries.map((industry) => (
-                <li key={industry.id} className={itemAnim}>
-                  <Link href="/#industries" onClick={onNavigate} className="group/link block">
-                    <p className="type-24 text-foreground transition-colors group-hover/link:text-body">{industry.name}</p>
-                    <p className="mt-1 type-12 text-muted">{industry.short}</p>
-                  </Link>
+          <div
+            id="systems-menu"
+            inert={open !== "systems"}
+            className={cn(
+              "absolute top-[62px] right-0 w-[263px] px-2.5 pt-1 transition-[opacity,translate] ease-out",
+              solid ? "border border-line bg-background" : "bg-black/85",
+              open === "systems"
+                ? "translate-y-0 opacity-100 duration-(--duration-base)"
+                : "-translate-y-1 opacity-0 duration-(--duration-fast) motion-reduce:translate-y-0",
+            )}
+          >
+            <ul>
+              {systems.map((s) => (
+                <li key={s.id} className="border-b border-white/20">
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener"
+                    onClick={() => setOpen(null)}
+                    className="group/sys flex items-center gap-3 py-3 focus-visible:outline-2 focus-visible:outline-foreground"
+                  >
+                    {s.image && (
+                      <Image src={s.image} alt="" width={64} height={64} sizes="64px" className="size-16 shrink-0 object-cover" />
+                    )}
+                    <span className="min-w-0">
+                      <span className="block type-lead leading-tight text-foreground group-hover/sys:text-white">{s.name}</span>
+                      <span className="mt-1 block type-12 text-foreground/60 transition-colors duration-(--duration-fast) group-hover/sys:text-foreground/90">
+                        {s.sector}
+                      </span>
+                    </span>
+                  </a>
                 </li>
               ))}
             </ul>
-          </Column>
-        )}
-
-        {id === "capabilities" && (
-          <>
-            <Column label="Build" width="w-[272px]">
-              <SmallLinks items={capabilities.slice(0, 4)} onNavigate={onNavigate} />
-            </Column>
-            <Column label="Grow" width="w-[320px]">
-              <SmallLinks items={capabilities.slice(4)} onNavigate={onNavigate} />
-            </Column>
-          </>
-        )}
-      </div>
-
-      <div className="flex w-[312px] shrink-0 flex-col gap-4 border-l border-line bg-surface pt-6 pb-9 pl-6">
-        <p className="type-12 font-medium text-muted">Featured</p>
-        <Link href="/#story" onClick={onNavigate} className={cn("group/feat flex flex-col gap-4 pr-6", itemAnim)}>
-          <div className="overflow-hidden">
-            <Placeholder
-              intent="Featured: Batang Lupar / Benak photo"
-              tone="mid"
-              className="aspect-[16/9] transition-transform duration-300 ease-in-out group-hover/feat:scale-110"
-            />
+            <Link
+              href={systemsMenu.all.href}
+              onClick={() => setOpen(null)}
+              className="flex h-11 items-center justify-end type-nav-sm text-foreground/70 transition-colors duration-(--duration-fast) hover:text-white"
+            >
+              {systemsMenu.all.label}
+            </Link>
           </div>
-          <span className="type-14 leading-[120%] text-foreground">
-            The story behind LOOPA: Batang Lupar and the Benak
-            <span className="ml-1.5 inline-block transition-transform group-hover/feat:translate-x-1">→</span>
-          </span>
-        </Link>
+        </div>
+
+        <MobileMenu open={mobileOpen} setOpen={setMobileOpen} />
       </div>
-    </div>
-  );
-}
-
-function Column({ label, width, children }: { label: string; width: string; children: React.ReactNode }) {
-  return (
-    <div className={cn("flex shrink-0 flex-col pt-6 pr-6 pb-8", width)}>
-      <p className="mb-5 type-12 font-medium text-muted">{label}</p>
-      {children}
-    </div>
-  );
-}
-
-function SmallLinks({ items, onNavigate }: { items: { id: string; name: string }[]; onNavigate: () => void }) {
-  return (
-    <ul className="flex flex-col gap-y-4">
-      {items.map((item) => (
-        <li key={item.id} className={itemAnim}>
-          <Link href="/#capabilities" onClick={onNavigate} className="type-14 text-body transition-colors hover:text-foreground">
-            {item.name}
-          </Link>
-        </li>
-      ))}
-    </ul>
+    </header>
   );
 }

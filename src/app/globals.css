@@ -45,7 +45,6 @@
   --color-placeholder-mid: var(--placeholder-mid);
 
   --ease-standard: var(--ease-standard);
-  --animate-fade-in-down-drawer: fadeInDownDrawer 0.5s ease-in-out forwards;
 
   /* The deck's face: DIN Alternate (Apple devices), Bahnschrift (Windows DIN),
      then Inter Tight. Nothing to license: both DINs are already on the device. */
@@ -53,11 +52,6 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --ease-out: var(--ease-out);
-}
-
-@keyframes fadeInDownDrawer {
-  from { opacity: 0; transform: translateY(-25%); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 /*
@@ -96,7 +90,9 @@
   font-family: var(--font-sans); font-size: 0.8125rem; line-height: 1;
   letter-spacing: 0.04em; text-transform: uppercase;
 }
-/* Header nav sizes. */
+/* Header (spacex.com's nav: 13px and 10px bold caps, widely tracked). */
+@utility type-nav { font-size: 0.8125rem; line-height: 1; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+@utility type-nav-sm { font-size: 0.6875rem; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; }
 @utility type-12 { font-size: 0.75rem; line-height: 140%; }
 @utility type-14 { font-size: 0.875rem; line-height: 140%; }
 @utility type-24 { font-size: 1.5rem; line-height: 130%; }

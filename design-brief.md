@@ -6,7 +6,7 @@ Reference: [Cohere hero](https://mobbin.com/sites/sections/d54bc70e-c2b1-4d2b-93
 
 | # | Section | Cohere pattern |
 |---|---|---|
-| 1 | Header | Matched to live cohere.com (kept from the 1:1 pass): fixed 60px bar, LOOPA logo, nav labels roll up on hover, Industries/Capabilities open a 650ms drawer with a grey Featured column, page behind blurs and dims, glow CTA; menu panel on phone |
+| 1 | Header | Replaced 19 Dec 2026, see "Top bar: SpaceX" |
 | 2 | Hero | Centred large light grotesk headline, pill + underlined link, 2/3 + 1/3 image row |
 | 3 | Approach | Deep green band, headline + side copy, product frame |
 | 4 | Industries | Photo card rail, arrows top-right, progress bar |
@@ -54,3 +54,7 @@ Every illustrated section now uses the technical-drawing kit (`src/components/dr
 Picked from Mobbin ([Atlas](https://mobbin.com/sites/sections/178d1c34-3175-4c87-9151-fb4f7514c9e0)) over Lightship, Linear, Better Stack, Dovetail and Vizcom. Full-bleed sky photo (Mount Santubong breaking cloud, Cerevisae, CC BY-SA 4.0), fine column lines (8 on laptop, 4 on phone) with two full-width rules framing the headline, headline in caps split into two staggered lines (`type-hero`), body set in two steps, small buttons beneath. Phone: same pieces, flush left. Replaces the Batang Lupar drawing.
 
 Motion (after Atlas): headline letters fade up one by one on first load; on scroll the hero holds for one screen while the photo drops from the cloud to the peak, the headline lifts away and the peak is left alone on screen (scrubbed, reverses on the way up). Photo regraded to a dusk palette (peach cloud, slate-teal sky) by scripts/grade-hero.py. Approach and Story headings light up word by word as they pass the middle of the screen. Reduced motion: all off.
+
+## Top bar: SpaceX (19 Dec 2026)
+
+Copied from live spacex.com (measured at 1470px): 74px, edge to edge, 13px bold caps tracked 0.09em, transparent over the hero, fades out on scroll down and back on scroll up (300ms). Labels with a sub-menu show a chevron and a plain list on hover. Their "Upcoming Launches" box is our "Live systems": the four demos with thumbnails. Ours differs in three ways: square corners, "Contact us" as the last nav item, and a solid bar past the hero because our pages have text under it. Phone: full-screen black menu. Next: a video hero in the same spirit (SpaceX, Anduril, Helsing, Lockheed Martin).

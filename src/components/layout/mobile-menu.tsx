@@ -1,30 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Menu, X } from "reicon-react";
-import { mainNav, primaryCta } from "@/content";
+import { mainNav, primaryCta, systemsMenu } from "@/content";
+import { portfolio } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
 
-/** Phone navigation: a full-width panel that opens under the header. */
-export function MobileMenu() {
-  const [open, setOpen] = useState(false);
-
+/** Phone navigation: a full-screen black menu in the same caps as the bar. */
+export function MobileMenu({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => void }) {
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const root = document.documentElement;
+    const wide = window.matchMedia("(width >= 64rem)");
+    const close = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    root.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+    wide.addEventListener("change", close);
+    return () => {
+      root.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", close);
+    };
+  }, [open, setOpen]);
 
   return (
-    <div className="lg:hidden">
+    <div className="ml-auto lg:hidden">
       <button
         type="button"
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        onClick={() => setOpen((v) => !v)}
-        className="-mr-2 flex size-11 items-center justify-center text-foreground transition-transform duration-(--duration-fast) ease-out active:scale-[0.94]"
+        onClick={() => setOpen(!open)}
+        className="relative z-10 -mr-2.5 flex size-11 items-center justify-center text-foreground transition-transform duration-(--duration-fast) ease-out active:scale-[0.94]"
       >
         {open ? <X size={22} /> : <Menu size={22} />}
       </button>
@@ -33,20 +41,36 @@ export function MobileMenu() {
         id="mobile-menu"
         inert={!open}
         className={cn(
-          "absolute inset-x-0 top-[60px] grid border-b border-line bg-background transition-[grid-template-rows,opacity] duration-(--duration-slow) ease-out",
-          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+          "absolute inset-x-0 top-0 -z-[5] h-dvh overflow-y-auto overscroll-contain bg-black px-5 pt-[90px] pb-[max(2rem,env(safe-area-inset-bottom))] transition-opacity ease-out md:px-8",
+          open ? "opacity-100 duration-(--duration-slow)" : "opacity-0 duration-(--duration-fast)",
         )}
       >
-        <nav aria-label="Mobile" className="overflow-hidden">
-          <ul className="flex flex-col px-5 pt-2 pb-6">
+        <nav aria-label="Mobile">
+          <ul>
             {[...mainNav, primaryCta].map((item) => (
-              <li key={item.href}>
+              <li key={item.href} className="border-b border-white/15">
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="flex h-12 items-center border-b border-line type-h4 text-foreground"
+                  className="flex h-13 items-center type-nav text-[0.9375rem] text-foreground active:text-foreground/60"
                 >
                   {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-9 type-nav-sm text-foreground/60">{systemsMenu.label}</p>
+          <ul className="mt-2">
+            {portfolio.map((s) => (
+              <li key={s.id}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="flex h-11 items-center justify-between gap-4 text-foreground active:text-foreground/60"
+                >
+                  <span className="type-lead">{s.name}</span>
+                  <span className="type-12 text-foreground/60">{s.short}</span>
                 </a>
               </li>
             ))}

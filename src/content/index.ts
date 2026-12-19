@@ -1,5 +1,5 @@
 export { site } from "./site";
-export { mainNav, primaryCta } from "./navigation";
+export { mainNav, primaryCta, systemsMenu } from "./navigation";
 export { industries } from "./industries";
 export { capabilities, capabilityStack } from "./capabilities";
 export type { StackIcon, StackTile, StackBox } from "./capabilities";

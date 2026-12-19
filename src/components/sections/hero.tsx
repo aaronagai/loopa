@@ -62,13 +62,13 @@ export function Hero() {
     <section
       ref={ref}
       id="top"
-      className={reduce ? "relative" : "relative h-[200svh]"}
+      className={reduce ? "relative -mt-[74px]" : "relative -mt-[74px] h-[200svh]"}
       aria-label={hero.heading}
     >
       <motion.div
         initial={reduce ? false : "hidden"}
         animate="shown"
-        className="sticky top-[60px] isolate h-[calc(100svh-60px)] max-h-[1000px] min-h-[600px] overflow-hidden bg-[#3b5468] text-white"
+        className="sticky top-0 isolate h-svh max-h-[1000px] min-h-[600px] overflow-hidden bg-[#3b5468] text-white"
       >
         <motion.div
           className="absolute inset-x-0 top-0 -z-20 h-[135%] origin-top"
@@ -97,7 +97,7 @@ export function Hero() {
         </div>
 
         <motion.div
-          className="grid h-full grid-cols-4 content-center px-5 md:px-8 lg:grid-cols-8"
+          className="grid h-full grid-cols-4 content-center px-5 pt-[74px] md:px-8 lg:grid-cols-8"
           style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}
         >
           {/* full-width rules: above the headline, and between headline and body */}
