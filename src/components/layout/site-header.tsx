@@ -225,13 +225,6 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
-            <Link
-              href={systemsMenu.all.href}
-              onClick={() => setOpen(null)}
-              className="flex h-11 items-center justify-end type-nav-sm text-foreground/70 transition-colors duration-(--duration-fast) hover:text-white"
-            >
-              {systemsMenu.all.label}
-            </Link>
           </div>
         </div>
 

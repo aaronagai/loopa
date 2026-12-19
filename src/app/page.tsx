@@ -4,8 +4,6 @@ import {
   Contact,
   Hero,
   Industries,
-  Portfolio,
-  Story,
 } from "@/components/sections";
 
 /** Home page. Layout follows the Cohere reference (see design-brief.md). */
@@ -15,8 +13,6 @@ export default function HomePage() {
       <Hero />
       <Approach />
       <Industries />
-      <Portfolio />
-      <Story />
       <Blog />
       <Contact />
     </>

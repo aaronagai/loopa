@@ -27,11 +27,6 @@ export type Product = {
   href: string;
 };
 
-export const portfolioIntro = {
-  heading: "Systems we have built.",
-  sub: "One for each industry we serve.",
-};
-
 export const portfolio: Product[] = [
   {
     id: "ladangai",

@@ -3,7 +3,5 @@ export { Approach } from "./approach";
 export { Industries } from "./industries";
 export { CapabilityList } from "./capability-list";
 export { CapabilityStack } from "./capability-stack";
-export { Story } from "./story";
 export { Blog } from "./blog";
 export { Contact } from "./contact";
-export { Portfolio } from "./portfolio";

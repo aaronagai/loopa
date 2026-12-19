@@ -80,3 +80,11 @@ The oil palm photo carries LadangAI's plot treatment (PlotPhoto): lime outline, 
 ## Image credits (20 Dec 2026)
 
 No credits on or beside images (owner's request). The licences still need them, so they sit on /credits, linked from the footer's last line. Remove an entry from `src/content/credits.ts` once its photo is replaced.
+
+## Portfolio section removed (20 Dec 2026)
+
+Owner's request. The four demos are reached from the Industries tiles, Live systems in the top bar and the Capabilities page. "See our systems" in the hero goes to Industries.
+
+## Our story page (20 Dec 2026)
+
+Moved off the home page to /story at the owner's request: opening line at statement size, the other two paragraphs in columns under a rule. No new copy or images.
