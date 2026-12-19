@@ -67,7 +67,7 @@ Moved off the home page to /capabilities at the owner's request. The stack drawi
 
 Approach follows Helsing: one full-screen image in red (an engineer at a hydro turbine, supplied by the owner), dark on the left, text bottom left, 72px heading with its first line indented, body in a 552px column set further in. No eyebrow, button, drawing or text motion.
 
-Industries follows Anduril: 12 columns, one tall tile (2 rows), one wide, two square. Hover, recorded from their site: the line under the name opens over 500ms `cubic-bezier(0.215, 0.61, 0.355, 1)` and lifts the name, an arrow fades in, the image does not zoom. Touch screens always show the line. Energy and Maritime use renders of LOOPA's own 3D models.
+Industries follows Anduril: 12 columns, one tall tile (2 rows), one wide, two square. Hover, recorded from their site: the line under the name opens over 500ms `cubic-bezier(0.215, 0.61, 0.355, 1)` and lifts the name, an arrow fades in, the image does not zoom. Touch screens always show the line. Maritime uses a render of LOOPA's own 3D model; Energy uses the owner's solar panel image (20 Dec).
 
 ## Hero text (20 Dec 2026)
 

@@ -31,7 +31,7 @@ export function Industries() {
                 {item.plot ? (
                   <PlotPhoto image={item.image} plot={item.plot} sizes={sizes[i] ?? sizes[0]} />
                 ) : (
-                  <Image src={item.image.src} alt={item.image.alt} fill sizes={sizes[i] ?? sizes[0]} className="-z-20 object-cover object-[70%_50%]" />
+                  <Image src={item.image.src} alt={item.image.alt} fill sizes={sizes[i] ?? sizes[0]} className="-z-20 object-cover" />
                 )}
                 <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(0_0_0/0.75),rgb(0_0_0/0.25)_30%,transparent_55%)]" />
                 <div className="absolute inset-x-5 bottom-6 pr-8 text-white md:bottom-8">

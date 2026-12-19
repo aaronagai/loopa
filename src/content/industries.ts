@@ -4,8 +4,8 @@ import { portfolio } from "./portfolio";
 const live = (id: string) => portfolio.find((p) => p.id === id)!.href;
 
 /**
- * The four sectors from the investor deck (Dec 2026), in deck order. Energy and
- * maritime show the 3D models from LOOPA's own demos; the other two are photos.
+ * The four sectors from the investor deck (Dec 2026), in deck order. Maritime
+ * shows the 3D model from LOOPA's own demo; the energy image is the owner's.
  */
 export const industries: Industry[] = [
   {
@@ -22,7 +22,7 @@ export const industries: Industry[] = [
   },
   {
     id: "energy",
-    image: { src: "/industries/energy.jpg", alt: "3D model of a floating solar array on a block of reservoir water" },
+    image: { src: "/industries/energy.jpg", alt: "Two solar panels side by side in a dark room, lit by strips of white light" },
     href: live("empanganai"),
     name: "Energy & Utilities",
     short: "Monitoring for critical infrastructure",
