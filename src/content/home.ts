@@ -34,7 +34,7 @@ export const approach = {
   heading: "Systems that become part of how businesses operate",
   body: [
     "We help businesses modernize their operations through technology, better data infrastructure and intelligent software systems. We are not just another web development agency.",
-    "Over time, we intend to develop our own software products and intellectual property.",
+    "We bring your sensor readings, field surveys and spreadsheets into one place, so your team can see what is happening, what needs attention and where to act first.",
   ],
   image: {
     src: "/approach.jpg",
