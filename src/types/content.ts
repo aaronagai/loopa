@@ -18,6 +18,8 @@ export type Industry = {
   focusAreas: string[];
   /** Full-bleed tile image. */
   image: { src: string; alt: string };
+  /** Draws the demo's highlighted plot and info card over the photo. */
+  plot?: { name: string; code: string; ndvi: string; change: string; stage: string };
   /** Live demo built for this sector. */
   href: string;
 };

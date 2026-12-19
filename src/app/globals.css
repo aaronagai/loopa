@@ -121,6 +121,12 @@ p {
   text-wrap: pretty;
 }
 
+/* The plot on the agriculture tile brightens with the tile's hover. */
+.plot-fill { fill: rgb(232 255 170 / 0.12); transition: fill 500ms cubic-bezier(0.215, 0.61, 0.355, 1); }
+@media (hover: hover) {
+  .tile:is(:hover, :focus-visible) .plot-fill { fill: rgb(232 255 170 / 0.26); }
+}
+
 /* Industries tiles: timing and curve recorded from anduril.com. */
 @media (hover: hover) {
   .tile-more { display: grid; grid-template-rows: 0fr; opacity: 0; }

@@ -72,3 +72,7 @@ Industries follows Anduril: 12 columns, one tall tile (2 rows), one wide, two sq
 ## Hero text (20 Dec 2026)
 
 One block at the lower left, on the same left edge as the sections below: two-line headline, one-sentence body, buttons. No column lines, no stagger. The headline types itself out once on load (TypedLines): uneven pace, each letter runs through random characters before it locks in. `hero.video` in the content file swaps the photo for a silent looping film with a pause button.
+
+## Agriculture tile (20 Dec 2026)
+
+The oil palm photo carries LadangAI's plot treatment (PlotPhoto): lime outline, cells, one amber cell, pin and info card, square corners as on the rest of the site. The tag is the demo's own oil palm block (Block 12, KMN-B12). Hover brightens the plot.

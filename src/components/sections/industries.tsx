@@ -3,9 +3,10 @@ import { ArrowUpRight } from "reicon-react";
 import { home, industries, industryCredits } from "@/content";
 import { Container, sectionY } from "@/components/ui";
 import { cn } from "@/lib/utils";
+import { PlotPhoto } from "./plot-photo";
 
 /** Tall, wide, square, square: Anduril's product grid. */
-const spans = ["md:col-span-4 md:row-span-2 md:aspect-auto", "md:col-span-8 md:aspect-[2.04]", "md:col-span-4", "md:col-span-4"];
+const spans = ["aspect-[4/5] md:col-span-4 md:row-span-2 md:aspect-auto", "md:col-span-8 md:aspect-[2.04]", "md:col-span-4", "md:col-span-4"];
 const sizes = ["(min-width: 768px) 33vw, 100vw", "(min-width: 768px) 66vw, 100vw"];
 
 /**
@@ -27,7 +28,11 @@ export function Industries() {
                 rel="noopener"
                 className="tile relative isolate block h-full overflow-hidden bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
               >
-                <Image src={item.image.src} alt={item.image.alt} fill sizes={sizes[i] ?? sizes[0]} className="-z-20 object-cover object-[70%_50%]" />
+                {item.plot ? (
+                  <PlotPhoto image={item.image} plot={item.plot} sizes={sizes[i] ?? sizes[0]} />
+                ) : (
+                  <Image src={item.image.src} alt={item.image.alt} fill sizes={sizes[i] ?? sizes[0]} className="-z-20 object-cover object-[70%_50%]" />
+                )}
                 <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(0_0_0/0.75),rgb(0_0_0/0.25)_30%,transparent_55%)]" />
                 <div className="absolute inset-x-5 bottom-6 pr-8 text-white md:bottom-8">
                   <h3 className="type-h3 font-bold md:max-lg:text-lg">{item.name}</h3>

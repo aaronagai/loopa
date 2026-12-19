@@ -11,6 +11,8 @@ export const industries: Industry[] = [
   {
     id: "agriculture",
     image: { src: "/industries/agriculture.jpg", alt: "Aerial view of an oil palm estate, its access roads winding between the rows" },
+    // The oil palm block from the LadangAI demo, as its own tag shows it.
+    plot: { name: "Block 12", code: "KMN-B12", ndvi: "0.68", change: "+0.01", stage: "Fruit fill, wk 11" },
     href: live("ladangai"),
     name: "Agriculture & Plantations",
     short: "Field data, crop health and yield",
@@ -52,6 +54,6 @@ export const industries: Industry[] = [
 
 /** Photo credits for the tiles (the licence asks for them). */
 export const industryCredits = [
-  { label: "Oil palm: T. R. Shankar Raman, CC BY-SA 4.0, cropped and graded", href: "https://commons.wikimedia.org/wiki/File:Oil_palm_and_rainforest_fragment_Borneo.JPG" },
+  { label: "Oil palm: T. R. Shankar Raman, CC BY-SA 4.0, cropped, graded and annotated", href: "https://commons.wikimedia.org/wiki/File:Oil_palm_and_rainforest_fragment_Borneo.JPG" },
   { label: "Satellite: NASA/METI/AIST/Japan Space Systems", href: "https://commons.wikimedia.org/wiki/File:Brunei-Sarawak_Border_(ASTER).jpg" },
 ];
