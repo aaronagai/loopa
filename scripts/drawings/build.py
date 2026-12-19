@@ -3,11 +3,11 @@ the portfolio drawings (src/components/drawings/data.ts).
 
   python3 scripts/drawings/build.py
 
-Sources (all in ~/Projects):
+Sources (all in demos/, each its own repo; lasisai is the geran repo):
   harbourline/assets/dem.bin      SRTM elevation, 471x600 cells of 38 m (int16, decimetres)
   harbourline/assets/routes.json  vessel channel centrelines on the same grid
   harbourline/app.js              facility label positions (tag(...) calls)
-  geran/src/data.js               Lot 1554 + neighbours, eLASIS boundaries in z17 web-mercator px
+  lasisai/src/data.js             Lot 1554 + neighbours, eLASIS boundaries in z17 web-mercator px
 
 Only numpy is needed.
 """
@@ -15,7 +15,7 @@ import json, math, re
 from pathlib import Path
 import numpy as np
 
-HOME = Path.home() / "Projects"
+DEMOS = Path(__file__).resolve().parents[2] / "demos"
 OUT = Path(__file__).resolve().parents[2] / "src/components/drawings/data.ts"
 
 
@@ -23,7 +23,7 @@ from geom import march, simplify, path
 
 
 # ---------------------------------------------------------------- harbourline (Bintulu port)
-HB = HOME / "harbourline"
+HB = DEMOS / "harbourline"
 W, H, CELL = 471, 600, 38
 dem = np.fromfile(HB / "assets/dem.bin", np.int16).reshape(H, W) / 10.0  # metres
 X0, Y0, X1, Y1 = 150, 230, 330, 380  # crop: Tanjung Kidurong basin and approaches (grid cells)
@@ -55,7 +55,7 @@ harbour = {
 }
 
 # ---------------------------------------------------------------- geran (Lot 1554, Pon Kana, Serian)
-src = (HOME / "geran/src/data.js").read_text()
+src = (DEMOS / "lasisai/src/data.js").read_text()
 regions = json.loads(src[src.index("{"): src.rindex("}") + 1])
 lot = next(l for r in regions.values() for l in r["lots"] if l["id"] == "1554")
 ring = lot["rings"][0]

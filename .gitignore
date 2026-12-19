@@ -42,3 +42,6 @@ next-env.d.ts
 
 !.env.example
 scripts/drawings/.cache/
+
+# demo sites: each is its own repo (the deploy checks them out from GitHub)
+/demos/
