@@ -19,7 +19,7 @@ export const hero: HeroCopy = {
   heading: site.tagline,
   /** The headline, set as two lines. */
   lines: ["Move Beyond", "the Current."],
-  body: "Results-driven digital infrastructure, software platforms and intelligent systems for traditional and asset-intensive industries.",
+  body: "We build results-driven software, data platforms and intelligent systems for Malaysia's traditional and asset-intensive industries.",
   secondary: { label: "See our systems", href: "/#industries" },
   video: { src: "/hero.mp4" },
   image: {
@@ -29,10 +29,10 @@ export const hero: HeroCopy = {
 };
 
 export const approach = {
-  heading: "Systems that become part of how businesses operate",
+  heading: "Software that becomes part of how work gets done",
   body: [
-    "We help businesses modernize their operations through technology, better data infrastructure and intelligent software systems. We are not just another web development agency.",
-    "We bring your sensor readings, field surveys and spreadsheets into one place, so your team can see what is happening, what needs attention and where to act first.",
+    "We help operations move from scattered information to a shared, usable picture—through better data infrastructure, software and automation.",
+    "Sensors, surveys and spreadsheets become one operating view, so your team can see what changed, decide what matters and act sooner.",
   ],
   image: {
     src: "/approach.jpg",
@@ -40,22 +40,22 @@ export const approach = {
 } satisfies SectionCopy & { image: { src: string } };
 
 export const industriesIntro: SectionCopy = {
-  heading: "Technology for traditional and asset-intensive industries",
+  heading: "Software for Malaysia's traditional and asset-intensive industries",
 };
 
 export const capabilitiesIntro = {
-  heading: "Built as one connected stack.",
-  subheading: "Ready to deploy across every operation.",
+  heading: "One connected stack for better decisions.",
+  subheading: "From field data to the work that moves forward.",
   body: [
-    "From sensors and surveys to the dashboards teams use every day, every layer is designed to work with the one beside it.",
+    "From sensors and surveys to the dashboards teams use every day, each layer is designed to work with the one beside it—so information travels further and decisions happen faster.",
   ],
 } satisfies SectionCopy & { subheading: string };
 
 export const story = {
   heading: "Our story",
   paragraphs: [
-    "The name LOOPA draws inspiration from Batang Lupar, one of Sarawak's iconic rivers.",
-    "The river is known for the Benak, a tidal bore where an incoming wave travels upstream against the river's normal current.",
-    "That is our philosophy: challenging conventional approaches, bringing new ideas into traditional industries, and helping businesses move forward through technology.",
+    "The name LOOPA comes from Batang Lupar, one of Sarawak's iconic rivers.",
+    "The Benak is a tidal bore: an incoming wave that travels upstream against the river's natural current.",
+    "That is the idea behind LOOPA—questioning the usual path, bringing better tools to traditional industries and helping businesses move forward with confidence.",
   ],
 };

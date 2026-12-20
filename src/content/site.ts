@@ -11,7 +11,7 @@ export const site = {
   copyrightYear: 2026,
   industry: "Technology, software and digital infrastructure",
   description:
-    "LOOPA is a results-driven software development company building data platforms, operational dashboards and intelligent systems for agriculture, energy, maritime and land.",
+    "LOOPA builds results-driven software, data platforms and intelligent systems for Malaysia's traditional and asset-intensive industries.",
   /** Default <title>: leads with what people search for. */
   seoTitle: "LOOPA | Software Development & Digital Systems in Malaysia",
   /** Public URL (https://loopa.my in production, set via NEXT_PUBLIC_SITE_URL). */

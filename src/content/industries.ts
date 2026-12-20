@@ -15,9 +15,9 @@ export const industries: Industry[] = [
     plot: { name: "Block 12", code: "KMN-B12", ndvi: "0.68", change: "+0.01", stage: "Fruit fill, wk 11" },
     href: live("ladangai"),
     name: "Agriculture & Plantations",
-    short: "Field data, crop health and yield",
+    short: "See every field. Act sooner.",
     summary:
-      "Geospatial technology, real-time monitoring and analytics that turn field data into actionable intelligence for farms and plantations.",
+      "Bring field data, crop health and yield into one operating picture for farms and plantations.",
     focusAreas: ["Crop health monitoring", "Field data collection", "Yield and harvest tracking", "Operational dashboards"],
   },
   {
@@ -25,9 +25,9 @@ export const industries: Industry[] = [
     image: { src: "/industries/energy.jpg", alt: "Two solar panels side by side in a dark room, lit by strips of white light" },
     href: live("empanganai"),
     name: "Energy & Utilities",
-    short: "Monitoring for critical infrastructure",
+    short: "Know which assets need attention.",
     summary:
-      "Connecting energy assets and utility networks through real-time monitoring, predictive insights and smarter operational systems.",
+      "Connect energy assets and utility networks so teams can see what is changing and respond with better information.",
     focusAreas: ["Asset monitoring", "Predictive maintenance", "Power and network dashboards", "Operational intelligence"],
   },
   {
@@ -35,9 +35,9 @@ export const industries: Industry[] = [
     image: { src: "/industries/maritime.jpg", alt: "3D model of a port, with one ship entering the basin and another following" },
     href: live("harbourline"),
     name: "Maritime & Logistics",
-    short: "Vessels, AIS and berth queues",
+    short: "See the port. Anticipate the next move.",
     summary:
-      "Monitor vessel movements, detect AIS anomalies and manage berth queues through a unified maritime intelligence platform.",
+      "Bring vessel movements, AIS anomalies and berth queues into one clearer view of port operations.",
     focusAreas: ["Vessel tracking", "AIS anomaly detection", "Berth and queue management", "Port operations"],
   },
   {
@@ -45,9 +45,9 @@ export const industries: Industry[] = [
     image: { src: "/industries/land.jpg", alt: "Satellite view of forest, rivers and cleared land" },
     href: live("lasisai"),
     name: "Land & Geospatial",
-    short: "Land records, titles and spatial analytics",
+    short: "Every lot. One operating picture.",
     summary:
-      "A unified geospatial platform for land records, title management and spatial analytics.",
+      "Connect land records, titles, terrain and spatial analytics in one geospatial workspace.",
     focusAreas: ["Land records", "Title management", "Terrain and mapping", "Spatial analytics"],
   },
 ];

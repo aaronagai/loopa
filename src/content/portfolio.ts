@@ -33,7 +33,7 @@ export const portfolio: Product[] = [
     name: "LadangAI",
     short: "Agriculture",
     sector: "Agriculture & Plantations",
-    headline: "Turning field data into actionable intelligence.",
+    headline: "From field data to better decisions.",
     summary:
       "A field operations dashboard for a 248 ha padi scheme in Lundu: crop health, stress zones and yield, from drone imagery and a network of field sensors.",
     specs: [
@@ -50,7 +50,7 @@ export const portfolio: Product[] = [
     name: "EmpanganAI",
     short: "Energy",
     sector: "Energy & Utilities",
-    headline: "Intelligent monitoring for critical infrastructure.",
+    headline: "Know what your critical assets need.",
     summary:
       "A monitoring console for a 50 MWac floating solar array on the Batang Ai reservoir: output, module temperature and moorings, with the panels that need attention marked.",
     specs: [
@@ -67,7 +67,7 @@ export const portfolio: Product[] = [
     name: "Harbourline",
     short: "Maritime",
     sector: "Maritime & Logistics",
-    headline: "Real-time intelligence for smarter port operations.",
+    headline: "A clearer view of port operations.",
     summary:
       "A traffic watch for Bintulu Port: vessels on the approach lanes, AIS gaps and anchor drag flagged, and the berth queue, over the port's real terrain.",
     specs: [
@@ -84,7 +84,7 @@ export const portfolio: Product[] = [
     name: "LasisAI",
     short: "Land",
     sector: "Land & Geospatial",
-    headline: "Bringing land information into one intelligent platform.",
+    headline: "Land information, finally in one place.",
     summary:
       "A land records workspace for Sarawak: find any lot and see its boundary, title, tenure and neighbours on 2D or 3D terrain.",
     specs: [
