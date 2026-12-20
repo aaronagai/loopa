@@ -1,15 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { home } from "@/content";
 import { ButtonLink, Container, TypedLines } from "@/components/ui";
 
-/** Silent looping film. Stays on its first frame under reduced motion; can always be paused. */
+/** Silent looping film. Stays on its first frame under reduced motion. */
 function Film({ src, poster, reduce }: { src: string; poster?: string; reduce: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
   useEffect(() => {
     if (reduce) ref.current?.pause();
     else ref.current?.play().catch(() => {});
@@ -20,25 +19,17 @@ function Film({ src, poster, reduce }: { src: string; poster?: string; reduce: b
         ref={ref}
         src={src}
         poster={poster}
+        autoPlay={!reduce}
         muted
         loop
         playsInline
         preload="auto"
         aria-hidden
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
         className="absolute inset-0 -z-20 size-full object-cover"
       >
         <source src={src} type="video/mp4" />
         Your browser does not support the hero video.
       </video>
-      <button
-        type="button"
-        onClick={() => (playing ? ref.current?.pause() : ref.current?.play())}
-        className="type-nav-sm absolute right-4 bottom-4 z-10 min-h-11 px-2 text-white/70 transition-colors hover:text-white md:right-7"
-      >
-        {playing ? "Pause" : "Play"}
-      </button>
     </>
   );
 }

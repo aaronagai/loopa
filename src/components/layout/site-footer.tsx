@@ -44,15 +44,9 @@ export function SiteFooter() {
         </div>
       </Container>
 
-      <Container className="flex flex-col gap-2 border-t border-line py-6 type-small text-muted sm:flex-row sm:justify-between">
+      <Container className="border-t border-line py-6 type-small text-muted">
         <p>
           © {site.copyrightYear} {site.legalName}
-        </p>
-        <p className="flex gap-6">
-          <Link href="/credits" className="transition-colors duration-(--duration-fast) hover:text-foreground">
-            Image credits
-          </Link>
-          <span>{site.origin}</span>
         </p>
       </Container>
     </footer>

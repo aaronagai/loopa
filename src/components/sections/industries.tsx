@@ -35,7 +35,7 @@ export function Industries() {
                 )}
                 <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(0_0_0/0.75),rgb(0_0_0/0.25)_30%,transparent_55%)]" />
                 <div className="absolute inset-x-5 bottom-6 pr-8 text-white md:bottom-8">
-                  <h3 className="type-h3 font-bold md:max-lg:text-lg">{item.name}</h3>
+                  <h3 className="type-h3 md:max-lg:text-lg">{item.name}</h3>
                   <div className="tile-more">
                     <p className="type-body overflow-hidden">
                       <span className="block pt-2">{item.short}</span>
